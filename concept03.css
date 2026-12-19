@@ -35,6 +35,9 @@ html:has(.motion-review-panel){scroll-behavior:auto}.motion-review-panel{positio
   .hero-copy .hero-support { margin-top:12px }
   .journey-portal { max-width:max(155px,21svh) }
 }
+@media (min-aspect-ratio:2/1) {
+  .hero-landscape { object-fit:fill }
+}
 @media (max-width:400px) {
   .hero-copy { padding-top:105px }
   .hero-copy > p { margin-top:14px }
@@ -42,64 +45,33 @@ html:has(.motion-review-panel){scroll-behavior:auto}.motion-review-panel{positio
   .hero-copy .hero-support { margin-top:12px }
 }
 
-/* Keep the full panorama anchored below the copy, even with larger fonts. */
-.journey .hero-stage {
+/* Frame the artwork inside the original square logo export. */
+.wordmark {
+  width:108px;
+  aspect-ratio:1.9;
+  overflow:hidden;
+  position:relative;
+  flex:none;
+}
+.wordmark img {
+  position:absolute;
+  width:108%;
+  max-width:none;
   height:auto;
-  min-height:100svh;
-  background:linear-gradient(#76d6dc,#98e9e8);
+  left:-5%;
+  top:-56%;
 }
-.journey .hero-landscape {
-  inset:auto 0 0 auto;
-  width:100%;
-  height:auto;
-  transform-origin:86.4% 58%;
-  mask-image:linear-gradient(transparent,#000 18%);
+.site-header .wordmark {mix-blend-mode:multiply}
+.footer-brand .wordmark {
+  width:150px;
+  background:white;
+  border-radius:12px;
+  aspect-ratio:1.75;
 }
-.journey .hero-copy {
-  width:68%;
-  margin-left:10%;
-  padding-top:max(118px,16svh);
-  padding-bottom:calc(17vw + 28px);
+.footer-brand .wordmark img {width:94%;left:-1.5%;top:-34%}
+@media(max-width:960px) {
+  .site-header .wordmark {width:96px}
 }
-.journey h1 {font-size:min(4.65vw,8svh,76px)}
-.journey .hero-sky {background:radial-gradient(ellipse 46% 45% at 44% 35%,#d8ffff66,transparent)}
-.journey-ending {background:radial-gradient(ellipse at center,#fff6d9f5,transparent 70%)}
-.sun-dust {position:absolute;inset:0;pointer-events:none;z-index:1}
-.sun-dust i {position:absolute;bottom:14%;left:7%;width:5px;height:5px;background:#fffbd3;border-radius:50%;box-shadow:0 0 9px 3px #ffdf72;animation:pollen 6s ease-in-out infinite}
-.sun-dust i:nth-child(2){left:12%;animation-delay:-3s}
-.sun-dust i:nth-child(3){left:19%;animation-delay:-1s}
-.sun-dust i:nth-child(4){left:79%;animation-delay:-4s}
-.sun-dust i:nth-child(5){left:86%;animation-delay:-2s}
-.sun-dust i:nth-child(6){left:91%;animation-delay:-5s}
-@keyframes pollen {0%,100%{opacity:0}45%{opacity:.95}100%{transform:translate(24px,-14vw)}}
-.motion-off .sun-dust {display:none}
-@media(max-aspect-ratio:3/2) {
-  .journey .hero-copy {padding-top:max(120px,20svh);margin-inline:auto;padding-bottom:calc(30vw + 16px)}
-  .journey h1 {font-size:5vw}
+@media(min-width:768px) and (max-width:1300px) {
+  .journey .cloud-distant {left:auto;right:1%}
 }
-@media(max-width:767px), (max-aspect-ratio:1/1) {
-  .journey .hero-copy {width:calc(100% - 40px);margin-inline:auto;padding-top:max(104px,14svh);padding-bottom:calc(40vw + 18px)}
-  .journey h1 {font-size:clamp(29px,7.7vw,54px)}
-  .journey .hero-landscape {width:106%;max-width:none}
-}
-@media (max-aspect-ratio:4/5) {
-  .journey .hero-landscape {width:100%;transform-origin:72% 70.5%}
-  .journey .hero-copy {padding-bottom:calc(81vw + 24px)}
-  .sun-dust {bottom:0;top:auto;height:70vw}
-}
-
-/* Reveal the valley through the centre of the sun. */
-@media (prefers-reduced-motion:no-preference) {
-  body:not(.motion-off) .hero.journey {height:340svh}
-  @media(max-width:767px) {
-    body:not(.motion-off) .hero.journey {height:275svh}
-  }
-}
-.far-valley {
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  pointer-events:none;opacity:0;transform-origin:50% 65%;
-  mask-image:radial-gradient(circle farthest-corner,#000 var(--opening,0%),transparent calc(var(--opening,0%) + 20%));
-}
-.motion-off .far-valley {display:none}
-.journey .journey-ending {align-items:flex-start;padding-top:22svh;background:none}
-.journey .journey-ending p {font-size:clamp(32px,min(7vw,8svh),84px)}
