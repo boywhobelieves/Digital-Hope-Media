@@ -232,7 +232,6 @@
 })();
 
 (() => {
-  const chat = document.querySelector('.chat');
   const stories = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -241,12 +240,6 @@
     }
   },{threshold:.15});
   document.querySelectorAll('.chat,.factory,.planet').forEach(el=>stories.observe(el));
-  document.querySelector('#again').onclick = () => {
-    chat.classList.remove('playing');
-    void chat.offsetWidth;
-    chat.classList.add('playing');
-  };
-
   const timeline = document.querySelector('.timeline');
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -337,14 +330,14 @@
   const windowEl = document.querySelector('.quote-window');
   const track = windowEl.firstElementChild;
   const cards = [...track.children];
-  const [prev,toggle,next] = document.querySelectorAll('.review-controls button');
+  const [prev,next] = document.querySelectorAll('.review-controls button');
   for (const card of [...cards,...cards]) {
     const copy = card.cloneNode(true);
     copy.setAttribute('aria-hidden','true');
     track.append(copy);
   }
   const motionOff = () => document.body.classList.contains('motion-off');
-  let paused = false, visible = false, last = 0, fraction = 0, manualUntil = 0, frame;
+  let visible = false, last = 0, fraction = 0, manualUntil = 0, frame;
   const narrow = matchMedia('(max-width:700px)');
   let period, advanceAt = 0;
   new ResizeObserver(() => {
@@ -370,10 +363,6 @@
     e.preventDefault();
     move(e.key === 'ArrowLeft' ? -1 : 1);
   };
-  toggle.onclick = () => {
-    paused = !paused;
-    toggle.textContent = paused ? 'Resume testimonials' : 'Pause testimonials';
-  };
   windowEl.onpointerdown = e => {
     windowEl.setPointerCapture(e.pointerId);
     manualUntil = Infinity;
@@ -385,7 +374,7 @@
   }
   function tick(now) {
     if (!visible) return;
-    if (!paused && !motionOff() && now > manualUntil && !windowEl.matches(':hover,:focus-within,:active')) {
+    if (!motionOff() && now > manualUntil && !windowEl.matches(':hover,:focus-within,:active')) {
       // On a phone, let the reader see a whole review between transitions.
       if (narrow.matches) {
         if (now > advanceAt) {

@@ -6,19 +6,16 @@
   const copy = hero.querySelector('.hero-copy');
   const clouds = [...hero.querySelectorAll('.cloud')];
   const wash = hero.querySelector('.journey-wash');
-  const toggle = document.querySelector('#motion-toggle');
-  const logos = document.querySelector('#logos');
-  const logoButton = document.querySelector('#logos-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(1, n));
   function smooth(start, end, progress) {
     const t = clamp((progress - start) / (end - start));
     return t*t*(3-2*t);
   }
-  let paused = false, logoPaused = false, frame = 0, travel = 1, overflow = 0;
+  let frame = 0, travel = 1, overflow = 0;
   function draw() {
     frame = 0;
-    if (paused || reduced.matches) return;
+    if (reduced.matches) return;
     const p = clamp((-hero.getBoundingClientRect().top - overflow) / travel);
     const camera = Math.pow(clamp((p-.035)/.77),1.16);
     scene.style.transform = 'translateY('+camera*11+'%) scale('+(1+camera*1.42)+')';
@@ -40,45 +37,23 @@
   function measure() {
     // On short screens scroll the entire introduction into view before zooming.
     overflow = Math.max(0, stage.offsetHeight - innerHeight);
-    stage.style.top = paused || reduced.matches ? '' : -overflow + 'px';
+    stage.style.top = reduced.matches ? '' : -overflow + 'px';
     travel = Math.max(1, hero.offsetHeight - stage.offsetHeight);
     schedule();
   }
   function update() {
-    const off = paused || reduced.matches;
+    const off = reduced.matches;
     document.body.classList.toggle('motion-off',off);
-    toggle.hidden = reduced.matches;
-    toggle.setAttribute('aria-pressed', String(off));
-    toggle.title = off ? 'Resume motion' : 'Pause motion';
-    toggle.setAttribute('aria-label',toggle.title);
-    toggle.querySelector('use').setAttribute('href',off ? '#play' : '#pause');
-    logoButton.hidden = off;
-    logos.classList.toggle('stopped',logoPaused);
-    logoButton.textContent = logoPaused ? 'Resume logos' : 'Pause logos';
     if (off) {
       copy.inert = false;
       [scene,portal,copy,wash,...clouds].forEach(el => el.removeAttribute('style'));
     }
     measure();
   }
-  toggle.onclick = () => { paused = !paused; update(); };
-  logoButton.onclick = () => { logoPaused = !logoPaused; update(); };
   reduced.addEventListener('change',update);
   addEventListener('scroll',schedule,{passive:true});
   const size = new ResizeObserver(measure);
   size.observe(stage);
   addEventListener('resize',measure);
   update();
-})();
-
-// Keep the mobile controls outside the reading area.
-(() => {
-  const controls = document.querySelector('.motion-controls');
-  const mobile = matchMedia('(max-width: 960px)');
-  function placeControls() {
-    const target = mobile.matches ? document.querySelector('#mobile-motion') : document.body;
-    target.append(controls);
-  }
-  mobile.addEventListener('change',placeControls);
-  placeControls();
 })();

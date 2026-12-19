@@ -25,10 +25,9 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .brands,.centre,.lead {text-align:center}
 .brands h2 {font-size:clamp(23px,2.3vw,35px)}
 .brands p {margin-top:10px}
-#logos-toggle {padding:10px 16px;border:none;background:none;text-decoration:underline;text-underline-offset:4px;font-size:14px}
-#logos {margin-top:6px}
+#logos {margin-top:20px}
 .brand-run {min-width:100vw;justify-content:space-around}
-#logos:is(.stopped,:focus-within,:hover) .brand-track {animation-play-state:paused}
+#logos:is(:focus-within,:hover) .brand-track {animation-play-state:paused}
 .motion-off #logos .brand-track {animation:none}
 .motion-off #logos .brand-run[aria-hidden] {display:none}
 .motion-off #logos {overflow:auto;scrollbar-width:thin}
@@ -222,7 +221,6 @@ details[open]>summary svg {transform:rotate(-90deg)}
 #request button {white-space:normal}
 .voices {background:#dcf2e8}
 .review-controls {display:flex;gap:10px;justify-content:end;align-items:center;margin:16px 0}
-#quote-toggle {padding:10px;border:0;background:none;font-size:14px}
 .quote-window {overflow:auto;scrollbar-width:none}
 .quote-set {display:flex;max-width:none;width:max-content;gap:20px;padding-right:20px}
 .quote-set figure {width:clamp(290px,26vw,382px);margin:0;padding:26px;border-radius:24px;background:var(--cream);display:flex;flex-direction:column}
@@ -271,13 +269,11 @@ details[open]>summary svg {transform:rotate(-90deg)}
 @keyframes arrive {from {opacity:0;transform:translateY(8px) scale(.88)}}
 @keyframes scan {to {transform:translate(-45%,-38%) rotate(-8deg)}}
 @keyframes bob {to {transform:translateY(-5px)}}
-.motion-off #quote-toggle {display:none}
 /* Remove the translucent matte around each clay object independently. */
 .object:before {content:"";display:block;width:100%;height:100%;background: url(assets/story.webp) no-repeat;background-position:inherit;background-size:300% 300%;filter:url(#clean-alpha)}
 .timeline i {position:relative}
 .quote-set figure {flex-shrink:0}
 .worlds :focus-visible,footer :focus-visible {outline-color:var(--gold)}
-#mobile-motion .motion-controls {position:static;justify-content:center;margin-top:14px}
 
 /* Editorial rhythm and illustration stages */
 .compact-only,.portrait {display:none}
@@ -340,7 +336,7 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .conversation>.button {grid-area:3/1;justify-self:start}
 .values {grid-area:6/1/7/-1}
 .chat {grid-area:1/2/6/3;position:relative;isolation:isolate;display:grid;gap:16px;padding:10px 0 0}
-.chat>svg {position:absolute;width:100%;height:91%;top:0;z-index:-1;fill:none;stroke:#efbd46;stroke-width:2;filter:drop-shadow(0 0 6px #ffd76f)}
+.chat>svg {position:absolute;width:100%;height:100%;top:0;z-index:-1;fill:none;stroke:#efbd46;stroke-width:2;filter:drop-shadow(0 0 6px #ffd76f)}
 .line {display:flex;align-items:center;gap:12px}
 .line:nth-of-type(even) {flex-direction:row-reverse}
 .avatar {position:relative;width:clamp(70px,7.5vw,110px);aspect-ratio:1;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff8e9;box-shadow:0 6px 15px #24546614}
@@ -354,9 +350,6 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .message strong {font:600 14px/1.4 var(--body);display:block;color:#193f4b;margin-bottom:3px}
 .message p {font-size:17px;line-height:1.45}
 .message i {position:absolute;left:23px;bottom:22px;width:7px;height:7px;border-radius:50%;background:var(--ocean);box-shadow:12px 0 var(--ocean),24px 0 var(--ocean);opacity:0}
-#again {justify-self:end;color:var(--ocean);font-size:14px;display:flex;align-items:center;gap:8px;min-height:44px;border:0;background:none;border-radius:18px;padding:0 12px}
-#again svg {width:18px}
-.motion-off #again {display:none}
 @media(prefers-reduced-motion:no-preference) {
   body:not(.motion-off) .offers {scroll-behavior:smooth}
   body:not(.motion-off) .chat.playing .avatar {animation:arrive .4s var(--start) both}
@@ -390,7 +383,6 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .quote-set figcaption span {font-size:15px}
 .quote-set blockquote {line-height:1.55}
 .quote-set small {margin-top:4px}
-#quote-toggle {min-height:44px;border-radius:24px}
 @media(min-width:961px) {
   .voices .review-controls {margin-top:-52px;margin-bottom:34px}
   .voices p:not(.eyebrow) {max-width:calc(100% - 310px)}
@@ -508,8 +500,7 @@ footer:before {content:"HOPE";position:absolute;z-index:-1;font:700 27vw/1 var(-
   #brands {width:100%;padding:24px 0 4px}
   #brands h2 {font-size:21px}
   #brands p {font-size:15px;line-height:1.5}
-  #logos-toggle {min-height:44px}
-  #logos {margin-top:4px}
+  #logos {margin-top:14px}
 }
 @media(max-width:700px) {
   html {scroll-padding-top:90px}
@@ -538,7 +529,6 @@ footer:before {content:"HOPE";position:absolute;z-index:-1;font:700 27vw/1 var(-
   .hero-stage .cloud-right {bottom:22%;right:-86px}
   .hero-stage .cloud-left {left:-80px}
   .hero-stage .hero-sky {background:linear-gradient(#c9f5ef77,transparent 60%)}
-  .motion-off #mobile-motion {display:none}
   .offers,.films,.quote-window {margin-right:-20px}
   .offers {gap:14px;padding:14px 20px 12px 0}
   .offers article {flex-basis:86vw;padding:18px 19px 12px}
@@ -695,7 +685,7 @@ footer:before {white-space:nowrap;font-size:26vw}
 .button,.icon-button {
   transition:color .2s,background-color .22s,box-shadow .3s var(--ease),transform .3s var(--ease);
 }
-.icon-button svg,.text-link svg,.service-choice svg,.city svg,#again svg,.dropdown>summary svg {
+.icon-button svg,.text-link svg,.service-choice svg,.city svg,.dropdown>summary svg {
   transition:transform .32s var(--ease),translate .32s var(--ease);
 }
 .review-controls button:first-child svg {transform:rotate(180deg)}
@@ -713,11 +703,9 @@ footer:before {white-space:nowrap;font-size:26vw}
 #navigation>a:focus-visible::after,.dropdown>summary:focus-visible::after,.offers .text-link:focus-visible::after {
   transform:scaleX(1) rotate(-1deg);
 }
-.choices a,.city,.service-choice,.foot-grid a,.questions summary,.wordmark,
-#quote-toggle,#logos-toggle,#again {
+.choices a,.city,.service-choice,.foot-grid a,.questions summary,.wordmark {
   transition:color .2s,background-color .22s,transform .28s var(--ease),translate .28s var(--ease),box-shadow .25s;
 }
-#logos-toggle {border-radius:24px}
 .questions summary::after {
   display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;
   background:#e7f3ee;transition:background-color .22s,color .22s,transform .3s var(--ease);
@@ -741,7 +729,7 @@ footer:before {white-space:nowrap;font-size:26vw}
     background-color:var(--disc);color:var(--arrow);box-shadow:0 0 0 6px var(--disc);
     transform:translateX(3px);
   }
-  :is(.motion-controls,.rail-controls,.review-controls,dialog,.site-header) .icon-button:not(:disabled):hover {
+  :is(.rail-controls,.review-controls,dialog,.site-header) .icon-button:not(:disabled):hover {
     color:var(--cream);background-color:var(--ocean);border-color:var(--ocean);
     box-shadow:0 5px 13px -5px #193f4b66;
   }
@@ -751,7 +739,6 @@ footer:before {white-space:nowrap;font-size:26vw}
   }
   .choices a:hover {background-color:#ffedbd;color:#193f4b}
   .foot-grid a:hover,.back:hover {color:var(--gold)}
-  :is(#quote-toggle,#logos-toggle,#again):hover {background-color:#fff1c8;color:#193f4b}
   .city:hover,.service-choice:hover,.questions summary:hover {color:var(--ocean)}
   .questions summary:hover::after {background:var(--gold);color:#193f4b}
   .sectors article:hover {border-color:#63c6d5a6}
@@ -762,7 +749,6 @@ footer:before {white-space:nowrap;font-size:26vw}
   body:not(.motion-off) {
     .button:not(:disabled):hover:not(:active) {transform:translateY(-2px)}
     :is(.rail-controls,.review-controls) .icon-button:enabled:hover svg {translate:var(--direction,3px) 0}
-    :is(#replay,#again):hover svg {transform:rotate(-42deg)}
     dialog .icon-button:hover svg {transform:rotate(90deg)}
     .foot-grid details a:hover,.service-choice:hover svg,.offers .text-link:hover svg {translate:4px 0}
     .city:hover svg {translate:3px -3px}
