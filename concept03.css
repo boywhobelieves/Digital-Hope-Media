@@ -24,3 +24,23 @@ footer{padding-top:78px}.footer-invitation{display:flex;justify-content:space-be
 @media(max-width:767px){.orbit-type text{font-size:18px;letter-spacing:1px}}
 html:has(.motion-review-panel){scroll-behavior:auto}.motion-review-panel{position:fixed;left:15px;bottom:15px;z-index:80;border:1px solid var(--ocean);padding:7px 12px;background:var(--white);border-radius:10px;font-size:14px;display:flex;align-items:center;gap:10px}.motion-review-panel button{border:0;background:#e5eeeb;color:var(--ink);padding:6px;font-size:14px;min-height:36px}.motion-review-panel output{font-variant-numeric:tabular-nums;min-width:40px}
 @media(min-width:1024px){.scroll-linked .review{flex-basis:520px}.service-grid{grid-template-rows:300px 370px}.service-creative .service-art,.service-web .service-art{width:62%;bottom:-11%;right:-9%}.service-web .service-links button{background:#f9f5e9;padding-right:5px}.service-creative .service-links button{background:#b7dedb;padding-right:5px}}
+
+/* Reserve clear sky above the hills and portal on shallow screens. */
+@media (min-width:768px) {
+  .hero-stage { min-height:780px }
+  .hero-copy { padding-top:clamp(120px,16svh,155px) }
+  .hero h1 { font-size:min(clamp(54px,5vw,76px),max(60px,8svh)) }
+  .hero-copy > p { margin-top:clamp(14px,2svh,23px) }
+  .hero-copy .actions { margin-top:clamp(16px,2.3svh,24px) }
+  .hero-copy .hero-support { margin-top:12px }
+  .journey-portal { max-width:max(155px,21svh) }
+}
+@media (min-aspect-ratio:2/1) {
+  .hero-landscape { object-fit:fill }
+}
+@media (max-width:400px) {
+  .hero-copy { padding-top:105px }
+  .hero-copy > p { margin-top:14px }
+  .hero-copy .actions { margin-top:16px }
+  .hero-copy .hero-support { margin-top:12px }
+}
