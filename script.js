@@ -104,6 +104,14 @@
   openDialog('<h2 id="dialog-title">'+heading+'</h2><p>'+explanation+'</p><p class="preview-label">Design preview only. This form does not send or save your information.</p><form class="preview-form"><label>Your name<input required name="name" autocomplete="name" placeholder="Your name"></label><label>Work email<input required name="email" type="email" autocomplete="email" placeholder="you@business.com"></label><label>Website<input name="website" type="url" placeholder="https://"></label><label>What’s on your mind?<textarea name="goal" rows="3" placeholder="What would you like to work on?"></textarea></label><button class="button button-ocean" type="submit">Preview request <svg><use href="#arrow"/></svg></button><p class="form-message" role="status"></p></form>',button);
   const form=content.querySelector('form');form.addEventListener('submit',event=>{event.preventDefault();form.querySelector('.form-message').textContent='Preview complete. No request was sent and no information was stored.'});
  }));
+ const nextQuestions={
+  dosshh:'How many of those leads turned into conversations with a buyer?',
+  fashion:'Which product pages attracted the extra clicks, and did shoppers add anything to their baskets?',
+  wellness:'Which ads brought in people who went on to book a session?',
+  education:'How many separate students got in touch, and which courses interested them?',
+  property:'Which listings drew the extra clicks, and did they lead to viewing requests?',
+  photography:'How many people who found the studio on Maps went on to book a shoot?'
+ };
  const cases={
   dosshh:["Dosshh Now — B2B lead generation", "Three B2B campaigns in the Dosshh Now Meta Ads account recorded 523 reported leads on INR 26,829.53 spend: an average INR 51.30 per reported lead. Reporting window: 20 August–12 December 2026. The largest B2B campaign recorded 399 leads at INR 40.14 per lead.", "Source: collected portfolio result R13, using export S030. Job-seeker and engagement campaigns are excluded. Attribution: 7-day click or 1-day view. These are platform-reported leads, not deduplicated qualified buyers or closed sales. The 17 leads from the separate Doosshnow account (S029) are not included in the 523 total."],
   fashion:['Fashion & ecommerce','Google Search Console recorded 4,164 clicks in September–November 2026, compared with 1,527 during the same months of 2025: 2,637 additional clicks and 172.7% growth.','This result includes branded searches. It measures clicks, not purchases or SEO-attributed revenue.'],
@@ -113,7 +121,7 @@
   photography:['Photography','Google Business Profile recorded 767 direction requests and 92 website-button clicks between 12 June 2025 and 9 December 2026.','These are recorded profile interactions. Directions do not confirm visits or bookings. Available-period totals are shown because monthly history was unavailable.']
  };
  document.querySelectorAll('[data-case]').forEach(button=>button.addEventListener('click',()=>{
-  const item=cases[button.dataset.case];openDialog('<h2 id="dialog-title">'+item[0]+'</h2><p>'+item[1]+'</p><p class="source">'+item[2]+'</p><p class="preview-label">Project example from the collected portfolio evidence. Full case-study layout remains part of the design review.</p>',button);
+  const item=cases[button.dataset.case];openDialog('<h2 id="dialog-title">'+item[0]+'</h2><p>'+item[1]+'</p><p class="source">'+item[2]+'</p><p class="preview-label"><strong>What we’d ask next</strong><br>'+nextQuestions[button.dataset.case]+'</p>',button);
  }));
  document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>openDialog('<h2 id="dialog-title">'+button.dataset.service+'</h2><p>A focused service-page direction would continue this visual world with useful details, relevant evidence and a clear next step.</p><p class="preview-label">This prototype currently covers the homepage. No existing website URL has been changed.</p>',button)));
  document.querySelectorAll('[data-guide]').forEach(button=>button.addEventListener('click',()=>openDialog('<h2 id="dialog-title">A little food for thought.</h2><p>These are draft editorial directions for the mockup. Final guide titles and links will be mapped to the existing article inventory before implementation.</p>',button)));
