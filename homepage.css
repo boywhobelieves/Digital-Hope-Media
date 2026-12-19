@@ -58,19 +58,6 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .offers article:nth-child(2),.offers article:nth-child(6) {background:var(--lavender)}
 .offers article:nth-child(3),.offers article:nth-child(5) {background:#ffebaf}
 .offers article:nth-child(4) {background:var(--mint)}
-.offers article:last-child {grid-column:1/-1;flex-direction:row;align-items:center;gap:4%}
-.offers article:last-child img {width:37%;margin:0}
-@media(min-width:961px) {
-  .offers {align-items:stretch}
-  .offers article:first-child {grid-row:span 2}
-  .offers article:nth-child(3) {grid-column:2;grid-row:2/4}
-  .offers article:nth-child(4) {grid-column:1;grid-row:3/5}
-  .offers article:nth-child(6) {grid-column:1/-1}
-  .offers article:nth-child(6) div {display:grid;grid-template-columns:1fr 1fr;gap:14px 5%;justify-items:start}
-  .offers article:nth-child(6) strong {grid-area:2/1/4/2;margin:0}
-  .offers article:nth-child(6) p {grid-area:1/2/3/3}
-  .offers article:nth-child(6) a {grid-column:2;margin-top:0}
-}
 .bubbles {display:grid;margin-top:32px}
 .bubbles p {padding:14px 22px;border-radius:26px 26px 26px 4px;background:var(--white);justify-self:start;font-size:16px}
 .bubbles p:nth-child(2) {justify-self:end;background:var(--gold);border-radius:26px 26px 4px}
@@ -79,9 +66,6 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .values p,.sectors p {font-size:16px}
 .worlds {background:var(--ocean);color:var(--white)}
 .worlds .split h2,.worlds .eyebrow {color:var(--cream)}
-.sectors {gap:0 6%}
-.sectors article {padding:28px 0;border-top:1px solid #ffffff55}
-.sectors h3 {color:var(--gold)}
 .worlds .centre strong {font:600 22px var(--heading)}
 .steps>div {border-left:2px solid var(--gold);padding:0 0 36px 32px;position:relative}
 .steps>div::before {content:"";width:16px;height:16px;border-radius:50%;background:var(--gold);position:absolute;left:-9px;top:4px}
@@ -117,13 +101,9 @@ details[open]>summary svg {transform:rotate(-90deg)}
   #navigation>a {padding:10px 0}
   .choices {position:static;width:auto;max-height:none;padding:0;box-shadow:none}
   .values,.foot-grid {grid-template-columns:1fr 1fr}
-  .offers article {grid-column:1/-1}
-  .offers article:last-child {flex-direction:column}
-  .offers article:last-child img,.offers img {width:55%;max-width:290px;align-self:center}
 }
 @media(max-width:800px) {
   .split,.sectors {grid-template-columns:1fr;gap:26px}
-  .sectors {gap:0}
   .container {width:calc(100% - 44px)}
   .hero.journey .hero-copy {padding-block:112px 240px}
   .hero.journey h1 {font-size:clamp(30px,7.6vw,47px)}
@@ -151,11 +131,7 @@ details[open]>summary svg {transform:rotate(-90deg)}
 #explore-copy summary h3 {font-size:16px;margin:12px 0}
 #explore-copy details p {margin-top:0}
 .city:hover {color:var(--ocean);text-decoration:underline}
-.sectors article {position:relative;padding-left:62px}
-.sectors article svg {position:absolute;left:0;top:26px;width:36px;height:36px;color:var(--sky)}
 @media(max-width:560px) {
-  .sectors article {padding-left:44px}
-  .sectors article svg {width:28px;height:28px}
   .hero.journey .hero-copy {padding-bottom:292px}
 }
 @media (max-height:540px) and (orientation:landscape) {
@@ -168,4 +144,95 @@ details[open]>summary svg {transform:rotate(-90deg)}
 }
 @media(forced-colors:active) {
   .button,.icon-button {border:1px solid ButtonText}
+}
+
+/* Highlight the words as each headline comes into view. */
+.band mark {
+  color:#193f4b;
+  background:linear-gradient(var(--gold),var(--gold)) left center / 100% 100% no-repeat;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.motion-off) mark.waiting {background-size:0% 100%;color:inherit}
+  body:not(.motion-off) mark {transition:background-size .75s var(--ease),color .3s}
+}
+
+/* A native scrolling rail keeps touch, keyboard and deep links in sync. */
+.rail-controls {display:flex;justify-content:center;align-items:center;gap:16px;margin-top:28px}
+.rail-controls .icon-button {background:var(--gold);border:none}
+.rail-controls button:disabled {background:var(--cream);color:var(--muted)}
+#previous-service svg {transform:rotate(180deg)}
+#service-count {font:500 14px var(--body);min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
+.offers {
+  --gap:22px;
+  display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--ocean) #e5eee9;
+  padding:12px 0 18px;margin:12px 0 4px;
+}
+.offers article {flex:0 0 calc((100% - var(--gap))/2);min-width:0;scroll-snap-align:start}
+.offers article>div {display:flex;flex-direction:column;align-items:start;flex:1}
+.offers .text-link {margin-top:auto;padding-top:24px;max-width:100%}
+.offers p {margin-bottom:10px}
+.offers img {order:-1;margin:0 0 12px;width:100%;height:clamp(108px,10vw,156px);object-fit:contain;object-position:left}
+.offers article:not(:has(img))::before {
+  content:"";display:block;height:clamp(108px,10vw,156px);margin-bottom:12px;
+  background:var(--illustration) left center / contain no-repeat;
+}
+#ai-seo {--illustration:url(assets/industry-education.webp)}
+#email-marketing {--illustration:url(assets/web.webp)}
+#branding-creative {--illustration:url(assets/industry-photography.webp)}
+#email-marketing {background:#ffe2cd}
+#website-design {background:#dcebf9}
+#explore-copy .service-choice {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:54px;padding:12px 0;border-top:1px solid var(--line);font-weight:500;
+}
+.service-choice:hover {text-decoration:underline;text-underline-offset:4px}
+
+.worlds .split {align-items:center}
+.sectors {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sectors article {
+  --accent:var(--gold);
+  background:#193f4b;border:1px solid #ffffff29;border-radius:28px;
+  display:flex;flex-direction:column;align-items:start;padding:clamp(20px,2vw,32px);
+}
+.sectors article:nth-child(4n+2),.sectors article:nth-child(4n+3) {--accent:#99e6e6}
+.sectors article>svg {color:#193f4b;width:62px;height:62px;padding:14px;border-radius:50%;background:var(--accent);margin-bottom:24px}
+.sectors h3 {font-size:clamp(19px,1.5vw,23px);color:var(--cream)}
+.sectors p {color:#e1f2f0;margin-bottom:28px}
+.sector-action {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;background:none;
+  padding:9px 16px;min-height:44px;margin-top:auto;color:var(--accent);
+  border:1px solid currentColor;border-radius:40px;font-size:14px;font-weight:600;
+}
+.sector-action svg {width:18px;height:18px}
+.sector-action:is(:hover,:focus-visible) {background:var(--accent);color:#193f4b;border-color:var(--accent)}
+@media(max-width:1120px) {.sectors {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px) {.offers article {flex-basis:100%}}
+@media(max-width:600px) {
+  .sectors {grid-template-columns:1fr}
+  .sectors article {padding:26px}
+  .offers {--gap:14px}
+  .offers article {padding:22px}
+  .offers p {font-size:15px}
+  .offers img,.offers article:not(:has(img))::before {height:92px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.motion-off) :is(.offers article,.sectors article,.sector-action,.rail-controls button,.sectors svg,.offers img,.bubbles p,.city svg) {
+    transition:transform .32s var(--ease),background-color .25s,color .25s,box-shadow .32s;
+  }
+  @media(hover:hover) {
+    body:not(.motion-off) :is(.offers article,.sectors article):is(:hover,:focus-within) {transform:translateY(-5px);box-shadow:0 10px 16px #193f4b20}
+    body:not(.motion-off) .sectors article:hover>svg {transform:rotate(-9deg) scale(1.08)}
+    body:not(.motion-off) .offers article:hover img {transform:translateX(5px) rotate(2deg)}
+    body:not(.motion-off) .rail-controls button:enabled:hover {transform:scale(1.08)}
+    body:not(.motion-off) .bubbles p:hover {transform:translateY(-4px)}
+    body:not(.motion-off) :is(.city,.sector-action):hover svg {transform:translate(2px,-2px)}
+  }
+}
+.offers,.offers article {scroll-margin-top:68px}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(.motion-off) .offers article::before {transition:transform .32s var(--ease)}
+  body:not(.motion-off) .offers article:hover::before {transform:translateX(5px) rotate(2deg)}
 }

@@ -108,3 +108,80 @@
   };
   brief.onclose = () => briefTitle.textContent = defaultTitle;
 })();
+
+(() => {
+  const rail = document.querySelector('#service-list');
+  const cards = [...rail.querySelectorAll('article')];
+  const previous = document.querySelector('#previous-service');
+  const next = document.querySelector('#next-service');
+  const count = document.querySelector('#service-count');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const current = () => Math.round(rail.scrollLeft / step());
+
+  function updateControls() {
+    const start = current() + 1;
+    const end = Math.min(cards.length, start + Math.round(rail.clientWidth / step()) - 1);
+    previous.disabled = start === 1;
+    next.disabled = end === cards.length;
+    const label = (start === end ? start : start + '–' + end) + ' of ' + cards.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+  function move(index) {
+    rail.scrollTo({
+      left: step() * index,
+      behavior: reduced.matches || document.body.classList.contains('motion-off') ? 'instant' : 'smooth'
+    });
+  }
+  previous.onclick = () => move(current() - 1);
+  next.onclick = () => move(current() + 1);
+  rail.addEventListener('keydown', event => {
+    if (event.target !== rail) return;
+    const targets = { ArrowRight: current()+1, ArrowLeft: current()-1, Home: 0, End: cards.length-1 };
+    if (Object.hasOwn(targets, event.key)) {
+      event.preventDefault();
+      move(targets[event.key]);
+    }
+  });
+  rail.addEventListener('scroll', updateControls, { passive: true });
+  new ResizeObserver(updateControls).observe(rail);
+  updateControls();
+
+  const dialog = document.querySelector('#explore');
+  const content = document.querySelector('#explore-copy');
+  document.querySelectorAll('.sector-action, #all-services').forEach(button => {
+    button.onclick = () => {
+      const sector = button.closest('article');
+      document.querySelector('#explore-title').textContent = sector
+        ? sector.querySelector('h3').textContent : button.textContent;
+      const choices = sector ? button.dataset.services.split(' ').map(id => document.getElementById(id)) : cards;
+      content.replaceChildren();
+      if (sector) content.append(sector.querySelector('p').cloneNode(true));
+      for (const card of choices) {
+        const link = document.createElement('a');
+        link.className = 'service-choice';
+        link.href = '#' + card.id;
+        link.append(card.querySelector('h3').textContent, button.querySelector('svg').cloneNode(true));
+        link.onclick = () => {
+          dialog.close();
+          card.querySelector('button').focus({ preventScroll: true });
+          card.scrollIntoView({ block: 'start', inline: 'start' });
+        };
+        content.append(link);
+      }
+      dialog.showModal();
+    };
+  });
+
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('waiting');
+      reveal.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('mark').forEach(mark => {
+    mark.classList.add('waiting');
+    reveal.observe(mark);
+  });
+})();
