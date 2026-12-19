@@ -3,12 +3,12 @@
  const hero=document.querySelector('.journey');
  const stage=hero.querySelector('.hero-stage');
  const scene=hero.querySelector('.hero-landscape');
- const portal=hero.querySelector('.journey-portal');
+ const dust=hero.querySelector('.sun-dust');
  const heroCopy=hero.querySelector('.hero-copy');
  const hint=hero.querySelector('.hero-scroll');
  const ending=hero.querySelector('.journey-ending');
  const wash=hero.querySelector('.journey-wash');
- const clouds=[...hero.querySelectorAll('.cloud')];
+
  const reviews=document.querySelector('.reviews');
  const reviewStage=reviews.querySelector('.reviews-stage');
  const reviewRail=document.getElementById('reviews-rail');
@@ -34,6 +34,11 @@
   const linked=innerWidth>=1024&&!systemReduced.matches;
   reviews.classList.toggle('scroll-linked',linked);
   geometry={heroStart:hero.getBoundingClientRect().top+y,heroTravel:Math.max(1,hero.offsetHeight-stage.offsetHeight),reviewStart:reviews.getBoundingClientRect().top+y,reviewTravel:Math.max(1,reviews.offsetHeight-reviewStage.offsetHeight),processStart:process.getBoundingClientRect().top+y,processHeight:process.offsetHeight,linked};
+  // Centre the sun in the opening as the camera approaches.
+  const portrait=matchMedia("(max-aspect-ratio: 4/5)").matches;
+  geometry.panX=scene.offsetWidth*(portrait ? .28 : .136)-stage.clientWidth*.5;
+  geometry.panY=scene.offsetHeight*(portrait ? .295 : .42)-stage.clientHeight*.5;
+  stage.style.top=enabled() ? Math.min(0,innerHeight-stage.offsetHeight)+"px" : "";
   currentReviewMax=Math.max(0,reviewRail.scrollWidth-reviewRail.clientWidth);
   updateReviewButtons();
   if(innerWidth>960){const nav=document.getElementById('mobile-nav');nav.hidden=true;const b=document.querySelector('.menu-toggle');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation')}
@@ -48,22 +53,15 @@
   lastY=y;
   if(!enabled())return;
   const p=clamp((y-geometry.heroStart)/geometry.heroTravel);
-  const camera=Math.pow(clamp((p-.035)/.77),1.16);
-  // Three planes: distant landscape, architectural portal, near clouds.
-  // These transforms are independent of CSS cloud drift on each child image.
-  scene.style.transform='translate3d(0,'+(camera*11)+'%,0) scale('+(1+camera*1.42)+')';
-  const portalScale=Math.exp(camera*2.74);
-  portal.style.transform='translate3d(-50%,'+(-camera*innerHeight*.24)+'px,0) scale('+portalScale+')';
-  portal.style.opacity=String(1-smooth(.8,1,camera));
+  // Hold the valley still until the copy clears the sky.
+  const camera=smooth(.19,.86,p);
+  const zoom=1+camera*3.8;
+  scene.style.transform=`translate3d(${geometry.panX*camera}px,${geometry.panY*camera}px,0) scale(${zoom})`;
+  dust.style.transform=`translate3d(${-55*camera}%,${-35*camera}%,0) scale(${1+camera*6})`;
   heroCopy.style.opacity=String(1-smooth(.015,.19,p));
-  heroCopy.style.transform='translate3d(0,'+(-smooth(0,.23,p)*75)+'px,0)';
+  heroCopy.style.transform='translate3d(0,'+(-smooth(0,.23,p)*18)+'px,0)';
   hint.style.opacity=String(1-smooth(0,.1,p));
   hint.style.pointerEvents=p>.12?'none':'';
-  clouds.forEach((cloud,i)=>{
-   const side=i===0?-1:1;
-   const depth=i===2?.15:1;
-   cloud.style.transform='translate3d('+(side*camera*innerWidth*.52*depth)+'px,'+(-camera*innerHeight*.19*depth)+'px,0) scale('+(1+camera*.65*depth)+')';
-  });
   const endOpacity=smooth(.66,.79,p);
   ending.style.opacity=String(endOpacity);
   ending.style.transform='translate3d(0,'+((1-endOpacity)*20)+'px,0)';
@@ -79,6 +77,7 @@
   processLine.style.transform='scaleX('+processProgress+')';
  }
  function schedule(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+ scene.addEventListener('load',measure);
  addEventListener('scroll',schedule,{passive:true});
  addEventListener('resize',measure,{passive:true});
  addEventListener('load',measure,{once:true});
@@ -86,7 +85,7 @@
  systemReduced.addEventListener('change',()=>requestAnimationFrame(measure));
  document.getElementById('motion-toggle').addEventListener('click',()=>{
   if(!enabled()){
-   ending.style.opacity='0';wash.style.opacity='0';hint.style.pointerEvents='';portal.style.transform='';portal.style.opacity='';
+   ending.style.opacity='0';wash.style.opacity='0';hint.style.pointerEvents='';dust.style.transform='';
   }
   requestAnimationFrame(measure);
  });
