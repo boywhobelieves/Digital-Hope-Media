@@ -70,3 +70,15 @@
   addEventListener('resize',measure);
   update();
 })();
+
+// Keep the mobile controls outside the reading area.
+(() => {
+  const controls = document.querySelector('.motion-controls');
+  const mobile = matchMedia('(max-width: 960px)');
+  function placeControls() {
+    const target = mobile.matches ? document.querySelector('#mobile-motion') : document.body;
+    target.append(controls);
+  }
+  mobile.addEventListener('change',placeControls);
+  placeControls();
+})();

@@ -2,19 +2,21 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
   <title>Digital Marketing Company in India | Digital Hope Media</title>
   <meta name="description" content="Meet Digital Hope Media, a digital marketing company in India bringing SEO, AI search, paid ads and creative strategy together for ambitious brands.">
   <link rel="canonical" href="https://digitalhopemedia.in/">
   <meta name="theme-color" content="#245466">
+  <link rel="icon" href="assets/digital-hope-media.svg">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="concept03.css?v=classic1">
   <link rel="preload" href="assets/journey-landscape.webp" as="image">
-  <link rel="stylesheet" href="homepage.css?v=cards1">
+  <link rel="stylesheet" href="homepage.css?v=studio3">
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <filter id="clean-alpha"><feComponentTransfer><feFuncA type="linear" slope="6" intercept="-5"/></feComponentTransfer></filter>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -27,23 +29,28 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
- <a class="wordmark" href="./" aria-label="Digital Hope Media home"><img src="assets/digital-hope-media.svg" width="2000" height="2000" alt="Digital Hope Media"></a>
+ <a class="wordmark" href="#top" aria-label="Digital Hope Media home"><img src="assets/digital-hope-media.svg" width="2000" height="2000" alt="Digital Hope Media"></a>
 <button id="menu-toggle" class="icon-button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg><use href="#menu"/></svg></button>
 <nav id="navigation" aria-label="Main">
+<a class="compact-only" href="#top">Home</a>
 <details class="dropdown"><summary>Services<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
- <div class="choices">
-<a data-route="/services/" href="#services">All Services</a>
+ <div class="choices service-menu">
+<details class="family" open><summary>Search & AI</summary>
 <a data-route="/services/seo/" href="#seo">SEO Services</a>
-<a data-route="/services/ai-seo/" href="#ai-seo">AI Search Optimisation</a>
-<a data-route="/services/paid-advertising/" href="#paid-advertising">Performance Marketing</a>
-<a data-route="/services/social-media/" href="#social-media">Social Media Marketing</a>
-<a data-route="/services/email-marketing/" href="#email-marketing">Email Marketing</a>
-<a data-route="/services/branding-creative/" href="#branding-creative">Branding &amp; Creative</a>
-<a data-route="/services/website-design/" href="#website-design">Website Design &amp; Development</a>
 <a data-route="/services/seo/technical-seo/" href="#seo">Technical SEO</a>
 <a data-route="/services/seo/local-seo/" href="#seo">Local SEO</a>
+<a data-route="/services/ai-seo/" href="#ai-seo">AI Search Optimisation</a></details>
+<details class="family" open><summary>Paid advertising</summary>
+<a data-route="/services/paid-advertising/" href="#paid-advertising">Performance Marketing</a>
 <a data-route="/services/paid-advertising/google-ads/" href="#paid-advertising">Google Ads</a>
-<a data-route="/services/paid-advertising/meta-ads/" href="#paid-advertising">Meta Ads</a></div></details>
+<a data-route="/services/paid-advertising/meta-ads/" href="#paid-advertising">Meta Ads</a></details>
+<details class="family" open><summary>Social & email</summary>
+<a data-route="/services/social-media/" href="#social-media">Social Media Marketing</a>
+<a data-route="/services/email-marketing/" href="#email-marketing">Email Marketing</a></details>
+<details class="family" open><summary>Brand & web</summary>
+<a data-route="/services/branding-creative/" href="#branding-creative">Branding &amp; Creative</a>
+<a data-route="/services/website-design/" href="#website-design">Website Design &amp; Development</a></details>
+<a data-route="/services/" href="#services">All Services</a></div></details>
 <a data-route="/about/" href="#about">About Us</a>
 <details class="dropdown"><summary>Locations<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
  <div class="choices">
@@ -53,6 +60,8 @@
 <a data-route="/locations/mohali/" href="#mohali">Mohali</a></div></details>
 <span class="pending" data-route="/insights/">Insights</span>
 <a data-route="/contact/" href="#contact">Contact</a>
+<a class="compact-only button button-gold" href="#contact">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<img class="compact-only" src="assets/creative.webp" alt="" loading="lazy" width="112" height="75">
 </nav>
 <a class="button button-gold" data-route="/contact/" href="#contact">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </header>
@@ -62,7 +71,7 @@
   <img class="hero-landscape" src="assets/journey-landscape.webp" alt="" fetchpriority="high" width="1774" height="887">
   <div class="hero-sky" aria-hidden="true"></div>
   <div class="hero-copy">
-<h1 id="hero-title">For Brands That Hope for More.</h1>
+<h1 id="hero-title">For Brands<br class="portrait"> That <mark>Hope<br class="portrait"> for More.</mark></h1>
 <p>More eyes on your brand. More conversations with the right people. More reasons for customers to choose you.</p>
 <p>We’re Digital Hope Media, a digital marketing company in India bringing imagination, strategy and technology together to make it happen.</p>
 <div class="actions">
@@ -76,6 +85,7 @@
 <div class="journey-wash" aria-hidden="true"></div>
 </div></section>
 
+<div id="mobile-motion"></div>
 <section class="brands" id="brands" aria-labelledby="brands-title">
 <div class="container"><h2 id="brands-title">Good company to be in.</h2>
 <p>A few of the brands we’ve had the pleasure of working with.</p>
@@ -95,7 +105,9 @@
 <span class="client-logo"><img src="assets/dhm-client-alexander-julian.jpg" alt="Alexander Julian Photography" width="180" height="72" loading="lazy"></span></div></div></div></section>
 
 <section class="band container split" id="about">
-<div><p class="eyebrow">A LITTLE ABOUT US</p><h2>Somewhere between a big idea <mark>and a big deal, there’s us.</mark></h2></div><div>
+<div><p class="eyebrow">A LITTLE ABOUT US</p><h2>Somewhere between a big idea and a big deal, <mark>there’s us.</mark></h2></div>
+<div class="factory" aria-hidden="true"><img src="assets/idea-factory.webp" srcset="assets/idea-factory-small.webp 580w, assets/idea-factory.webp 1080w" sizes="(max-width:800px) 85vw, 48vw" alt="" loading="lazy" width="1080" height="864"></div>
+<div class="intro-copy">
 <p>Every brand starts with a little hope.</p>
 <p>The hope of being discovered. Of becoming someone’s first choice. Of turning an idea that started on a piece of paper into something people remember.</p>
 <p>That’s where we come in.</p>
@@ -103,151 +115,158 @@
 <a class="button button-gold" data-route="/about/" href="#why">Get to Know Us<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
 
 <section class="band catalogue" id="services"><div class="container">
-<div class="lead"><h2 class="eyebrow">Digital Marketing Services in India</h2><strong class="display">A little imagination. <mark>A whole lot of know-how.</mark></strong>
+<div class="lead"><h2 class="eyebrow">Digital Marketing Services in India</h2><strong class="display">A little imagination. <span>A whole lot of <mark>know-how.</mark></span></strong>
 <p>Getting discovered is one thing. Getting chosen is another. From search engines to social feeds, we bring together the services your brand needs to do both.</p></div>
 <div class="rail-controls">
   <button class="icon-button" id="previous-service" aria-label="Previous service" aria-controls="service-list"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
   <span id="service-count" role="status"></span>
   <button class="icon-button" id="next-service" aria-label="Next service" aria-controls="service-list"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </div>
-<div class="offers" id="service-list" role="region" aria-label="Marketing services" aria-roledescription="carousel" tabindex="0">
-<article id="seo"><div>
-<h3>SEO Services</h3><strong>Hide and seek is fun. Unless you’re the brand.</strong>
+<div class="offers" id="service-list" tabindex="0" role="region" aria-label="Marketing services" aria-roledescription="carousel">
+<article id="seo" tabindex="-1">
+<div class="card-model"><img src="assets/search.webp" width="1536" height="1024" loading="lazy" alt=""></div><h3>SEO Services</h3><strong>Hide and seek is fun. Unless you’re the brand.</strong>
 <p>We find out what your customers search for, fix the issues that make your website hard to find and create content that answers their questions.</p>
-<button type="button" class="text-link" data-route="/services/seo/" aria-haspopup="dialog">Explore SEO Services<svg aria-hidden="true"><use href="#arrow"/></svg></button></div><img src="assets/search.webp" width="1536" height="1024" loading="lazy" alt=""></article>
-
-<article id="ai-seo"><div>
-<h3>AI SEO, AEO &amp; GEO</h3><strong>The way people search has changed. Has your brand?</strong>
+<button type="button" class="text-link" data-route="/services/seo/" aria-haspopup="dialog">Explore SEO Services<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article id="ai-seo" tabindex="-1">
+<div class="card-model"><span aria-hidden="true" class="clay" style="background-position:0.0000% 100%"></span></div><h3>AI SEO, AEO &amp; GEO</h3><strong>The way people search has changed. Has your brand?</strong>
 <p>People ask ChatGPT and Gemini for advice, comparisons and recommendations. We help make your expertise easier to find and reference through answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
-<button type="button" class="text-link" data-route="/services/ai-seo/" aria-haspopup="dialog">Explore AI Search Optimisation<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></article>
-
-<article id="paid-advertising"><div>
-<h3>Performance Marketing</h3><strong>Give every click a purpose.</strong>
+<button type="button" class="text-link" data-route="/services/ai-seo/" aria-haspopup="dialog">Explore AI Search Optimisation<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article id="paid-advertising" tabindex="-1">
+<div class="card-model"><img src="assets/ads.webp" width="1536" height="1024" loading="lazy" alt=""></div><h3>Performance Marketing</h3><strong>Give every click a purpose.</strong>
 <p>Whether you want more enquiries, bookings or purchases, we build Google and Meta campaigns around that goal. Then we test audiences, ads and landing pages to see where your budget works hardest.</p>
-<button type="button" class="text-link" data-route="/services/paid-advertising/" aria-haspopup="dialog">Explore Performance Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></button></div><img src="assets/ads.webp" width="1536" height="1024" loading="lazy" alt=""></article>
-
-<article id="social-media"><div>
-<h3>Social Media Marketing Services</h3><strong>Give thumbs a reason to stop.</strong>
+<button type="button" class="text-link" data-route="/services/paid-advertising/" aria-haspopup="dialog">Explore Performance Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article id="social-media" tabindex="-1">
+<div class="card-model"><img src="assets/creative.webp" width="1536" height="1024" loading="lazy" alt=""></div><h3>Social Media Marketing Services</h3><strong>Give thumbs a reason to stop.</strong>
 <p>From the idea behind your next reel to the conversations in your comments, we help your brand develop a personality people recognise, enjoy and want to engage with.</p>
-<button type="button" class="text-link" data-route="/services/social-media/" aria-haspopup="dialog">Explore Social Media Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></button></div><img src="assets/creative.webp" width="1536" height="1024" loading="lazy" alt=""></article>
-
-<article id="email-marketing"><div>
-<h3>Email Marketing Services</h3><strong>Make opening your emails a good habit.</strong>
+<button type="button" class="text-link" data-route="/services/social-media/" aria-haspopup="dialog">Explore Social Media Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article id="email-marketing" tabindex="-1">
+<div class="card-model"><span aria-hidden="true" class="clay" style="background-position:33.3333% 100%"></span></div><h3>Email Marketing Services</h3><strong>Make opening your emails a good habit.</strong>
 <p>Welcome new customers, reconnect with familiar faces and give people a reason to come back. We plan campaigns and automated emails around the moments your customers care about.</p>
-<button type="button" class="text-link" data-route="/services/email-marketing/" aria-haspopup="dialog">Explore Email Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></article>
-
-<article id="branding-creative"><div>
-<h3>Branding &amp; Creative Services</h3><strong>First impressions deserve a little more thought.</strong>
+<button type="button" class="text-link" data-route="/services/email-marketing/" aria-haspopup="dialog">Explore Email Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article id="branding-creative" tabindex="-1">
+<div class="card-model"><span aria-hidden="true" class="clay" style="background-position:66.6667% 100%"></span></div><h3>Branding &amp; Creative Services</h3><strong>First impressions deserve a little more thought.</strong>
 <p>We turn your brand’s personality into a visual identity. From your logo to your next campaign, we make the details feel unmistakably yours.</p>
-<button type="button" class="text-link" data-route="/services/branding-creative/" aria-haspopup="dialog">Explore Branding &amp; Creative<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></article>
-
-<article id="website-design"><div>
-<h3>Website Design &amp; Development</h3><strong>A website with good looks and good instincts.</strong>
+<button type="button" class="text-link" data-route="/services/branding-creative/" aria-haspopup="dialog">Explore Branding &amp; Creative<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
+<article id="website-design" tabindex="-1">
+<div class="card-model"><img src="assets/web.webp" width="1536" height="1024" loading="lazy" alt=""></div><h3>Website Design &amp; Development</h3><strong>A website with good looks and good instincts.</strong>
 <p>We design responsive websites and landing pages that help visitors understand your business, explore what you offer and take the next step, from booking a call to placing an order.</p>
-<button type="button" class="text-link" data-route="/services/website-design/" aria-haspopup="dialog">Explore Website Design<svg aria-hidden="true"><use href="#arrow"/></svg></button></div><img src="assets/web.webp" width="1536" height="1024" loading="lazy" alt=""></article>
+<button type="button" class="text-link" data-route="/services/website-design/" aria-haspopup="dialog">Explore Website Design<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
 </div><div class="centre">
 <button class="button button-gold" data-route="/services/" id="all-services" aria-haspopup="dialog">Discover All Our Services<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></section>
 
-<section class="band container" id="why">
-<div class="split"><div><p class="eyebrow">WHY DIGITAL HOPE MEDIA?</p><h2>Your marketing deserves <mark>a group chat.</mark></h2><div class="bubbles">
-<p>Your SEO knows what people are searching for.</p>
-<p>Your ads know what gets them clicking.</p>
-<p>Your social media knows what gets them talking.</p></div></div>
-<div><p class="standout">Imagine what happens when they start sharing notes.</p>
-<p>A question in your comments could inspire your next search article. A headline that works in an ad could make your homepage clearer. We bring those insights together so every channel has something to learn from the others.</p>
-<a class="button button-gold" data-route="/contact/" href="#contact">Let’s Work Together<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-<div class="values"><div>
-<h3>Creativity with a curious mind.</h3>
-<p>We ask questions, challenge assumptions and look for ideas beyond the brief.</p></div>
-<div>
-<h3>Decisions backed by data.</h3>
-<p>We look at which searches, ads and pages lead to meaningful enquiries or sales. That helps us decide what to change next.</p></div>
-<div>
-<h3>Everything works together.</h3>
-<p>We plan your website, advertising, search and content around the same business goals.</p></div>
-<div>
-<h3>Transparency comes naturally.</h3>
-<p>You’ll know what we’re working on, why we’re doing it and how it’s performing. Expect straightforward conversations and reports that make sense.</p></div>
-</div></section>
-
-<section class="band worlds"><div class="container">
+<section class="band" id="why"><div class="container conversation">
+<div class="why-copy"><p class="eyebrow">WHY DIGITAL HOPE MEDIA?</p><h2>Your marketing deserves <mark>a group chat.</mark></h2><p class="standout">Imagine what happens when your SEO, advertising, content and website actually start talking to each other.</p>
+<p>That’s how we like to work. We bring the different parts of your marketing together, give them a shared goal and make sure you always know what’s happening.</p>
+</div>
+<div class="chat">
+<svg viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 48 C50 -35 472 16 454 140 S32 111 42 244 S470 210 452 340 S38 308 48 449"/></svg>
+<div class="line" style="--start: 0.00s">
+<div class="avatar"><img src="assets/search.webp" width="1536" height="1024" loading="lazy" alt=""></div><div class="message"><strong>SEO</strong><p>People are searching for this.</p><i aria-hidden="true"></i></div></div>
+<div class="line" style="--start: 1.15s">
+<div class="avatar"><img src="assets/ads.webp" width="1536" height="1024" loading="lazy" alt=""></div><div class="message"><strong>Paid Ads</strong><p>Let’s get it in front of them.</p><i aria-hidden="true"></i></div></div>
+<div class="line" style="--start: 2.30s">
+<div class="avatar"><img src="assets/creative.webp" width="1536" height="1024" loading="lazy" alt=""></div><div class="message"><strong>Social Media</strong><p>I’ll give them something to remember.</p><i aria-hidden="true"></i></div></div>
+<div class="line" style="--start: 3.45s">
+<div class="avatar"><span aria-hidden="true" class="clay" style="background-position:33.3333% 100%"></span></div><div class="message"><strong>Email Marketing</strong><p>And I’ll bring them back.</p><i aria-hidden="true"></i></div></div>
+<div class="line" style="--start: 4.60s">
+<div class="avatar"><img src="assets/digital-hope-media.svg" alt="" loading="lazy"></div><div class="message"><strong>Digital Hope Media</strong><p>Now we’re talking.</p><i aria-hidden="true"></i></div></div>
+<button type="button" id="again"><svg aria-hidden="true"><use href="#replay-icon"/></svg> Replay chat</button></div>
+<div class="values">
+<div><h3>Creativity with a curious mind.</h3><p>We ask questions, explore possibilities and give good ideas room to grow.</p></div>
+<div><h3>One person you can reach.</h3><p>Speak directly with the person who understands your business and manages your marketing.</p></div>
+<div><h3>Everything works together.</h3><p>Your search, advertising, content and website all pull in the same direction.</p></div>
+<div><h3>Numbers that make sense.</h3><p>Understand what changed, what we learned and what we’re doing next.</p></div>
+</div>
+<a class="button button-gold" data-route="/contact/" href="#contact">Let’s Talk Strategy<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
+<section class="band stories" id="stories"><div class="container">
+<i class="object quotation" aria-hidden="true"></i>
+<p class="eyebrow">CLIENT STORIES</p><h2>We’ve done enough talking.<br><mark>Over to them.</mark></h2>
+<p>What’s it like working with Digital Hope Media? We thought about writing something lovely here. Then we realised our clients could say it better.</p>
+<div class="films" tabindex="0" role="region" aria-label="Client videos">
+<article><div class="pending-film" data-video="" data-poster="" data-captions="">Video awaiting upload</div><h3>Alexander Sogliero</h3><p>Alexander Julian Photography</p></article>
+<article><div class="pending-film" data-video="" data-poster="" data-captions="">Video awaiting upload</div><h3>Sheena</h3><p>Super Fly Honey</p></article>
+<article><div class="pending-film" data-video="" data-poster="" data-captions="">Video awaiting upload</div><h3>Barry Wong</h3><p>Hive Photo Booths</p></article>
+</div></div></section>
+<section class="band worlds" id="industries"><div class="container">
 <div class="split"><div><p class="eyebrow">INDUSTRIES WE WORK WITH</p><h2>Different worlds. Different audiences. <mark>Endless possibilities.</mark></h2></div><div>
 <p>Selling a product, filling a classroom and helping someone find the right legal advice call for very different conversations.</p>
 <p>We take the time to understand your industry, your customers and what makes them choose one brand over another.</p></div></div>
 <div class="sectors">
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 8h22l2 21H3L5 8ZM10 12V8a6 6 0 0 1 12 0v4"/></svg>
-<h3>Ecommerce &amp; Retail</h3>
-<p>From the first product discovery to the next repeat purchase.</p>
-<button class="sector-action" data-services="seo email-marketing website-design" aria-label="Explore services for Ecommerce &amp; Retail" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:0.0000% 0%"></span>
+<h3>Ecommerce &amp; Retail</h3></summary><p>From the first product discovery to the next repeat purchase.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M1 12l15-8 15 8-15 8L1 12Zm6 4v8q9 7 18 0v-8m5-3v12"/></svg>
-<h3>Education &amp; EdTech</h3>
-<p>Helping the right learners discover the right opportunities.</p>
-<button class="sector-action" data-services="paid-advertising seo social-media" aria-label="Explore services for Education &amp; EdTech" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:33.3333% 0%"></span>
+<h3>Education &amp; EdTech</h3></summary><p>Helping the right learners discover the right opportunities.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 9l-8 7 8 7m12-14 8 7-8 7M19 4l-6 24"/></svg>
-<h3>Technology &amp; SaaS</h3>
-<p>Making complex solutions easier to understand, discover and choose.</p>
-<button class="sector-action" data-services="ai-seo website-design email-marketing" aria-label="Explore services for Technology &amp; SaaS" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:66.6667% 0%"></span>
+<h3>Technology &amp; SaaS</h3></summary><p>Making complex solutions easier to understand, discover and choose.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 10h26L16 3 3 10Zm4 4v11m6-11v11m6-11v11m6-11v11M3 28h26"/></svg>
-<h3>Legal &amp; Professional Services</h3>
-<p>Building visibility and trust when expertise matters most.</p>
-<button class="sector-action" data-services="seo ai-seo website-design" aria-label="Explore services for Legal &amp; Professional Services" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:100.0000% 0%"></span>
+<h3>Legal &amp; Professional Services</h3></summary><p>Building visibility and trust when expertise matters most.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 15L16 3l14 12m-25-2v16h8V19h6v10h8V13"/></svg>
-<h3>Real Estate &amp; Construction</h3>
-<p>Helping people discover where their next chapter begins.</p>
-<button class="sector-action" data-services="paid-advertising website-design seo" aria-label="Explore services for Real Estate &amp; Construction" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:0.0000% 50%"></span>
+<h3>Real Estate &amp; Construction</h3></summary><p>Helping people discover where their next chapter begins.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 4v7q0 6 5 6t5-6V4M9 4v25m17 0V3q-7 4-6 16h6"/></svg>
-<h3>Food &amp; Beverage</h3>
-<p>Giving customers something to crave before their first bite.</p>
-<button class="sector-action" data-services="social-media branding-creative seo" aria-label="Explore services for Food &amp; Beverage" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:33.3333% 50%"></span>
+<h3>Food &amp; Beverage</h3></summary><p>Giving customers something to crave before their first bite.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 4h13l13 13-12 12L3 15V4Zm8 6a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg>
-<h3>Fashion &amp; Lifestyle</h3>
-<p>Bringing the personality behind your products to life.</p>
-<button class="sector-action" data-services="branding-creative social-media email-marketing" aria-label="Explore services for Fashion &amp; Lifestyle" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:66.6667% 50%"></span>
+<h3>Fashion &amp; Lifestyle</h3></summary><p>Bringing the personality behind your products to life.</p></details></article>
 
-<article><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 28C-14 7 11-3 16 10 21-3 46 7 16 28ZM5 17h7l2-4 4 8 2-4h7"/></svg>
-<h3>Health &amp; Wellness</h3>
-<p>Helping people find services that meet their needs.</p>
-<button class="sector-action" data-services="seo social-media website-design" aria-label="Explore services for Health &amp; Wellness" aria-haspopup="dialog">Explore services<svg aria-hidden="true"><use href="#diagonal"/></svg></button></article>
+<article><details open><summary><span aria-hidden="true" class="clay" style="background-position:100.0000% 50%"></span>
+<h3>Health &amp; Wellness</h3></summary><p>Helping people find services that meet their needs.</p></details></article>
 
 </div><div class="centre"><strong>Don’t see your industry here?</strong>
 <p>Good. We love a little homework.</p>
 <a class="button button-gold" data-route="/contact/" href="#contact">Tell Us About Your Business<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
 
-<section class="container band split">
-<div><p class="eyebrow">HOW WE WORK</p><h2>How <mark>a little hope</mark> becomes a plan.</h2></div><div class="steps"><div>
-<h3>01. We get curious.</h3>
-<p>Before we talk about campaigns, we talk about you. Your business, your customers, your challenges and where you want to go.</p></div>
-<div>
-<h3>02. We connect the dots.</h3>
-<p>We research your market, explore search behaviour and study competitors to find opportunities worth pursuing.</p></div>
-<div>
-<h3>03. We bring ideas to life.</h3>
-<p>A customer question becomes a useful guide. A product benefit becomes an ad. A curious visitor finds a landing page that answers their next question.</p></div>
-<div>
-<h3>04. We learn and improve.</h3>
-<p>We measure performance, test new ideas and refine our approach as we learn what works best for your brand.</p></div>
-<strong>And then? We get curious all over again.</strong>
-<a class="button button-gold" data-route="/contact/" href="#contact">Start a Conversation<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
-
-<section class="band places" id="locations"><div class="container split">
-<div><p class="eyebrow">WHERE WE WORK</p><h2>Rooted in India. <mark>Curious about the world.</mark></h2>
-<p>Great ideas travel well.</p>
+<section class="band" id="process"><div class="container">
+<div class="split"><div><p class="eyebrow">HOW WE WORK</p><h2>How <mark>a little hope</mark><br> becomes a plan.</h2></div><p>Every business starts somewhere. Here’s how we turn where you are into where you want to go.</p></div>
+<div class="timeline">
+<svg aria-hidden="true" viewBox="0 0 800 50" preserveAspectRatio="none"><path pathLength="1" d="M0 25 Q50 0 100 25 T200 25 T300 25 T400 25 T500 25 T600 25 T700 25 T800 25"/></svg>
+<article><b>01</b><i aria-hidden="true" class="object"></i><h3>We get curious.</h3><p>We learn about your business, your customers and what you’re hoping to achieve.</p></article>
+<article><b>02</b><i aria-hidden="true" class="object"></i><h3>We connect the dots.</h3><p>We identify opportunities and build a strategy around your goals.</p></article>
+<article><b>03</b><i aria-hidden="true" class="object"></i><h3>We make it happen.</h3><p>Campaigns go live, content takes shape and your strategy gets moving.</p></article>
+<article><b>04</b><i aria-hidden="true" class="object"></i><h3>We learn. We improve.</h3><p>We review performance, test new ideas and make the next move smarter.</p></article>
+</div></div></section>
+<section class="band container checkup" id="free-audit">
+<div><p class="eyebrow">FREE DIGITAL MARKETING AUDIT</p><h2>Your marketing might be sitting on a few <mark>bright ideas.</mark></h2>
+<p class="standout">Let’s find them.</p>
+<p>We’ll take a closer look at your website, search visibility and online presence to uncover missed opportunities and give you a clearer idea of what to work on next.</p>
+<ul><li><strong>Getting found.</strong> How easily potential customers can discover your business.</li>
+<li><strong>Getting noticed.</strong> How clearly your website communicates what makes you different.</li>
+<li><strong>Getting enquiries.</strong> What might be stopping visitors from taking the next step.</li></ul>
+<button class="button button-ocean" id="audit-open" aria-haspopup="dialog">Get My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button><small>Free, personalised and jargon-free.</small></div>
+<i class="object browser-art" aria-hidden="true"><i class="object lens"></i></i></section>
+<section class="voices band" aria-label="Client testimonials">
+<div class="container"><p class="eyebrow">KIND WORDS</p><h2>Good people.<br><mark>Good things to say.</mark></h2>
+<p>A little love from the people on the other side of the screen.</p>
+<div class="review-controls"><button class="icon-button" aria-label="Previous review">←</button><button id="quote-toggle">Pause testimonials</button><button class="icon-button" aria-label="Next review">→</button></div>
+<div class="quote-window" tabindex="0" aria-label="Client reviews" role="region"><div class="quote-set">
+<figure><span aria-label="5 out of 5 stars">★★★★★</span><blockquote>“Great work quality and professional!”</blockquote><figcaption><strong>Elena Giannattasio</strong><span>Multi-Jurisdictional Divorce</span><small>Ashish · Upwork · 29 December 2025</small></figcaption></figure>
+<figure><span aria-label="5 out of 5 stars">★★★★★</span><blockquote>“His communication was smooth, his work was top-quality and he consistently showed a commitment to helping my business succeed.”</blockquote><figcaption><strong>Sauhaard</strong><span>Yoga Trans</span><small>Ashish · Upwork · 17 August 2025 · excerpt</small></figcaption></figure>
+<figure><span aria-label="5 out of 5 stars">★★★★★</span><blockquote>“You can tell he is very skilled with SEO work and is also an excellent communicator.”</blockquote><figcaption><strong>Alexander Sogliero</strong><span>Alexander Julian Photography</span><small>Ashish · Upwork · 12 July 2025 · excerpt</small></figcaption></figure>
+</div></div></div></section>
+<section class="band places" id="locations"><div class="container atlas">
+<div><p class="eyebrow">WHERE WE WORK</p><h2>Rooted in India. Curious about <mark>the world.</mark></h2>
+</div>
+<div class="planet">
+<img src="assets/world.webp" srcset="assets/world-small.webp 580w, assets/world.webp 1080w" sizes="(max-width:800px) 78vw, 45vw" width="1080" height="1080" loading="lazy" alt="">
+<svg aria-hidden="true" viewBox="0 0 500 500"><path pathLength="1" d="M26 255 C-65 450 541 252 473 128"/></svg>
+<img class="wisp" src="assets/cloud.webp" alt="" loading="lazy" width="160" height="80">
+<ul aria-label="Target markets"><li>India</li><li>United States</li><li>United Kingdom</li><li>Australia</li></ul>
+</div>
+<div class="local-copy"><p>Great ideas travel well.</p>
 <p>Based in India, we work with businesses at home and overseas. We adapt our strategy to the language your customers use, where they look for answers and how they decide what to buy.</p>
 <p>Whether you’re looking to reach customers in your neighbourhood or introduce your brand to a new market, we’d love to hear what you’re hoping to achieve.</p></div><div class="cities">
 <h3>Explore our digital marketing services by location</h3>
-<button class="city" id="rohtak" data-route="/locations/rohtak/" aria-haspopup="dialog">Digital Marketing Agency in Rohtak<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
-<button class="city" id="chandigarh" data-route="/locations/chandigarh/" aria-haspopup="dialog">Digital Marketing Agency in Chandigarh<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
-<button class="city" id="mohali" data-route="/locations/mohali/" aria-haspopup="dialog">Digital Marketing Company in Mohali<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+<a class="city" id="rohtak" href="/locations/rohtak/" data-route="/locations/rohtak/" aria-haspopup="dialog">Digital Marketing Agency in Rohtak<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+<a class="city" id="chandigarh" href="/locations/chandigarh/" data-route="/locations/chandigarh/" aria-haspopup="dialog">Digital Marketing Agency in Chandigarh<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+<a class="city" id="mohali" href="/locations/mohali/" data-route="/locations/mohali/" aria-haspopup="dialog">Digital Marketing Company in Mohali<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
 <button class="button button-gold" data-route="/locations/" aria-haspopup="dialog">Explore All Locations<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></section>
 
-<section class="container band split" id="faq">
-<div><h2 class="eyebrow">Frequently Asked Questions</h2><strong class="display">Good questions lead to <mark>good things.</mark></strong></div><div class="questions">
+<section class="band" id="faq"><div class="container split">
+<div><h2 class="eyebrow">Frequently Asked Questions</h2><strong class="display">Good questions lead to <mark>good things.</mark></strong><div class="curious" aria-hidden="true"><i class="object question"></i><img src="assets/cloud.webp" loading="lazy" width="120" height="60" alt=""></div></div><div class="questions">
 <details><summary>
 <h3>What does Digital Hope Media do?</h3><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
 <p>Digital Hope Media is a full-service digital marketing company in India. We help brands get discovered through search, reach customers through advertising and build lasting relationships through social media and email. We also create brand identities and websites.</p></details>
@@ -272,10 +291,10 @@
 <details><summary>
 <h3>How do I get started with Digital Hope Media?</h3><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
 <p>Tell us a little about your business and what you’re hoping to achieve. We’ll discuss your goals, look at what you’re already doing and recommend a way forward.</p></details>
-<a class="button button-gold" data-route="/contact/" href="#contact">Still Curious? Ask Us<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
+<a class="button button-gold" data-route="/contact/" href="#contact">Still Curious? Ask Us<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
 
 <section class="band invitation centre" id="contact">
-<div class="container"><h2>So, what are you hoping for?</h2>
+<div class="container"><h2>So, what are you <mark>hoping for?</mark></h2>
 <p>A brand people remember?</p>
 <p>A website that works a little harder?</p>
 <p>More customers who are genuinely interested in what you do?</p>
@@ -283,9 +302,9 @@
 <button class="button button-gold" data-route="/contact/" id="brief-open" aria-haspopup="dialog">Let’s Make It Happen<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
 </section></main>
 <footer><div class="container">
-<div class="foot-grid"><div class="footer-brand"> <a class="wordmark" href="./" aria-label="Digital Hope Media home"><img src="assets/digital-hope-media.svg" width="2000" height="2000" alt="Digital Hope Media"></a><strong>Digital Hope Media</strong>
-<p>Where your ideas find hope. ☀️</p>
-<p>Creative thinking, connected marketing and a little sunshine for ambitious brands.</p></div><div><strong>Services</strong>
+<div class="foot-grid"><div class="footer-brand"> <a class="wordmark" href="#top" aria-label="Digital Hope Media home"><img src="assets/digital-hope-media.svg" width="2000" height="2000" alt="Digital Hope Media"></a><strong>Digital Hope Media</strong>
+<p>Where your ideas find hope. <i class="clay sun" aria-hidden="true"></i></p>
+<p>Creative thinking, connected marketing and a little sunshine for ambitious brands.</p></div><details open><summary>Services</summary>
 <a data-route="/services/" href="#services">All Services</a>
 <a data-route="/services/seo/" href="#seo">SEO Services</a>
 <a data-route="/services/ai-seo/" href="#ai-seo">AI Search Optimisation</a>
@@ -293,18 +312,19 @@
 <a data-route="/services/social-media/" href="#social-media">Social Media Marketing</a>
 <a data-route="/services/email-marketing/" href="#email-marketing">Email Marketing</a>
 <a data-route="/services/branding-creative/" href="#branding-creative">Branding &amp; Creative</a>
-<a data-route="/services/website-design/" href="#website-design">Website Design &amp; Development</a></div>
-<div><strong>Explore</strong>
-<a data-route="/" href="./">Home</a>
+<a data-route="/services/website-design/" href="#website-design">Website Design &amp; Development</a></details>
+<details open><summary>Company</summary>
+<a data-route="/" href="#top">Home</a>
 <a data-route="/about/" href="#about">About Us</a>
 <span class="pending" data-route="/insights/">Insights</span>
-<a data-route="/contact/" href="#contact">Contact Us</a></div>
-<div><strong>Locations</strong>
+</details>
+<details open><summary>Locations</summary>
 <a data-route="/locations/" href="#locations">All Locations</a>
 <a data-route="/locations/rohtak/" href="#rohtak">Rohtak</a>
 <a data-route="/locations/chandigarh/" href="#chandigarh">Chandigarh</a>
-<a data-route="/locations/mohali/" href="#mohali">Mohali</a></div>
-</div><div class="legal">
+<a data-route="/locations/mohali/" href="#mohali">Mohali</a></details>
+<details open><summary>Contact</summary><a data-route="/contact/" href="#contact">Contact Us</a><a href="#free-audit">Free Audit</a></details>
+</div><a href="#top" class="back">Back to top <span aria-hidden="true">↑</span></a><div class="legal">
 <p>© <span id="year">2026</span> Digital Hope Media. All rights reserved.</p><span class="pending" data-route="/privacy-policy/">Privacy Policy</span><span class="pending" data-route="/terms-and-conditions/">Terms &amp; Conditions</span></div>
 </div></footer>
 <dialog id="explore" aria-labelledby="explore-title">
@@ -314,6 +334,17 @@
   <div id="explore-copy"></div>
   <button class="button button-gold" id="talk">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </dialog>
+<dialog id="player" aria-labelledby="film-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close"><svg><use href="#close"/></svg></button></form><h2 id="film-title"></h2><p>Preview only. The client video hasn’t been supplied yet.</p><video controls playsinline preload="none" hidden></video></dialog>
+<dialog id="audit" aria-labelledby="audit-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close"><svg><use href="#close"/></svg></button></form><h2 id="audit-title">Get My Free Audit</h2>
+<form id="request" data-endpoint="">
+<label>Name<input name="name" autocomplete="name" required pattern=".*\S.*"></label>
+<label>Business email<input type="email" name="email" autocomplete="email" required></label>
+<label>Website URL<input type="url" name="website" placeholder="https://example.com" pattern="https?://.+" required></label>
+<label>What would you like to improve? (optional)<select name="goal"><option value="">Choose a focus</option>
+<option>Search engine visibility</option><option>AI search visibility</option><option>Google Ads and paid advertising</option><option>Social media presence</option><option>Website conversions</option><option>Overall digital marketing</option><option>I’m not sure yet</option></select></label>
+<label>Additional information (optional)<textarea name="notes" rows="2"></textarea></label>
+<button class="button button-ocean">Send Me My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button></form>
+<p role="status"></p></dialog>
 <dialog id="brief" aria-labelledby="brief-title">
 <form method="dialog">
 <button class="icon-button" aria-label="Close"><svg><use href="#close"/></svg></button></form>
@@ -327,6 +358,6 @@
  <button class="icon-button" id="motion-toggle" aria-label="Pause decorative motion" aria-pressed="false" title="Pause decorative motion"><svg><use href="#pause"/></svg></button>
  <a class="icon-button" id="replay" href="#top" aria-label="Replay the opening scene" title="Replay the opening scene"><svg><use href="#replay-icon"/></svg></a>
 </div>
-<script src="script.js?v=cards1"></script>
-<script src="motion03.js?v=home2"></script>
+<script src="script.js?v=studio3"></script>
+<script src="motion03.js?v=studio3"></script>
 </body></html>
