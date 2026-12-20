@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>About Digital Hope Media | Digital Marketing Agency in India</title>
+<meta name="description" content="Meet Digital Hope Media, a creative digital marketing agency in India bringing search, advertising, content and imagination together to help brands grow.">
+<link rel="canonical" href="https://digitalhopemedia.in/about-us/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Digital Hope Media | Digital Marketing Agency in India">
+<meta property="og:description" content="Meet Digital Hope Media, a creative digital marketing agency in India bringing search, advertising, content and imagination together to help brands grow.">
+<meta property="og:url" content="https://digitalhopemedia.in/about-us/">
+<meta property="og:image" content="https://boywhobelieves.github.io/Digital-Hope-Media/about-us/island.webp">
+<meta property="og:site_name" content="Digital Hope Media">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","name":"About Digital Hope Media","url":"https://digitalhopemedia.in/about-us/","description":"Meet Digital Hope Media, a creative digital marketing agency in India bringing search, advertising, content and imagination together to help brands grow.","about":{"@type":"Organization","name":"Digital Hope Media","url":"https://digitalhopemedia.in/","logo":"https://digitalhopemedia.in/assets/digital-hope-media.svg"}}
+</script>
+<link rel="icon" href="../assets/digital-hope-media.svg">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../concept03.css">
+<link rel="stylesheet" href="../homepage.css">
+<link rel="stylesheet" href="about.css">
+</head><body id="top">
+{{header}}
+<main id="main">
+<section class="band dawn"><div class="container duet">
+<div><p class="eyebrow">ABOUT DIGITAL HOPE MEDIA</p>
+<h1>Every big idea starts with <mark>a little hope.</mark></h1>
+<p>Somewhere between “What if?” and “We did it!” is where you'll find us.</p>
+<p>We're Digital Hope Media, a creative digital marketing agency in India bringing strategy, imagination and technology together to help ambitious brands find their place in the digital world.</p>
+<a class="button button-ocean" href="#story">Get to Know Us<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="sky"><img src="island.webp" fetchpriority="high" width="1536" height="1024" alt="A floating creative studio lit by a giant idea bulb, with a golden path to its open door"></div>
+</div></section>
+<section class="band" id="story"><div class="container duet">
+<div class="story-intro"><p class="eyebrow">OUR STORY</p><h2>It started with a simple question.<br>What if marketing felt <mark>a little more human?</mark></h2>
+<div class="assemble" aria-hidden="true"><span class="art a0" role="img" aria-label="Search window and miniature globe" style="--x:0%;--y:0%"></span><span class="art a4" role="img" aria-label="Idea bulb with a brush and pencil" style="--x:50%;--y:50%"></span><span class="art a5" role="img" aria-label="Report under a magnifying glass" style="--x:100%;--y:50%"></span></div></div>
+<div><p>Somewhere along the way, marketing became a complicated conversation.</p>
+<p>Rankings. Algorithms. Impressions. Conversions. A hundred different numbers and an increasingly difficult question to answer.</p><blockquote>Is any of this actually helping my business?</blockquote><p>Digital Hope Media grew out of a desire to make that conversation simpler, more meaningful and a lot more creative.</p>
+<p>We wanted to bring the curiosity of a creative studio, the thinking of a strategist and the accountability of a business partner under one roof.</p>
+<p>Today, we bring those worlds together to help brands get discovered, connect with their audiences and turn attention into opportunity.</p>
+<p>And we're still asking questions. Lots of them.</p></div></div></section>
+<section class="band meaning"><div class="container">
+<p class="eyebrow">WHAT'S IN A NAME?</p><h2>Three words.<br><mark>A whole lot of meaning.</mark></h2>
+<div class="words"><article><span class="art a0" role="img" aria-label="Search window and miniature globe" style="--x:0%;--y:0%"></span><div><h3>Digital.</h3><p>Where people discover, explore, compare, connect and make decisions. It's the world we work in, and it's constantly giving us something new to learn.</p></div></article>
+<article><span class="art a1" role="img" aria-label="Sunrise over a golden path" style="--x:50%;--y:0%"></span><div><h3>Hope.</h3><p>The little voice that says, “What if we could do something bigger?”</p>
+<p>It's behind every new business, ambitious idea and exciting next chapter. It's also the reason we do what we do.</p></div></article>
+<article><span class="art a2" role="img" aria-label="Camera, microphone and megaphone" style="--x:100%;--y:0%"></span><div><h3>Media.</h3><p>The stories, experiences and conversations that bring brands closer to people. From a search result to a social post, every interaction is an opportunity to mean something.</p></div></article>
+</div>
+<div class="signature"><div class="join" aria-hidden="true"><span class="art a0" role="img" aria-label="Search window and miniature globe" style="--x:0%;--y:0%"></span><span class="art a1" role="img" aria-label="Sunrise over a golden path" style="--x:50%;--y:0%"></span><span class="art a2" role="img" aria-label="Camera, microphone and megaphone" style="--x:100%;--y:0%"></span></div>
+<p>Together, we're Digital Hope Media.</p>
+<div class="seal"><img loading="lazy" src="../assets/digital-hope-media.svg?v=2" alt="Digital Hope Media"></div>
+<strong>For Brands That Hope for More.</strong></div></div></section>
+<section class="band outlook"><div class="container">
+<p class="eyebrow">THE BIGGER PICTURE</p><h2><mark>A little ambition</mark><br> looks good on everyone.</h2>
+<div class="pair"><article><div class="scene seed" role="img" aria-label="A glowing seed sprouts on an island"></div>
+<p class="eyebrow">OUR MISSION</p><h3>Give good ideas a better chance to grow.</h3><p>To help businesses turn their ambitions into meaningful progress through creative thinking, intelligent digital marketing and a clear understanding of what matters to them.</p></article>
+<article><div class="scene bridge" role="img" aria-label="Golden bridges connect islands towards a rising sun"></div>
+<p class="eyebrow">OUR VISION</p><h3>A world where great ideas get discovered.</h3><p>To build a digital marketing agency that ambitious brands around the world can turn to for fresh perspectives, honest conversations and sustainable growth.</p></article></div></div></section>
+<section class="band difference"><div class="container duet"><div>
+<p class="eyebrow">THE DIGITAL HOPE DIFFERENCE</p><h2>A little left-brain.<br>A little right-brain.<br><mark>A lot of both.</mark></h2>
+<div class="scene balance" role="img" aria-label="A golden sun between search data and creative tools"><i></i></div></div>
+<div><p>We like a good spreadsheet as much as we like a good story.</p>
+<p>Because understanding why someone clicks is just as interesting as creating something worth clicking on.</p><div class="points"><details name="differences" open><summary><span>01</span>Search is where our curiosity begins.</summary><p>From traditional SEO to AI-powered search, we explore how people discover businesses and what makes them choose one brand over another.</p></details>
+<details name="differences" ><summary><span>02</span>Creativity has a job to do.</summary><p>Every headline, campaign, design and piece of content begins with a purpose. We want people to feel something, remember something and take that next step.</p></details>
+<details name="differences" ><summary><span>03</span>Everything talks to everything.</summary><p>Your website, advertising, social media, search strategy and email marketing should be working towards the same business goals. We make those connections happen.</p></details>
+<details name="differences" ><summary><span>04</span>You'll always know what's happening.</summary><p>Clear communication, understandable reports and honest conversations about what's working, what we're learning and what needs to change.</p></details>
+<details name="differences" ><summary><span>05</span>We're comfortably curious.</summary><p>Algorithms change. Customer behaviour evolves. New technologies emerge. We keep exploring, experimenting and asking better questions.</p></details>
+</div><a class="button button-ocean" href="../index.html#services">Explore Our Services<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<section class="band founder"><div class="container">
+<p class="eyebrow">THE PERSON BEHIND THE HOPE</p><h2>Hi, I'm Ashish.<br>And yes, I probably have <mark>too many tabs open.</mark></h2>
+<div class="duet"><figure>
+<div class="founder-frame"><div class="tabs" aria-hidden="true"><span>SEO Ideas</span><span>Campaigns</span><span>AI &amp; Search</span></div>
+<!-- Replace monogram with approved portrait and add verified LinkedIn link below caption. -->
+<div class="monogram" aria-hidden="true">AM</div><span class="idea" aria-hidden="true">One More Idea...</span></div>
+<figcaption><h3>Ashish Mehta</h3>Founder, Digital Hope Media</figcaption></figure>
+<div><p>Some of those tabs are about search engines. A few are campaign dashboards. There's probably a website design I found interesting, an article about AI and at least one idea I haven't quite figured out yet.</p>
+<p>That's a fairly accurate introduction to me.</p>
+<p>Over the years, I've worked with businesses across different industries and markets, helping them navigate SEO, paid advertising, social media and the increasingly complicated world of digital marketing.</p>
+<p>One thing I've learned along the way is that behind every marketing brief is someone trying to build something meaningful.</p>
+<p>And that's the part I enjoy most.</p>
+<p>Getting to know the business, understanding the ambition behind it and figuring out how digital marketing can help bring that ambition a little closer.</p>
+<p>That's what Digital Hope Media is built around.</p></div></div>
+<!-- Founder narrative and proposed quote require approval before publication. -->
+<blockquote>“Every business starts with someone believing an idea could become something more. I want to help them find out just how much more.”<cite>— Ashish Mehta</cite></blockquote>
+</div></section>
+<section class="band principles"><div class="container">
+<p class="eyebrow">WHAT WE BELIEVE IN</p><h2>The things we bring<br>to <mark>every conversation.</mark></h2>
+<div class="tiles"><details open><summary><span class="art a3" role="img" aria-label="Telescope and question mark" style="--x:0%;--y:50%"></span><span>Curiosity</span></summary><h3>Good questions make good things happen.</h3><p>We take the time to understand the business, challenge assumptions and explore possibilities.</p></details>
+<details open><summary><span class="art a4" role="img" aria-label="Idea bulb with a brush and pencil" style="--x:50%;--y:50%"></span><span>Creativity</span></summary><h3>There's usually another way to look at it.</h3><p>We leave room for unexpected ideas, fresh perspectives and a little imagination.</p></details>
+<details open><summary><span class="art a5" role="img" aria-label="Report under a magnifying glass" style="--x:100%;--y:50%"></span><span>Transparency</span></summary><h3>The good, the bad and the spreadsheet.</h3><p>We share progress openly, explain our decisions and have honest conversations about performance.</p></details>
+<details open><summary><span class="art a6" role="img" aria-label="Golden flag on a peak" style="--x:0%;--y:100%"></span><span>Ownership</span></summary><h3>Your goals deserve our attention.</h3><p>We take responsibility for our work, follow through on commitments and stay accountable.</p></details>
+<details open><summary><span class="art a7" role="img" aria-label="Interlocking puzzle pieces" style="--x:50%;--y:100%"></span><span>Collaboration</span></summary><h3>Better together sounds about right.</h3><p>You know your business. We know digital marketing. The interesting things happen when those worlds meet.</p></details>
+<details open><summary><span class="art a8" role="img" aria-label="Stepping stones leading into sunrise" style="--x:100%;--y:100%"></span><span>Progress</span></summary><h3>Always a work in progress. Happily.</h3><p>We keep learning, testing and improving because there's always something worth discovering.</p></details>
+</div></div></section>
+<section class="band brands" id="brands"><div class="container">
+<p class="eyebrow">GOOD COMPANY</p><h2>A little hope <mark>goes a long way.</mark></h2><p>Different industries. Different ambitions. Different corners of the world.</p>
+<p>We've had the opportunity to work with people building businesses, launching ideas and making their mark in their own way.</p>
+<p>And we've learned something from every one of them.</p></div>
+{{logos}}
+<button class="toggle" aria-controls="logos">Pause logos</button></section>
+<section class="band earth"><div class="container duet">
+<div class="scene globe" role="img" aria-label="A paper plane circles a miniature globe on a golden route"></div>
+<div><p class="eyebrow">WHERE WE WORK</p><h2>Made in India.<br><mark>Curious about everywhere.</mark></h2>
+<p>Good ideas travel surprisingly well.</p>
+<p>Based in India, Digital Hope Media works with businesses across different markets, time zones and industries.</p>
+<p>From understanding local search behaviour to building campaigns for international audiences, we take the time to understand the people you're trying to reach and the world they live in.</p>
+<p>Wherever your next chapter takes you, we'd love to be part of the conversation.</p><a class="button button-ocean" href="../index.html#locations">Explore Our Locations<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<section class="band dusk"><div class="container duet"><div>
+<h2>Enough about us.<br><mark>Tell us about you.</mark></h2>
+<p>The idea you've been sitting on. The business you're building. The marketing problem that's keeping you up at night.</p>
+<p>We're all ears.</p>
+<div class="actions"><button class="button button-ocean" id="brief-open" aria-haspopup="dialog">Let's Talk<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="button button-gold" id="audit-open" aria-haspopup="dialog">Get a Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<strong>Where your ideas find hope.</strong></div>
+<div class="sky"><img loading="lazy" src="island.webp" width="1536" height="1024" alt="The studio welcomes visitors in golden evening light"></div></div></section>
+</main>
+{{footer}}
+{{forms}}
+<script>
+{{controls}}
+</script>
+<script src="about.js"></script>
+</body></html>
