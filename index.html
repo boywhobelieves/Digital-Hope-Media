@@ -14,8 +14,9 @@
   <link rel="preload" href="assets/journey-landscape.webp" as="image">
   <link rel="stylesheet" href="homepage.css?v=sunlit5">
   <link rel="stylesheet" href="privacy.css">
+<link rel="stylesheet" href="conversion/site.css">
 </head>
-<body>
+<body data-page="home">
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <filter id="clean-alpha"><feComponentTransfer><feFuncA type="linear" slope="6" intercept="-5"/></feComponentTransfer></filter>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
@@ -57,11 +58,11 @@
 <a data-route="/locations/chandigarh/" href="#chandigarh">Chandigarh</a>
 <a data-route="/locations/mohali/" href="#mohali">Mohali</a></div></details>
 <span class="pending" data-route="/insights/">Insights</span>
-<a data-route="/contact/" href="#contact">Contact</a>
-<a class="compact-only button button-gold" href="#contact">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="contact-us/#contact-form">Contact</a>
+
 <img class="compact-only" src="assets/creative.webp" alt="" loading="lazy" width="112" height="75">
 </nav>
-<a class="button button-gold" data-route="/contact/" href="#contact">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="button button-gold" data-book href="https://calendly.com/digitalhopemedia-1dof/30min"><span>Book a Free Call</span><span>Free Call</span><svg aria-hidden="true"><use href="#diagonal"/></svg></a>
 </header>
 <main id="main">
  <section class="hero journey" id="top" aria-labelledby="hero-title">
@@ -73,8 +74,8 @@
 <p>More eyes on your brand. More conversations with the right people. More reasons for customers to choose you.</p>
 <p>We’re Digital Hope Media, a digital marketing company in India bringing imagination, strategy and technology together to make it happen.</p>
 <div class="actions">
-<a class="button button-gold" data-route="/contact/" href="#contact">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<a class="button button-ocean" data-route="#services" href="#services">Explore Our Services<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<a class="button button-gold" data-book href="https://calendly.com/digitalhopemedia-1dof/30min">Book a Free Call<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+<a class="button button-ocean" href="free-marketing-audit/">Get a Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><small class="call-note">30 minutes. Real conversations. No obligation.</small><a class="service-path" href="#services">Explore our services ↓</a>
   </div>
   <div class="journey-portal" aria-hidden="true"><img src="assets/journey-portal.webp" alt="" width="1024" height="1536"></div>
   <div class="cloud cloud-left" aria-hidden="true"><img src="assets/cloud.webp" alt="" width="1774" height="887"></div>
@@ -149,7 +150,7 @@
 <p>We design responsive websites and landing pages that help visitors understand your business, explore what you offer and take the next step, from booking a call to placing an order.</p>
 <button type="button" class="text-link" data-route="/services/website-design/" aria-haspopup="dialog">Explore Website Design<svg aria-hidden="true"><use href="#arrow"/></svg></button></article>
 </div><div class="centre">
-<button class="button button-gold" data-route="/services/" id="all-services" aria-haspopup="dialog">Discover All Our Services<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></section>
+<button class="button button-gold" data-route="/services/" id="all-services" aria-haspopup="dialog">Explore Our Services<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></section>
 
 <section class="band" id="why"><div class="container conversation">
 <div class="why-copy"><p class="eyebrow">WHY DIGITAL HOPE MEDIA?</p><h2>Your marketing deserves <mark>a group chat.</mark></h2><p class="standout">Imagine what happens when your SEO, advertising, content and website actually start talking to each other.</p>
@@ -174,7 +175,7 @@
 <div><h3>Everything works together.</h3><p>Your search, advertising, content and website all pull in the same direction.</p></div>
 <div><h3>Numbers that make sense.</h3><p>Understand what changed, what we learned and what we’re doing next.</p></div>
 </div>
-<a class="button button-gold" data-route="/contact/" href="#contact">Let’s Talk Strategy<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
+<a class="button button-gold" data-book href="https://calendly.com/digitalhopemedia-1dof/30min">Let’s Talk Strategy<svg aria-hidden="true"><use href="#diagonal"/></svg></a></div></section>
 <section class="band stories" id="stories"><div class="container">
 <i class="object quotation" aria-hidden="true"></i>
 <p class="eyebrow">CLIENT STORIES</p><h2>We’ve done enough talking.<br><mark>Over to them.</mark></h2>
@@ -227,7 +228,7 @@
 
 </div><div class="centre"><strong>Don’t see your industry here?</strong>
 <p>Good. We love a little homework.</p>
-<a class="button button-gold" data-route="/contact/" href="#contact">Tell Us About Your Business<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<a class="button button-gold" href="contact-us/#contact-form">Tell Us About Your Business<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
 
 <section class="band" id="process"><div class="container">
 <div class="split"><div><p class="eyebrow">HOW WE WORK</p><h2>How <mark>a little hope</mark><br> becomes a plan.</h2></div><p>Every business starts somewhere. Here’s how we turn where you are into where you want to go.</p></div>
@@ -237,7 +238,7 @@
 <article><b>02</b><i aria-hidden="true" class="object"></i><h3>We connect the dots.</h3><p>We identify opportunities and build a strategy around your goals.</p></article>
 <article><b>03</b><i aria-hidden="true" class="object"></i><h3>We make it happen.</h3><p>Campaigns go live, content takes shape and your strategy gets moving.</p></article>
 <article><b>04</b><i aria-hidden="true" class="object"></i><h3>We learn. We improve.</h3><p>We review performance, test new ideas and make the next move smarter.</p></article>
-</div></div></section>
+</div><a class="button button-ocean process-contact" href="contact-us/#contact-form">Start a Conversation<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></section>
 <section class="band container checkup" id="free-audit">
 <div><p class="eyebrow">FREE DIGITAL MARKETING AUDIT</p><h2>Your marketing might be sitting on a few <mark>bright ideas.</mark></h2>
 <p class="standout">Let’s find them.</p>
@@ -245,7 +246,7 @@
 <ul><li><strong>Getting found.</strong> How easily potential customers can discover your business.</li>
 <li><strong>Getting noticed.</strong> How clearly your website communicates what makes you different.</li>
 <li><strong>Getting enquiries.</strong> What might be stopping visitors from taking the next step.</li></ul>
-<button class="button button-ocean" id="audit-open" aria-haspopup="dialog">Get My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button><small>Free, personalised and jargon-free.</small></div>
+<button class="button button-ocean" data-audit aria-haspopup="dialog">Get My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button><small>Free, personalised and jargon-free.</small></div>
 <i class="object browser-art" aria-hidden="true"><i class="object lens"></i></i></section>
 <section class="voices band" aria-label="Client testimonials">
 <div class="container"><p class="eyebrow">KIND WORDS</p><h2>Good people.<br><mark>Good things to say.</mark></h2>
@@ -272,7 +273,7 @@
 <a class="city" id="rohtak" href="/locations/rohtak/" data-route="/locations/rohtak/" aria-haspopup="dialog">Digital Marketing Agency in Rohtak<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
 <a class="city" id="chandigarh" href="/locations/chandigarh/" data-route="/locations/chandigarh/" aria-haspopup="dialog">Digital Marketing Agency in Chandigarh<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
 <a class="city" id="mohali" href="/locations/mohali/" data-route="/locations/mohali/" aria-haspopup="dialog">Digital Marketing Company in Mohali<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
-<button class="button button-gold" data-route="/locations/" aria-haspopup="dialog">Explore All Locations<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></section>
+<button class="button button-gold" data-route="/locations/" aria-haspopup="dialog">Explore Our Locations<svg aria-hidden="true"><use href="#arrow"/></svg></button></div></div></section>
 
 <section class="band" id="faq"><div class="container split">
 <div><h2 class="eyebrow">Frequently Asked Questions</h2><strong class="display">Good questions lead to <mark>good things.</mark></strong><div class="curious" aria-hidden="true"><i class="object question"></i><img src="assets/cloud.webp" loading="lazy" width="120" height="60" alt=""></div></div><div class="questions">
@@ -300,7 +301,7 @@
 <details><summary>
 <h3>How do I get started with Digital Hope Media?</h3><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
 <p>Tell us a little about your business and what you’re hoping to achieve. We’ll discuss your goals, look at what you’re already doing and recommend a way forward.</p></details>
-<a class="button button-gold" data-route="/contact/" href="#contact">Still Curious? Ask Us<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
+<a class="button button-gold" href="contact-us/#contact-form">Still Have Questions?<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
 
 <section class="band invitation centre" id="contact">
 <div class="container"><h2>So, what are you <mark>hoping for?</mark></h2>
@@ -308,7 +309,7 @@
 <p>A website that works a little harder?</p>
 <p>More customers who are genuinely interested in what you do?</p>
 <p>Whatever you’re imagining, let’s explore how we can make it happen.</p>
-<button class="button button-gold" data-route="/contact/" id="brief-open" aria-haspopup="dialog">Let’s Make It Happen<svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<div class="actions"><a class="button button-gold" data-book href="https://calendly.com/digitalhopemedia-1dof/30min">Book a Free Call<svg aria-hidden="true"><use href="#diagonal"/></svg></a><a class="button button-ocean" href="contact-us/#contact-form">Tell Us About Your Project<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
 </section></main>
 <footer><div class="container">
 <div class="foot-grid"><div class="footer-brand"> <a class="wordmark" href="#top" aria-label="Digital Hope Media home"><img src="assets/digital-hope-media.svg?v=2" width="2000" height="2000" alt="Digital Hope Media"></a>
@@ -329,7 +330,7 @@
 <a data-route="/locations/rohtak/" href="#rohtak">Rohtak</a>
 <a data-route="/locations/chandigarh/" href="#chandigarh">Chandigarh</a>
 <a data-route="/locations/mohali/" href="#mohali">Mohali</a></details>
-<details open><summary>Contact</summary><a data-route="/contact/" href="#contact">Contact Us</a><a href="#free-audit">Free Audit</a>
+<details open><summary>Contact</summary><a href="contact-us/#contact-form">Contact Us</a><a href="free-marketing-audit/">Free Audit</a>
 <a href="mailto:digitalhopemedia@gmail.com">digitalhopemedia@gmail.com</a>
 <a href="tel:+918168418249">+91 81684 18249</a>
 <div class="networks">
@@ -352,32 +353,12 @@
 <button class="icon-button" aria-label="Close"><svg><use href="#close"/></svg></button></form>
   <strong id="explore-title"></strong>
   <div id="explore-copy"></div>
-  <button class="button button-gold" id="talk">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <a class="button button-gold" href="contact-us/#contact-form">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </dialog>
 <dialog id="player" aria-labelledby="film-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close"><svg><use href="#close"/></svg></button></form><h2 id="film-title"></h2><video controls playsinline preload="metadata" aria-labelledby="film-title"></video>
 <p role="status" hidden>Having trouble playing this video? <a class="text-link">Open the original video</a></p></dialog>
-<dialog id="audit" aria-labelledby="audit-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close"><svg><use href="#close"/></svg></button></form><h2 id="audit-title">Get My Free Audit</h2>
-<form id="request" data-endpoint="">
-<label>Name<input name="name" autocomplete="name" required pattern=".*\S.*"></label>
-<label>Business email<input type="email" name="email" autocomplete="email" required></label>
-<label>Website URL<input type="url" name="website" placeholder="https://example.com" pattern="https?://.+" required></label>
-<label>What would you like to improve? (optional)<select name="goal"><option value="">Choose a focus</option>
-<option>Search engine visibility</option><option>AI search visibility</option><option>Google Ads and paid advertising</option><option>Social media presence</option><option>Website conversions</option><option>Overall digital marketing</option><option>I’m not sure yet</option></select></label>
-<label>Additional information (optional)<textarea name="notes" rows="2"></textarea></label>
-<p class="disclosure">We’ll use your details to review your public website and email your findings. Please leave out passwords and customer data.<br><a href="privacy-policy/">Privacy Policy</a> · <a href="terms-and-conditions/#website-use-and-free-audits">Audit Terms</a></p>
-<button class="button button-ocean">Send Me My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button></form>
-<p role="status"></p></dialog>
-<dialog id="brief" aria-labelledby="brief-title">
-<form method="dialog">
-<button class="icon-button" aria-label="Close"><svg><use href="#close"/></svg></button></form>
-<strong id="brief-title">So, what are you hoping for?</strong>
-<label for="idea">Tell us a little about your business and what you’re hoping to achieve.</label>
-<textarea id="idea" rows="5"></textarea>
-<p>This draft stays on your device. Nothing is sent.</p>
-<p class="disclosure">If you send us your draft by email<br>We’ll use these details to reply to your enquiry. Read our <a href="privacy-policy/">Privacy Policy</a>.</p>
-<button id="save-idea" class="button button-gold" disabled>Save draft</button>
-</dialog>
 <script src="privacy.js"></script>
-<script src="script.js?v=privacy1"></script>
+<script src="script.js?v=leads1"></script>
 <script src="motion03.js?v=sunlit4"></script>
+<script src="conversion/config.js"></script><script src="conversion/site.js"></script>
 </body></html>

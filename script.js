@@ -59,21 +59,6 @@
   });
   document.querySelector('#year').textContent = new Date().getFullYear();
 
-  const brief = document.querySelector('#brief');
-  const idea = document.querySelector('#idea');
-  const save = document.querySelector('#save-idea');
-  document.querySelector('#brief-open').onclick = () => {
-    brief.showModal();
-    idea.focus();
-  };
-  idea.oninput = () => save.disabled = !idea.value.trim();
-  save.onclick = () => {
-    const download = document.createElement('a');
-    download.href = URL.createObjectURL(new Blob([idea.value], { type: 'text/plain' }));
-    download.download = 'digital-hope-brief.txt';
-    download.click();
-    setTimeout(() => URL.revokeObjectURL(download.href), 1000);
-  };
 })();
 
 // Local previews for routes that don't have a published page yet.
@@ -81,9 +66,6 @@
   const preview = document.querySelector('#explore');
   const title = document.querySelector('#explore-title');
   const content = document.querySelector('#explore-copy');
-  const brief = document.querySelector('#brief');
-  const briefTitle = document.querySelector('#brief-title');
-  const defaultTitle = briefTitle.textContent;
   const questions = document.querySelectorAll('.questions details');
   const steps = document.querySelectorAll('.timeline article');
   const topics = [[2,6],[3,4],[1,6],[0,6],[4,6],[0,1],[1,2]];
@@ -124,13 +106,6 @@
       preview.showModal();
     };
   });
-  document.querySelector('#talk').onclick = () => {
-    preview.close();
-    briefTitle.textContent = title.textContent;
-    brief.showModal();
-    document.querySelector('#idea').focus();
-  };
-  brief.onclose = () => briefTitle.textContent = defaultTitle;
 })();
 
 (() => {
@@ -288,35 +263,6 @@
     if (video.hasAttribute('src')) unloadVideo();
   });
 
-  const audit = document.querySelector('#audit');
-  const form = audit.querySelector('#request');
-  const status = audit.querySelector('[role=status]');
-  const endpoint = form.dataset.endpoint;
-  document.querySelector('#audit-open').onclick = () => audit.showModal();
-  if (!endpoint) status.textContent = 'Preview only. This form isn’t connected yet.';
-  form.onsubmit = async event => {
-    event.preventDefault();
-    if (!endpoint) {
-      status.textContent = 'Nothing was sent. Audit requests aren’t connected in this preview.';
-      return;
-    }
-    const submit = form.querySelector('button');
-    submit.disabled = true;
-    status.textContent = 'Sending your request…';
-    try {
-      const response = await fetch(endpoint,{method:'POST',body:new FormData(form),signal:AbortSignal.timeout(15000)});
-      if (!response.ok || (await response.json()).received !== true) throw Error();
-      form.reset();
-      form.hidden = true;
-      status.textContent = 'You’re on our radar! ☀️ We’ve received your request and will be in touch with the next steps.';
-      status.tabIndex = -1;
-      status.focus();
-    } catch {
-      status.textContent = 'We couldn’t confirm your request. Please try again.';
-    } finally {
-      submit.disabled = false;
-    }
-  };
 })();
 
 // Keep a full set on each side so native swipes can cross either end.

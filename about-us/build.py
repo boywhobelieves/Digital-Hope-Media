@@ -10,7 +10,7 @@ def between(source, first, last):
     return source[start:source.index(last, start)]
 
 def links(html):
-    html = re.sub(r'href="([a-z-]+-policy|terms-and-conditions|disclaimer)/', r'href="../\1/', html)
+    html = re.sub(r'href="([a-z-]+-policy|terms-and-conditions|disclaimer|contact-us|free-marketing-audit)/', r'href="../\1/', html)
     html = html.replace('src="assets/', 'src="../assets/')
     html = html.replace('data-route="/about-us/" href="about-us/"', 'aria-current="page" href="#top"')
     html = html.replace('class="wordmark" href="#top"', 'class="wordmark" href="../index.html"')
@@ -22,10 +22,7 @@ parts = {
     'header': links(between(home,'<svg class="svg-defs"', '<main')),
     'logos': links(between(home,'<div class="brand-window"', '</section>')),
     'footer': links(between(home,'<footer>', '<dialog')),
-    'forms': links(between(home,'<dialog id="audit"', '<script')),
-    'controls': js.split('// Local previews')[0] + '\n(() => {\n' +
-        between(js,'  // Keep the sheet','  const player =') +
-        between(js,'  const audit =','// Keep a full set')
+    'controls': js.split('// Local previews')[0]
 }
 page = (root/'page.html.in').read_text()
 for key, value in parts.items():

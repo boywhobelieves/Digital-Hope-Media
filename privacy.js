@@ -1,7 +1,7 @@
 (() => {
   const root = new URL('.', document.currentScript.src);
   const key = 'dhm.privacy';
-  const version = 1;
+  const version = 2;
   const signal = navigator.globalPrivacyControl || navigator.doNotTrack === '1';
   const external = new URL('https://digitalhopemedia.in/').origin !== location.origin;
   const actions = '<button data-choice="yes">Accept All</button><button data-choice="no">Reject Optional</button>';
@@ -9,7 +9,7 @@
     <aside id="privacy-banner" aria-labelledby="privacy-title" hidden>
       <img alt="" width="80" height="64" src="${new URL('assets/legal/cookie-policy.svg',root)}">
       <h2 id="privacy-title">Your privacy matters.</h2>
-      <p>We use essential technologies to keep this site working. You can also allow analytics, advertising and external video tools. Choose what works for you. <a href="${new URL('cookie-policy/',root)}">Cookie Policy</a></p>
+      <p>We use essential technologies to keep this site working. You can also allow analytics, site preferences and external video tools. Choose what works for you. <a href="${new URL('cookie-policy/',root)}">Cookie Policy</a></p>
       <div class="privacy-actions">${actions}<button data-settings aria-haspopup="dialog">Customise</button></div>
     </aside>
     <dialog id="preferences" aria-labelledby="preference-title">
@@ -22,7 +22,14 @@
       <section ${external?'':'hidden'}><label for="media-choice">External Media</label>
         <input type="checkbox" id="media-choice">
         <p>When you open a testimonial, your browser requests an MP4 and poster from Digital Hope Media at digitalhopemedia.in. Its host receives your IP address and browser details. This site stores no playback preferences. Host cookies and log retention are unconfirmed.</p></section>
-      <p>Analytics and advertising are off. Neither is installed on this site.</p>
+      <section><label for="analytics-choice">Analytics</label>
+        <input type="checkbox" id="analytics-choice" ${signal?'disabled':''}>
+        <p>Allow Digital Hope Media to measure actions locally and include the landing page and campaign tags with enquiries. Session storage lasts for this tab. No details from your form go into analytics.</p></section>
+      <section><label for="preference-choice">Site preferences</label>
+        <input type="checkbox" id="preference-choice">
+        <p>Remember a dismissed audit invitation for seven days, or hide it for 30 days after an enquiry, using this browser’s local storage. Otherwise we use this tab only.</p></section>
+      <p>Booking opens Calendly only when requested. You can also follow a direct link to its site.</p>
+      <p>No advertising tags or external analytics scripts are installed.</p>
       <div class="privacy-actions">${actions}<button data-choice="save">Save My Choices</button></div>
     </dialog>
     <p id="privacy-feedback" role="status"></p>`);
@@ -42,11 +49,16 @@
   let choice = read();
   function sync() {
     if (permission) permission.hidden = !external || !!choice?.media;
-    banner.hidden = !!choice || dialog.open || !external;
+    banner.hidden = !!choice || dialog.open;
+    dialog.querySelector('#analytics-choice').checked = !signal && !!choice?.analytics;
+    dialog.querySelector('#preference-choice').checked = !!choice?.preferences;
+    window.dhmConsent = {analytics:!signal && !!choice?.analytics, preferences:!!choice?.preferences};
+    window.dispatchEvent(new Event('dhm-consent'));
     checkbox.checked = !!choice?.media;
     if (!choice?.media && external) document.dispatchEvent(new Event('media-withdrawn'));
   }
   function openSettings(callback = null) {
+    sync();
     pending = callback;
     dialog.querySelector('#media-note').hidden = !callback;
     checkbox.checked = !!choice?.media;
@@ -68,7 +80,8 @@
   document.querySelectorAll('[data-choice]').forEach(button => {
     button.onclick = () => {
       const action = button.dataset.choice;
-      choice = { version, media: external && (action === 'yes' || (action === 'save' && checkbox.checked)), saved: Date.now() };
+      const selected = id => action === 'yes' || (action === 'save' && dialog.querySelector(id).checked);
+      choice = { version, analytics: !signal && selected('#analytics-choice'), preferences:selected('#preference-choice'), media: external && (action === 'yes' || (action === 'save' && checkbox.checked)), saved: Date.now() };
       try {
         localStorage.setItem(key, JSON.stringify(choice));
       } catch {
