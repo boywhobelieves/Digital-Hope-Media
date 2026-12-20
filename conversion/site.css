@@ -277,3 +277,5 @@ body .site-header{translate:0 var(--bar-shift,0px)}
 body:has(.promo) .site-header{transition:background .3s,box-shadow .3s}
 @media(max-width:960px){
 }
+.reviewer img[src$="ashish-mehta-founder-branded.webp"] {border-radius:0;background:none}
+.reviewer img[src$="ashish-mehta-founder-transparent.png"] {border-radius:0 0 10% 10%;background:radial-gradient(ellipse 50% 56% at 50% 66%,var(--gold) 99%,transparent 100%)}

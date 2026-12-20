@@ -1,6 +1,7 @@
 """Regenerate the static About page from the existing site components."""
 from pathlib import Path
 import re
+from portrait import founder_image
 root = Path(__file__).resolve().parent
 home = (root.parent/'index.html').read_text()
 js = (root.parent/'script.js').read_text()
@@ -19,6 +20,7 @@ def links(html):
     return re.sub(r'(<a [^>]*href=")#(?!main"|top")', r'\1../index.html#', html)
 
 parts = {
+    'portrait': founder_image(),
     'header': links(between(home,'<svg class="svg-defs"', '<main')),
     'logos': links(between(home,'<div class="brand-window"', '</section>')),
     'footer': links(between(home,'<footer>', '<dialog')),

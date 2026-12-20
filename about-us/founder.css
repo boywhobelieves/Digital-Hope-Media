@@ -78,3 +78,18 @@ main .founder-copy .button {--wash:var(--ocean);--disc:transparent;--arrow:var(-
   @keyframes cloud-slide {to{translate:6% -3%}}
   @keyframes ray-light {0%,18%,100%{scale:1}9%{scale:1.09;filter:brightness(1.08)}}
 }
+
+/* Founder portrait layout, relative to the 656 × 894 arch frame. */
+.founder-frame:has(img[src$="ashish-mehta-founder-transparent.png"]) {
+  .founder-cutout img {width:100%;height:100%;object-fit:contain;object-position:center bottom;left:0;bottom:0}
+  .founder-arch {background:#f7c64d}
+  .first-stop {left:2%;top:34%}
+  .second-stop {right:-5%;top:42%}
+  .cloud-below {top:64%}
+  .milestone-path {visibility:hidden}
+}
+.founder-frame:has(img[src$="ashish-mehta-founder-branded.webp"]) {
+  .founder-arch,.founder-decor {display:none}
+  .founder-cutout {overflow:visible}
+  .founder-cutout img {width:118.6%;max-width:none;left:-9.3%;bottom:-2%;filter:none}
+}

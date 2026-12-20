@@ -73,6 +73,9 @@ about=root/'about-us/page.html.in'
 about.write_text(re.sub('data-book href="[^"]+"',f'data-book href="{booking}"',re.sub('https://www.linkedin.com/[^"]+',cfg['linkedin'],about.read_text())))
 for folder in ('about-us','legal'):
     subprocess.run([sys.executable,root/folder/'build.py'],check=True)
+sys.path.insert(0,str(root/'about-us'))
+from portrait import founder_image
+portrait=founder_image()
 def shared(a,b):
     part=home[home.index(a):home.index(b,home.index(a))]
     part=part.replace('src="assets/','src="../assets/')
@@ -184,7 +187,7 @@ render('free-marketing-audit','Free Digital Marketing Audit | Digital Hope Media
 <p>We'll take a closer look at the parts of your digital presence that shape how people discover, experience and interact with your business.</p>
 <ol class="areas">{''.join(f'<li><h3>{h}</h3><p>{p}</p></li>' for h,p in areas)}</ol></section>
 <section class="review-steps block centered"><div class="wrap"><h2>Three little steps towards a clearer picture.</h2>{steps}</div></section>
-<section class="wrap duo reviewer band block"><img src="../about-us/ashish-founder.png" width="608" height="913" loading="lazy" alt="Ashish Mehta"><div><h2>A real person behind <mark>your review.</mark></h2>
+<section class="wrap duo reviewer band block">{portrait}<div><h2>A real person behind <mark>your review.</mark></h2>
 <strong>Hi, I'm Ashish, founder of Digital Hope Media.</strong>
 <p>I've spent years exploring how people discover businesses, interact with websites and decide what to do next.</p>
 <p>I'd love to take a closer look at yours.</p>{audit_cta()}</div></section>
