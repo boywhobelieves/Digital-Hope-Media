@@ -324,6 +324,7 @@
       }
       if(emailDraft){
         if(data.fax)return;
+        if(!data.budget && !data.amount)delete data.currency;
         const subject=kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1)+': '+value).join('\r\n');
