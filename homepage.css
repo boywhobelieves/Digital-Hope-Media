@@ -63,8 +63,7 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .invitation p+p {margin-top:6px}
 .invitation p:last-of-type {margin-top:22px}
 .foot-grid {grid-template-columns:1.4fr 1.3fr 1fr 1fr;font-size:15px;gap:4vw}
-.foot-grid strong,.foot-grid a,.foot-grid .pending {display:block;padding:5px 0}
-.foot-grid strong {color:var(--gold);margin-bottom:12px}
+.foot-grid a,.foot-grid .pending {display:block;padding:5px 0}
 .footer-brand .wordmark {margin-bottom:20px}
 .legal {display:flex;flex-wrap:wrap;gap:16px;margin-top:50px;border-top:1px solid #ffffff40;padding:24px 0 64px;font-size:14px}
 .legal p {margin-right:auto}
@@ -421,8 +420,6 @@ footer:before {content:"HOPE";position:absolute;z-index:-1;font:700 27vw/1 var(-
 .foot-grid summary {font-weight:600;color:var(--gold);margin-bottom:10px}
 .footer-brand p:first-of-type {font:600 20px/1.45 var(--heading);color:var(--cream);letter-spacing:-.03em}
 .sun {width:55px;background-position:100% 100%;display:inline-block;vertical-align:middle}
-.back {display:inline-flex;align-items:center;gap:10px;font-size:15px;min-height:44px;margin-top:16px}
-.back span {background:var(--gold);color:var(--ink);border-radius:50%;display:grid;place-items:center;width:40px;height:40px;font-size:22px;transition:transform .25s}
 .legal {margin-top:22px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
 
 /* Tablet and compact navigation */
@@ -617,7 +614,6 @@ footer:before {content:"HOPE";position:absolute;z-index:-1;font:700 27vw/1 var(-
   .timeline article .object:after {display:none}
   .foot-grid .footer-brand {display:grid;grid-template-columns:26% 1fr;gap:8px 16px;align-items:center}
   .footer-brand .wordmark {width:100%}
-  .footer-brand strong {display:none}
   .footer-brand p:first-of-type {font-size:17px;margin:0}
   .footer-brand p+p {grid-column:1/-1}
   .sun {width:32px}
@@ -731,7 +727,7 @@ footer:before {white-space:nowrap;font-size:26vw}
     transform:scaleX(1) rotate(-1deg);
   }
   .choices a:hover {background-color:#ffedbd;color:#193f4b}
-  .foot-grid a:hover,.back:hover {color:var(--gold)}
+  .foot-grid a:hover {color:var(--gold)}
   .city:hover,.service-choice:hover,.questions summary:hover {color:var(--ocean)}
   .questions summary:hover::after {background:var(--gold);color:#193f4b}
   .sectors article:hover {border-color:#63c6d5a6}
@@ -754,7 +750,6 @@ footer:before {white-space:nowrap;font-size:26vw}
     }
     .film:hover img {transform:scale(1.05)}
     .film:hover span {scale:1.1}
-    .back:hover span {transform:translateY(-5px)}
   }
 }
 @media(max-width:700px) {
