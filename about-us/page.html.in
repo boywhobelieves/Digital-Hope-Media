@@ -19,7 +19,8 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../concept03.css">
 <link rel="stylesheet" href="../homepage.css">
-<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="about.css?v=founder1">
+<link rel="stylesheet" href="founder.css">
 </head><body id="top">
 {{header}}
 <main id="main">
@@ -66,23 +67,32 @@
 <details name="differences" ><summary><span>04</span>You'll always know what's happening.</summary><p>Clear communication, understandable reports and honest conversations about what's working, what we're learning and what needs to change.</p></details>
 <details name="differences" ><summary><span>05</span>We're comfortably curious.</summary><p>Algorithms change. Customer behaviour evolves. New technologies emerge. We keep exploring, experimenting and asking better questions.</p></details>
 </div><a class="button button-ocean" href="../index.html#services">Explore Our Services<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
-<section class="band founder"><div class="container">
-<p class="eyebrow">THE PERSON BEHIND THE HOPE</p><h2>Hi, I'm Ashish.<br>And yes, I probably have <mark>too many tabs open.</mark></h2>
-<div class="duet"><figure>
-<div class="founder-frame"><div class="tabs" aria-hidden="true"><span>SEO Ideas</span><span>Campaigns</span><span>AI &amp; Search</span></div>
-<!-- Replace monogram with approved portrait and add verified LinkedIn link below caption. -->
-<div class="monogram" aria-hidden="true">AM</div><span class="idea" aria-hidden="true">One More Idea...</span></div>
-<figcaption><h3>Ashish Mehta</h3>Founder, Digital Hope Media</figcaption></figure>
-<div><p>Some of those tabs are about search engines. A few are campaign dashboards. There's probably a website design I found interesting, an article about AI and at least one idea I haven't quite figured out yet.</p>
-<p>That's a fairly accurate introduction to me.</p>
-<p>Over the years, I've worked with businesses across different industries and markets, helping them navigate SEO, paid advertising, social media and the increasingly complicated world of digital marketing.</p>
-<p>One thing I've learned along the way is that behind every marketing brief is someone trying to build something meaningful.</p>
-<p>And that's the part I enjoy most.</p>
-<p>Getting to know the business, understanding the ambition behind it and figuring out how digital marketing can help bring that ambition a little closer.</p>
-<p>That's what Digital Hope Media is built around.</p></div></div>
-<!-- Founder narrative and proposed quote require approval before publication. -->
-<blockquote>“Every business starts with someone believing an idea could become something more. I want to help them find out just how much more.”<cite>— Ashish Mehta</cite></blockquote>
-</div></section>
+<section class="band founder" id="founder" aria-labelledby="founder-title">
+  <div class="container founder-layout">
+    <div class="founder-heading">
+      <p class="eyebrow">THE PERSON BEHIND THE HOPE</p>
+      <h2 id="founder-title">Hi, I'm Ashish.<br>And yes, I probably have<br><mark>too many tabs open.</mark></h2>
+    </div>
+    <div class="founder-frame">
+      <div class="founder-arch" aria-hidden="true"></div>
+      <div class="founder-cutout"><img src="ashish-mehta.webp" width="1158" height="2014" alt="Ashish Mehta, Founder of Digital Hope Media" loading="lazy" decoding="async"></div>
+      <div class="founder-decor" aria-hidden="true">
+        <span class="founder-tab seo-tab">SEO Ideas</span>
+        <span class="founder-tab idea-tab">One More Idea...</span>
+        <img class="founder-cloud cloud-above" src="../assets/cloud.webp" alt="" loading="lazy" width="1774" height="887">
+        <img class="founder-cloud cloud-below" src="../assets/cloud.webp" alt="" loading="lazy" width="1774" height="887">
+        <span class="founder-rays"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="founder-copy">
+      <h3>Ashish Mehta</h3>
+      <p>Founder, Digital Hope Media</p>
+      <p>Some tabs are campaign dashboards. A few are about search. And there's always one idea I'm still figuring out.</p>
+      <p>My favourite part of the job? Hearing what you're building and working out how to help the right people find it.</p>
+      <a class="button button-gold" href="https://www.linkedin.com/in/ashish-mehta-am/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
+    </div>
+  </div>
+</section>
 <section class="band principles"><div class="container">
 <p class="eyebrow">WHAT WE BELIEVE IN</p><h2>The things we bring<br>to <mark>every conversation.</mark></h2>
 <div class="tiles"><details open><summary><span class="art a3" role="img" aria-label="Telescope and question mark" style="--x:0%;--y:50%"></span><span>Curiosity</span></summary><h3>Good questions make good things happen.</h3><p>We take the time to understand the business, challenge assumptions and explore possibilities.</p></details>
