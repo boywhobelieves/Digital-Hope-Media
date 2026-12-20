@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../homepage.css">
 <link rel="stylesheet" href="about.css?v=founder2">
 <link rel="stylesheet" href="founder.css?v=3">
+<link rel="stylesheet" href="../privacy.css">
 </head><body id="top">
 {{header}}
 <main id="main">
@@ -137,6 +138,7 @@
 </main>
 {{footer}}
 {{forms}}
+<script src="../privacy.js"></script>
 <script>
 {{controls}}
 </script>

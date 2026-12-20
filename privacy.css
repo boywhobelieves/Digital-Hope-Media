@@ -1,0 +1,50 @@
+footer .legal nav,.networks,.privacy-actions {display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+footer .legal nav {width:100%;font-size:15px}
+.legal nav a,.legal button {display:inline-flex;align-items:center;min-height:44px}
+.legal button {color:var(--gold);font-weight:600;border:none;background:none;padding:0}
+.legal nav :is(a,button):hover {text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
+.foot-grid .networks {gap:10px;margin-top:10px}
+.foot-grid .networks a {width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff80;padding:0;transition:.25s}
+.foot-grid .networks a:hover {background:var(--gold);color:var(--ink);translate:0 -2px}
+.foot-grid a[href^="mailto"] {font-size:14px}
+@media(min-width:1100px){footer .foot-grid {grid-template-columns:1.35fr 1fr .82fr .85fr minmax(228px,1fr);gap:2.2vw}}
+@media(max-width:1099px) and (min-width:961px){footer .foot-grid {grid-template-columns:1.1fr 1fr .7fr .8fr 222px;gap:1.4vw}}
+.disclosure a,#privacy-banner a {font-weight:600;color:var(--ocean);text-decoration:underline;text-underline-offset:3px}
+#request .disclosure {margin:14px 0;font-size:14px}
+.film img[data-poster] {object-fit:contain;opacity:.78;padding:4%}
+#privacy-banner,#preferences,#privacy-feedback:not(:empty) {background:var(--cream);border-radius:26px;box-shadow:0 12px 60px #17394435;border:1px solid #24546622;padding:24px;color:var(--ink)}
+#privacy-banner,#privacy-feedback:not(:empty) {position:fixed;z-index:65;left:22px;bottom:22px;width:min(500px,calc(100% - 44px));max-height:65svh;overflow:auto}
+#privacy-banner img {float:right;margin:-10px -6px 4px 8px}
+#privacy-banner h2,#preferences h2 {font:600 21px/1.35 var(--heading);letter-spacing:-.035em;margin:0}
+#privacy-banner p,#preferences p {font:400 14px/1.6 var(--body);margin:10px 0 0}
+.privacy-actions {gap:8px;margin-top:18px}
+.privacy-actions button {flex:1 1 auto;min-height:46px;padding:10px 13px;font:600 14px/1.35 var(--body);border:1px solid var(--ocean);background:var(--ocean);color:white;border-radius:40px;transition:.2s}
+.privacy-actions [data-settings] {background:transparent;color:var(--ocean)}
+.privacy-actions [data-choice=save] {background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.privacy-actions button:hover {background:var(--ink);color:white}
+#preferences {width:min(555px,94vw);padding:30px;overscroll-behavior:contain;max-height:90svh}
+#preferences .dialog-close {width:44px;height:44px;top:15px;right:14px}
+#preferences section {display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid #24546638}
+#preferences section p {grid-column:1/-1}
+#preferences h3,#preferences label {font:600 17px var(--body);letter-spacing:normal}
+#preferences strong {font-size:14px;color:var(--ocean)}
+#preferences label {cursor:pointer;display:flex;align-items:center;min-height:44px}
+#preferences input {appearance:none;width:52px;height:30px;border-radius:22px;background:#64777c;padding:4px;cursor:pointer;margin:0}
+#preferences input:checked {background:var(--ocean)}
+#preferences input:before {content:"";display:block;width:22px;height:22px;border-radius:50%;background:white}
+#preferences input:checked:before {translate:22px;background:var(--gold)}
+#preferences #media-note {background:#fff0bc;border-radius:14px;padding:12px}
+body:has(dialog[open]) #privacy-banner,body:has(#menu-toggle[aria-expanded=true]) #privacy-banner {display:none}
+@media(max-width:560px){
+ #privacy-banner {left:0;bottom:0;width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
+ #privacy-banner img {width:56px;height:auto;margin:0}
+ #privacy-banner h2,#preferences h2 {font-size:18px}
+ #preferences {padding:20px 16px}
+ .privacy-actions {display:grid;grid-template-columns:repeat(2,1fr);margin-top:12px}
+ .privacy-actions button {font-size:13px;padding:8px 4px}
+ .privacy-actions button:last-child {grid-column:1/-1}
+ footer .legal nav {display:grid;gap:0}
+}
+#media-permission {margin:22px auto 0;max-width:680px;font-size:15px}
+#media-permission button {border:0;background:none;text-decoration:underline;color:var(--ocean);font-weight:600;min-height:44px}
+#media-permission button:hover {text-decoration-thickness:3px}

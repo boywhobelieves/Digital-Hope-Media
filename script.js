@@ -265,27 +265,28 @@
     if (player.open) videoError.hidden = false;
   };
   for (const link of document.querySelectorAll('.film')) {
-    const thumbnail = link.querySelector('img');
-    thumbnail.onerror = () => thumbnail.hidden = true;
-    if (thumbnail.complete && !thumbnail.naturalWidth) thumbnail.hidden = true;
     link.setAttribute('aria-haspopup','dialog');
-    link.onclick = event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    link.onclick = () => window.requestTestimonial(() => {
       player.querySelector('h2').textContent = link.nextElementSibling.textContent;
       videoError.hidden = true;
-      videoError.querySelector('a').href = link.href;
-      video.poster = thumbnail.hidden ? '' : thumbnail.src;
-      video.src = link.href;
+      videoError.querySelector('a').href = link.dataset.film;
+      video.poster = link.querySelector('img').dataset.poster;
+      video.src = link.dataset.film;
       player.showModal();
-    };
+    });
   }
-  player.onclose = () => {
+  function unloadVideo() {
     video.pause();
     video.removeAttribute('src');
     video.removeAttribute('poster');
+    videoError.querySelector('a').removeAttribute('href');
     video.load();
-  };
+  }
+  player.onclose = unloadVideo;
+  document.addEventListener('media-withdrawn', () => {
+    if (player.open) player.close();
+    if (video.hasAttribute('src')) unloadVideo();
+  });
 
   const audit = document.querySelector('#audit');
   const form = audit.querySelector('#request');

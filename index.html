@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="concept03.css?v=classic1">
   <link rel="preload" href="assets/journey-landscape.webp" as="image">
   <link rel="stylesheet" href="homepage.css?v=sunlit5">
+  <link rel="stylesheet" href="privacy.css">
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -179,19 +180,22 @@
 <p class="eyebrow">CLIENT STORIES</p><h2>We’ve done enough talking.<br><mark>Over to them.</mark></h2>
 <p>What’s it like working with Digital Hope Media? We thought about writing something lovely here. Then we realised our clients could say it better.</p>
 <div class="films" tabindex="0" role="region" aria-label="Client videos">
-<article><a class="film" href="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/alexander-testimonial-web-2.mp4" aria-label="Watch video from Alexander Sogliero">
-  <img loading="lazy" src="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/alexander-testimonial-poster-2.jpg" alt="">
+<article><button type="button" class="film" data-film="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/alexander-testimonial-web-2.mp4" aria-label="Watch video from Alexander Sogliero">
+  <img loading="lazy" src="assets/creative.webp" data-poster="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/alexander-testimonial-poster-2.jpg" alt="">
   <span aria-hidden="true"></span>
-</a><h3>Alexander Sogliero</h3><p>Alexander Julian Photography</p></article>
-<article><a class="film" href="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/sheena-testimonial-web-2.mp4" aria-label="Watch video from Sheena">
-  <img loading="lazy" src="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/sheena-testimonial-poster-2.jpg" alt="">
+</button><h3>Alexander Sogliero</h3><p>Alexander Julian Photography</p></article>
+<article><button type="button" class="film" data-film="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/sheena-testimonial-web-2.mp4" aria-label="Watch video from Sheena">
+  <img loading="lazy" src="assets/search.webp" data-poster="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/sheena-testimonial-poster-2.jpg" alt="">
   <span aria-hidden="true"></span>
-</a><h3>Sheena</h3><p>Super Fly Honey</p></article>
-<article><a class="film" href="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/barry-wong-hive-photo-booths-testimonial-web-2.mp4" aria-label="Watch video from Barry Wong">
-  <img loading="lazy" src="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/barry-wong-hive-photo-booths-testimonial-poster-2.jpg" alt="">
+</button><h3>Sheena</h3><p>Super Fly Honey</p></article>
+<article><button type="button" class="film" data-film="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/barry-wong-hive-photo-booths-testimonial-web-2.mp4" aria-label="Watch video from Barry Wong">
+  <img loading="lazy" src="assets/ads.webp" data-poster="https://digitalhopemedia.in/discovery/wp-content/uploads/2026/11/barry-wong-hive-photo-booths-testimonial-poster-2.jpg" alt="">
   <span aria-hidden="true"></span>
-</a><h3>Barry Wong</h3><p>Hive Photo Booths</p></article>
-</div></div></section>
+</button><h3>Barry Wong</h3><p>Hive Photo Booths</p></article>
+</div>
+<div id="media-permission" hidden>These videos are hosted on digitalhopemedia.in. Allow external media to watch them here.
+<button type="button" data-settings aria-haspopup="dialog">Review Settings</button></div>
+</div></section>
 <section class="band worlds" id="industries"><div class="container">
 <div class="split"><div><p class="eyebrow">INDUSTRIES WE WORK WITH</p><h2>Different worlds. Different audiences. <mark>Endless possibilities.</mark></h2></div><div>
 <p>Selling a product, filling a classroom and helping someone find the right legal advice call for very different conversations.</p>
@@ -325,9 +329,23 @@
 <a data-route="/locations/rohtak/" href="#rohtak">Rohtak</a>
 <a data-route="/locations/chandigarh/" href="#chandigarh">Chandigarh</a>
 <a data-route="/locations/mohali/" href="#mohali">Mohali</a></details>
-<details open><summary>Contact</summary><a data-route="/contact/" href="#contact">Contact Us</a><a href="#free-audit">Free Audit</a></details>
+<details open><summary>Contact</summary><a data-route="/contact/" href="#contact">Contact Us</a><a href="#free-audit">Free Audit</a>
+<a href="mailto:digitalhopemedia@gmail.com">digitalhopemedia@gmail.com</a>
+<a href="tel:+918168418249">+91 81684 18249</a>
+<div class="networks">
+<a aria-label="Digital Hope Media on Instagram" href="https://www.instagram.com/digitalhopemedia/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg></a>
+<a aria-label="Ashish Mehta on LinkedIn" href="https://www.linkedin.com/in/ashish-mehta-am/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zM9 8h4v2c2-4 9-4 9 3v9h-4v-8c0-4-5-4-5 0v8H9Z"/></svg></a>
+</div></details>
 </div><div class="legal">
-<p>© <span id="year">2026</span> Digital Hope Media. All rights reserved.</p><span class="pending" data-route="/privacy-policy/">Privacy Policy</span><span class="pending" data-route="/terms-and-conditions/">Terms &amp; Conditions</span></div>
+<nav aria-label="Legal">
+<a href="privacy-policy/">Privacy Policy</a>
+<a href="terms-and-conditions/">Terms &amp; Conditions</a>
+<a href="cookie-policy/">Cookie Policy</a>
+<a href="cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>
+<a href="disclaimer/">Disclaimer</a>
+<button type="button" data-settings aria-haspopup="dialog">Cookie Settings</button>
+</nav>
+<p>© <span id="year">2026</span> Digital Hope Media. All rights reserved.</p></div>
 </div></footer>
 <dialog id="explore" aria-labelledby="explore-title">
   <form method="dialog">
@@ -346,6 +364,7 @@
 <label>What would you like to improve? (optional)<select name="goal"><option value="">Choose a focus</option>
 <option>Search engine visibility</option><option>AI search visibility</option><option>Google Ads and paid advertising</option><option>Social media presence</option><option>Website conversions</option><option>Overall digital marketing</option><option>I’m not sure yet</option></select></label>
 <label>Additional information (optional)<textarea name="notes" rows="2"></textarea></label>
+<p class="disclosure">We’ll use your details to review your public website and email your findings. Please leave out passwords and customer data.<br><a href="privacy-policy/">Privacy Policy</a> · <a href="terms-and-conditions/#website-use-and-free-audits">Audit Terms</a></p>
 <button class="button button-ocean">Send Me My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button></form>
 <p role="status"></p></dialog>
 <dialog id="brief" aria-labelledby="brief-title">
@@ -355,8 +374,10 @@
 <label for="idea">Tell us a little about your business and what you’re hoping to achieve.</label>
 <textarea id="idea" rows="5"></textarea>
 <p>This draft stays on your device. Nothing is sent.</p>
+<p class="disclosure">If you send us your draft by email<br>We’ll use these details to reply to your enquiry. Read our <a href="privacy-policy/">Privacy Policy</a>.</p>
 <button id="save-idea" class="button button-gold" disabled>Save draft</button>
 </dialog>
-<script src="script.js?v=sunlit5"></script>
+<script src="privacy.js"></script>
+<script src="script.js?v=privacy1"></script>
 <script src="motion03.js?v=sunlit4"></script>
 </body></html>

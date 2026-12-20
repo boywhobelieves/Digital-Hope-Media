@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="../homepage.css">
 <link rel="stylesheet" href="about.css?v=founder2">
 <link rel="stylesheet" href="founder.css?v=3">
+<link rel="stylesheet" href="../privacy.css">
 </head><body id="top">
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <filter id="clean-alpha"><feComponentTransfer><feFuncA type="linear" slope="6" intercept="-5"/></feComponentTransfer></filter>
@@ -214,9 +215,23 @@
 <a data-route="/locations/rohtak/" href="../index.html#rohtak">Rohtak</a>
 <a data-route="/locations/chandigarh/" href="../index.html#chandigarh">Chandigarh</a>
 <a data-route="/locations/mohali/" href="../index.html#mohali">Mohali</a></details>
-<details open><summary>Contact</summary><a data-route="/contact/" href="../index.html#contact">Contact Us</a><a href="../index.html#free-audit">Free Audit</a></details>
+<details open><summary>Contact</summary><a data-route="/contact/" href="../index.html#contact">Contact Us</a><a href="../index.html#free-audit">Free Audit</a>
+<a href="mailto:digitalhopemedia@gmail.com">digitalhopemedia@gmail.com</a>
+<a href="tel:+918168418249">+91 81684 18249</a>
+<div class="networks">
+<a aria-label="Digital Hope Media on Instagram" href="https://www.instagram.com/digitalhopemedia/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".6"/></svg></a>
+<a aria-label="Ashish Mehta on LinkedIn" href="https://www.linkedin.com/in/ashish-mehta-am/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zM9 8h4v2c2-4 9-4 9 3v9h-4v-8c0-4-5-4-5 0v8H9Z"/></svg></a>
+</div></details>
 </div><div class="legal">
-<p>© <span id="year">2026</span> Digital Hope Media. All rights reserved.</p><span class="pending" data-route="/privacy-policy/">Privacy Policy</span><span class="pending" data-route="/terms-and-conditions/">Terms &amp; Conditions</span></div>
+<nav aria-label="Legal">
+<a href="../privacy-policy/">Privacy Policy</a>
+<a href="../terms-and-conditions/">Terms &amp; Conditions</a>
+<a href="../cookie-policy/">Cookie Policy</a>
+<a href="../cancellation-refund-policy/">Cancellation &amp; Refund Policy</a>
+<a href="../disclaimer/">Disclaimer</a>
+<button type="button" data-settings aria-haspopup="dialog">Cookie Settings</button>
+</nav>
+<p>© <span id="year">2026</span> Digital Hope Media. All rights reserved.</p></div>
 </div></footer>
 
 <dialog id="audit" aria-labelledby="audit-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close"><svg><use href="#close"/></svg></button></form><h2 id="audit-title">Get My Free Audit</h2>
@@ -227,6 +242,7 @@
 <label>What would you like to improve? (optional)<select name="goal"><option value="">Choose a focus</option>
 <option>Search engine visibility</option><option>AI search visibility</option><option>Google Ads and paid advertising</option><option>Social media presence</option><option>Website conversions</option><option>Overall digital marketing</option><option>I’m not sure yet</option></select></label>
 <label>Additional information (optional)<textarea name="notes" rows="2"></textarea></label>
+<p class="disclosure">We’ll use your details to review your public website and email your findings. Please leave out passwords and customer data.<br><a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-and-conditions/#website-use-and-free-audits">Audit Terms</a></p>
 <button class="button button-ocean">Send Me My Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></button></form>
 <p role="status"></p></dialog>
 <dialog id="brief" aria-labelledby="brief-title">
@@ -236,9 +252,11 @@
 <label for="idea">Tell us a little about your business and what you’re hoping to achieve.</label>
 <textarea id="idea" rows="5"></textarea>
 <p>This draft stays on your device. Nothing is sent.</p>
+<p class="disclosure">If you send us your draft by email<br>We’ll use these details to reply to your enquiry. Read our <a href="../privacy-policy/">Privacy Policy</a>.</p>
 <button id="save-idea" class="button button-gold" disabled>Save draft</button>
 </dialog>
 
+<script src="../privacy.js"></script>
 <script>
 (() => {
   const menu = document.querySelector('#menu-toggle');
