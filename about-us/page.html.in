@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../concept03.css">
 <link rel="stylesheet" href="../homepage.css">
 <link rel="stylesheet" href="about.css?v=founder1">
-<link rel="stylesheet" href="founder.css?v=2">
+<link rel="stylesheet" href="founder.css?v=3">
 </head><body id="top">
 {{header}}
 <main id="main">
@@ -71,25 +71,36 @@
   <div class="container founder-layout">
     <div class="founder-heading">
       <p class="eyebrow">THE PERSON BEHIND THE HOPE</p>
-      <h2 id="founder-title">Hi, I'm Ashish.<br>And yes, I probably have<br><mark>too many tabs open.</mark></h2>
+      <h2 id="founder-title">Hi, I'm <mark>Ashish Mehta.</mark></h2>
+      <p class="founder-role"><strong>Founder, Digital Hope Media</strong></p>
     </div>
     <div class="founder-frame">
       <div class="founder-arch" aria-hidden="true"></div>
       <div class="founder-cutout"><img src="ashish-founder.png" width="608" height="913" alt="Ashish Mehta, Founder of Digital Hope Media" loading="lazy" decoding="async"></div>
       <div class="founder-decor" aria-hidden="true">
-        <span class="founder-tab seo-tab">SEO Ideas</span>
-        <span class="founder-tab idea-tab">One More Idea...</span>
+        <svg class="milestone-path" viewBox="0 50 100 44" fill="none">
+          <path pathLength="1" d="M13 54 C-3 75 22 84 43 77 S76 64 88 72 Q101 79 89 89"/>
+        </svg>
+        <span class="founder-tab first-stop"><b>2020 ·</b> The Beginning</span>
+        <span class="founder-tab second-stop"><b>2025 ·</b> Digital Hope Media</span>
         <img class="founder-cloud cloud-above" src="founder-cloud.svg" alt="" loading="lazy" width="144" height="80">
         <img class="founder-cloud cloud-below" src="founder-cloud.svg" alt="" loading="lazy" width="144" height="80">
         <span class="founder-rays"><i></i><i></i><i></i></span>
       </div>
     </div>
     <div class="founder-copy">
-      <h3>Ashish Mehta</h3>
-      <p>Founder, Digital Hope Media</p>
-      <p>Some tabs are campaign dashboards. A few are about search. And there's always one idea I'm still figuring out.</p>
-      <p>My favourite part of the job? Hearing what you're building and working out how to help the right people find it.</p>
-      <a class="button button-gold" href="https://www.linkedin.com/in/ashish-mehta-am/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
+      <p>Back in 2020, my days revolved around keywords, search engines and figuring out what made one website appear above another.</p>
+      <p>What started with SEO gradually grew into a fascination with the entire digital journey. What makes someone stop scrolling? Click an ad? Open an email? Choose one brand over another?</p>
+      <p>Over the years, I've explored those questions through paid advertising, social media, content, email marketing and everything in between.</p>
+      <p>Then, in March 2025, I took a leap of my own.</p>
+      <p><strong>Digital Hope Media was born.</strong></p>
+      <p>From helping local businesses get discovered to working with international brands across fashion, technology, education, hospitality and e-commerce, I've had the opportunity to see marketing through many different lenses.</p>
+      <p>And somewhere along the way, I realised something.</p>
+      <p>Behind every business is someone who took a chance on an idea. Someone who hoped it could become something more.</p>
+      <p><strong>A little like I did.</strong></p>
+      <p>Today, I get to help people build something they believe in while building something I believe in, too.</p>
+      <p>And that's my favourite part of the job.</p>
+      <a class="button button-gold" href="https://www.linkedin.com/in/ashish-mehta-am/" target="_blank" rel="noopener noreferrer">Connect with me on LinkedIn<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
     </div>
   </div>
 </section>
@@ -129,5 +140,5 @@
 <script>
 {{controls}}
 </script>
-<script src="about.js"></script>
+<script src="about.js?v=3"></script>
 </body></html>

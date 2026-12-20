@@ -36,7 +36,7 @@ const observer = new IntersectionObserver(entries=>{
     observer.unobserve(target);
   }
 },{threshold:.12});
-document.querySelectorAll('mark,.story-intro,.words article,.signature,.founder-frame,.globe').forEach(node=>{
+document.querySelectorAll('mark,.story-intro,.words article,.signature,.globe').forEach(node=>{
   if(node.matches('mark')) node.classList.add('waiting');
   observer.observe(node);
 });
@@ -44,3 +44,13 @@ const sky = document.querySelector('.dawn .sky');
 addEventListener('scroll',()=>{
   if(!still.matches && scrollY < innerHeight) sky.style.translate = '0 '+Math.min(32,scrollY*.055)+'px';
 },{passive:true});
+
+// Wait for the route between the two dates to be visible, even on short screens.
+const frame = document.querySelector('.founder-frame');
+const route = frame.querySelector('.milestone-path');
+const milestones = new IntersectionObserver(([entry], observer) => {
+  if (entry.intersectionRatio < 0.78) return;
+  frame.classList.add('seen');
+  observer.disconnect();
+}, {threshold: 0.78});
+milestones.observe(route);
