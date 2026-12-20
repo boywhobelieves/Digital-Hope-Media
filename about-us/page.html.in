@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../concept03.css">
 <link rel="stylesheet" href="../homepage.css">
 <link rel="stylesheet" href="about.css?v=founder1">
-<link rel="stylesheet" href="founder.css">
+<link rel="stylesheet" href="founder.css?v=2">
 </head><body id="top">
 {{header}}
 <main id="main">
@@ -75,12 +75,12 @@
     </div>
     <div class="founder-frame">
       <div class="founder-arch" aria-hidden="true"></div>
-      <div class="founder-cutout"><img src="ashish-mehta.webp" width="1158" height="2014" alt="Ashish Mehta, Founder of Digital Hope Media" loading="lazy" decoding="async"></div>
+      <div class="founder-cutout"><img src="ashish-founder.png" width="608" height="913" alt="Ashish Mehta, Founder of Digital Hope Media" loading="lazy" decoding="async"></div>
       <div class="founder-decor" aria-hidden="true">
         <span class="founder-tab seo-tab">SEO Ideas</span>
         <span class="founder-tab idea-tab">One More Idea...</span>
-        <img class="founder-cloud cloud-above" src="../assets/cloud.webp" alt="" loading="lazy" width="1774" height="887">
-        <img class="founder-cloud cloud-below" src="../assets/cloud.webp" alt="" loading="lazy" width="1774" height="887">
+        <img class="founder-cloud cloud-above" src="founder-cloud.svg" alt="" loading="lazy" width="144" height="80">
+        <img class="founder-cloud cloud-below" src="founder-cloud.svg" alt="" loading="lazy" width="144" height="80">
         <span class="founder-rays"><i></i><i></i><i></i></span>
       </div>
     </div>
