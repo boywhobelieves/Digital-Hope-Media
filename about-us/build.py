@@ -12,6 +12,7 @@ def between(source, first, last):
 
 def links(html):
     html = re.sub(r'href="([a-z-]+-policy|terms-and-conditions|disclaimer|contact-us|free-marketing-audit)/', r'href="../\1/', html)
+    html = html.replace('href="services/seo/"','href="../services/seo/"')
     html = html.replace('src="assets/', 'src="../assets/')
     html = html.replace('data-route="/about-us/" href="about-us/"', 'aria-current="page" href="#top"')
     html = html.replace('class="wordmark" href="#top"', 'class="wordmark" href="../index.html"')

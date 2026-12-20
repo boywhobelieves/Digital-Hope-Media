@@ -1,0 +1,21 @@
+{
+  "title":"SEO Services in India | Digital Hope Media",
+  "description":"Explore SEO services in India for technical fixes, content strategy and AI search visibility. Get a free website review or book a 30-minute call with Ashish.",
+  "label":"SEO Services",
+  "cover":"art/hills.webp",
+  "specialists":["/services/seo/technical-seo/","/services/seo/local-seo/","/services/ai-seo/"],
+  "examples":[
+    ["Learning management platform","How do I train employees remotely?","Staff onboarding","Remote training"],
+    ["Residential interior solutions","Interior designer for a 3BHK apartment","Floor plans","Design fees"],
+    ["Accounting and advisory services","Accountant for my growing business","Payroll","Monthly fees"],
+    ["Bespoke jewellery collection","Custom engagement ring designs","Ring sizes","Design a ring"]
+  ],
+  "acronyms":[
+    ["SEO","Search Engine Optimisation","Improve your visibility in relevant unpaid search results."],
+    ["AEO","Answer Engine Optimisation","Make your expertise easier to understand and use when answering specific questions."],
+    ["GEO","Generative Engine Optimisation","Improve how clearly AI-powered search experiences can understand and reference your brand."]
+  ],
+  "platforms":["Google Search","Google AI Overviews","Google AI Mode","ChatGPT","Gemini","Perplexity","Microsoft Copilot"],
+  "challenges":["Lost page addresses","A mismatch in search intent","Limited discovery beyond product names"],
+  "benefits":["Initial search visibility review","Website improvement opportunities","Content and conversion recommendations","Clear next steps"]
+}

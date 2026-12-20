@@ -31,7 +31,7 @@ window.DHM = {
   "messages": {
     "home": "Hi Digital Hope Media! I came across your website and would love to discuss how you can help my business grow.",
     "about-us": "Hi Ashish! I came across your website and would love to discuss a project.",
-    "seo": "Hi! I'm interested in your SEO services. Could we discuss my website?",
+    "seo": "Hi Ashish! I came across your SEO services page and would love to discuss how we can improve my website's search visibility.",
     "ai-seo": "Hi! I'd like to improve my brand's visibility in AI search.",
     "google-ads": "Hi! I'd like to discuss Google Ads for my business.",
     "meta-ads": "Hi! I'm interested in advertising my business on Facebook and Instagram.",

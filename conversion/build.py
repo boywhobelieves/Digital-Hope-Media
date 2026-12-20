@@ -87,7 +87,7 @@ footer=shared('<footer>','<dialog')
 nav=(root/'script.js').read_text().split('// Local previews')[0]
 (src/'navigation.js').write_text(nav.rstrip()+chr(10))
 (src/'config.js').write_text('window.DHM = '+json.dumps(cfg,ensure_ascii=False,indent=2)+';\nwindow.auditMarkup = '+json.dumps(form('audit'),ensure_ascii=False)+';\n')
-def render(slug,title,desc,body,visual):
+def render(slug,title,desc,body,visual,*,service=None):
     url=site+slug+'/'
     thanks='thank-you' in slug
     meta='<meta name="robots" content="noindex">' if thanks else ''
@@ -101,7 +101,7 @@ def render(slug,title,desc,body,visual):
     styles=''.join(f'<link rel="stylesheet" href="../{sheet}.css">' for sheet in ['fonts','style','concept03','homepage','privacy','conversion/site'])
     path=root/slug
     path.mkdir(exist_ok=True)
-    (path/'index.html').write_text(f'''<!doctype html>
+    html=f'''<!doctype html>
 <html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>{escape(title)}</title>
@@ -119,7 +119,13 @@ def render(slug,title,desc,body,visual):
 <script src="../conversion/navigation.js"></script><script src="../privacy.js"></script>
 <script src="../conversion/config.js"></script><script src="../conversion/site.js"></script>
 </body></html>
-''')
+'''
+    if service:
+        html=html.replace('../','../../').replace('data-page="'+slug+'"','data-page="'+service['key']+'"')
+        html=html.replace('<link rel="stylesheet" href="../../fonts.css">','').replace('href="../../assets/digital-hope-media.svg"','href="../../assets/digital-hope-media.svg?v=2"')
+        html=html.replace('</head>',service['head']+'</head>').replace('</body>',service['scripts']+'</body>')
+        html=html.replace(site+'assets/dhm-art-'+str(visual)+'.webp',url+service['cover'])
+    (path/'index.html').write_text(html)
 
 wa=cfg['whatsapp']+'?text='+quote(cfg['messages']['contact-us'])
 def link(u,label):
@@ -203,3 +209,6 @@ for audit in (False,True):
 <section class="thanks wrap duo"><div><div id="receipt" hidden><h1>{heading}</h1>{copy}<div class="buttons">{call("Book My Free Discovery Call" if audit else "Book a Free Discovery Call")}{secondary}</div></div>
 <div id="neutral"><h1>Looking for Digital Hope Media?</h1><p>This page confirms a recent submission. If you haven't sent one, you can start here.</p><a class="button button-ocean" href="../{"free-marketing-audit/" if audit else "contact-us/#contact-form"}">{"Request an audit" if audit else "Contact us"}</a></div></div>
 <div class="success-art">{art(int(audit),False)}{"<b>✓</b>" if audit else '<i>➤</i>'}</div></section>''',int(audit))
+
+from service_page import build_service
+build_service(root, 'seo', cfg, render, form, portrait, home, arrow, diagonal)

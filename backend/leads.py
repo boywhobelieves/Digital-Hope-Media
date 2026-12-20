@@ -11,7 +11,7 @@ ENV=os.environ
 cfg=json.loads((Path(__file__).resolve().parents[1]/'conversion/settings.json').read_text())
 recipient=cfg['email']
 goals={'Search visibility','Website experience','Content and messaging','Conversions','Local visibility',"I'm not sure yet",''}
-pages={'home','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
+pages={'home','seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
 def require(ok):
     if not ok: raise ValueError()
 
@@ -37,6 +37,7 @@ def validate(payload):
         _=u.port
     if kind=='audit':
         require(clean.get('goal','') in goals)
+        if data.get('service')=='SEO': clean['service']='SEO'
     else:
         require(clean.get('message'))
         choices=data.get('services')

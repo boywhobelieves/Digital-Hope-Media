@@ -70,6 +70,7 @@
   const steps = document.querySelectorAll('.timeline article');
   const topics = [[2,6],[3,4],[1,6],[0,6],[4,6],[0,1],[1,2]];
   document.querySelectorAll('.offers .text-link').forEach((button,index) => {
+    if(button.matches('a[href]'))return;
     button.onclick = () => {
       title.textContent = button.closest('article').querySelector('h3').textContent;
       content.replaceChildren();
@@ -168,7 +169,7 @@
     for (const card of cards) {
       const link = document.createElement('a');
       link.className = 'service-choice';
-      link.href = '#' + card.id;
+      link.href = card.querySelector('a.text-link')?.href || '#' + card.id;
       link.append(card.querySelector('h3').textContent, all.querySelector('svg').cloneNode(true));
       content.append(link);
     }
