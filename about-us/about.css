@@ -74,9 +74,6 @@ cite{display:block;font:500 16px var(--body);margin-top:18px}
 .tiles h3{margin-top:10px!important}
 main #brands{padding-top:24px}
 #brands .container p:not(.eyebrow){max-width:790px;margin:4px auto}
-.toggle{border:1px solid var(--ocean);color:var(--ocean);background:none;border-radius:28px;padding:8px 22px;min-height:44px;margin-top:22px;font-size:14px}
-.toggle:hover{background:var(--ocean);color:white}
-#logos.paused .brand-track{animation-play-state:paused}
 .earth{background:linear-gradient(var(--white),#c7f1ef)}
 .globe{background-position:100% 100%;width:116%;margin-left:-8%}
 .dusk{background:linear-gradient(#c7f1ef,#fff2ca 46%,#ffd285)}
@@ -145,7 +142,7 @@ main .dusk .actions{justify-content:center;gap:6px}
 @keyframes surface{from{translate:0 25px;opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){
-.toggle,.brand-run[aria-hidden]{display:none}
+.brand-run[aria-hidden]{display:none}
 #logos{overflow:auto}
 #logos .brand-track{animation:none}
 .balance i,.tiles .art{transition:none}

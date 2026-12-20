@@ -24,10 +24,6 @@ document.querySelectorAll('.points details').forEach((item,index)=>{
   item.onmouseenter = () => {if(matchMedia('(hover:hover)').matches) highlight()};
   item.addEventListener("focusin",highlight);
 });
-const toggle = document.querySelector('.toggle');
-toggle.onclick = () => {
-  toggle.textContent = document.querySelector('#logos').classList.toggle('paused') ? 'Resume logos' : 'Pause logos';
-};
 const observer = new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
     if(!isIntersecting) continue;

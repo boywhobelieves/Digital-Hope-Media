@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../concept03.css">
 <link rel="stylesheet" href="../homepage.css">
-<link rel="stylesheet" href="about.css?v=founder1">
+<link rel="stylesheet" href="about.css?v=founder2">
 <link rel="stylesheet" href="founder.css?v=3">
 </head><body id="top">
 {{header}}
@@ -118,7 +118,7 @@
 <p>We've had the opportunity to work with people building businesses, launching ideas and making their mark in their own way.</p>
 <p>And we've learned something from every one of them.</p></div>
 {{logos}}
-<button class="toggle" aria-controls="logos">Pause logos</button></section>
+</section>
 <section class="band earth"><div class="container duet">
 <div class="scene globe" role="img" aria-label="A paper plane circles a miniature globe on a golden route"></div>
 <div><p class="eyebrow">WHERE WE WORK</p><h2>Made in India.<br><mark>Curious about everywhere.</mark></h2>
@@ -140,5 +140,5 @@
 <script>
 {{controls}}
 </script>
-<script src="about.js?v=3"></script>
+<script src="about.js?v=4"></script>
 </body></html>
