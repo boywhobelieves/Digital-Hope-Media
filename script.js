@@ -260,37 +260,30 @@
   sizeSheet();
   const player = document.querySelector('#player');
   const video = player.querySelector('video');
-  for (const slot of document.querySelectorAll('.pending-film')) {
-    const {video:src, captions, poster} = slot.dataset;
-    if (!src || !poster) continue;
-    const button = document.createElement('button');
-    const thumbnail = document.createElement('img');
-    Object.assign(thumbnail, {src:poster, loading:'lazy', alt:''});
-    const play = document.createElement('span');
-    play.textContent = '▶';
-    button.append(thumbnail,play);
-    button.setAttribute('aria-label','Play video from '+slot.nextElementSibling.textContent);
-    button.setAttribute('aria-haspopup','dialog');
-    slot.replaceWith(button);
-    button.onclick = () => {
-      player.querySelector('h2').textContent = button.nextElementSibling.textContent;
-      player.querySelector('p').hidden = !!src;
-      video.hidden = !src;
-      if (src) {
-        video.src = src;
-        if (captions) {
-          const track = document.createElement('track');
-          Object.assign(track,{kind:'captions',src:captions,srclang:'en',label:'English'});
-          video.append(track);
-        }
-      }
+  const videoError = player.querySelector('[role=status]');
+  video.onerror = () => {
+    if (player.open) videoError.hidden = false;
+  };
+  for (const link of document.querySelectorAll('.film')) {
+    const thumbnail = link.querySelector('img');
+    thumbnail.onerror = () => thumbnail.hidden = true;
+    if (thumbnail.complete && !thumbnail.naturalWidth) thumbnail.hidden = true;
+    link.setAttribute('aria-haspopup','dialog');
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      player.querySelector('h2').textContent = link.nextElementSibling.textContent;
+      videoError.hidden = true;
+      videoError.querySelector('a').href = link.href;
+      video.poster = thumbnail.hidden ? '' : thumbnail.src;
+      video.src = link.href;
       player.showModal();
     };
   }
   player.onclose = () => {
     video.pause();
     video.removeAttribute('src');
-    video.replaceChildren();
+    video.removeAttribute('poster');
     video.load();
   };
 

@@ -189,12 +189,12 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .quotation {float:right;width:15%;background-position:100% 100%}
 .films {display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow:auto;scroll-snap-type:x mandatory;padding:28px 0}
 .films article {scroll-snap-align:start}
-.films button {width:100%;display:grid;justify-items:center;align-content:center;gap:10px;border:0;border-radius:24px;aspect-ratio:16/9;background:var(--cream) center/cover;box-shadow:0 8px 16px #193f4b17;transition:.35s}
-.films span {display:grid;place-items:center;border-radius:50%;width:54px;height:54px;background:var(--gold);transition:.35s}
+.film {width:100%;display:grid;justify-items:center;align-content:center;gap:10px;border:0;border-radius:24px;aspect-ratio:16/9;position:relative;overflow:hidden;background:#d5eeec;box-shadow:0 8px 16px #193f4b17;transition:.35s}
+.film span {position:relative;display:grid;place-items:center;border-radius:50%;width:54px;height:54px;background:var(--gold);transition:.35s}
 .films h3 {margin:20px 0 4px}
 .films p,.timeline p,.checkup li {font-size:16px}
 #player {width:min(880px,95%)}
-#player video {width:100%}
+#player video {width:100%;aspect-ratio:16/9;background:#193f4b}
 .timeline {display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;margin-top:45px;padding-top:64px}
 .timeline svg {position:absolute;width:100%;height:48px;stroke:var(--gold);fill:none;stroke-width:3}
 .timeline path {vector-effect:non-scaling-stroke}
@@ -235,7 +235,7 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .question {width:145px;background-position:50% 100%;margin-top:24px}
 .invitation {background-image:linear-gradient(#ffebc7,#ffe7bb55 65%,#ffac531a),url(assets/journey-landscape.webp)}
 :focus-visible {outline:3px solid var(--ocean);outline-offset:3px}
-.films button:focus-visible {outline-offset:-5px}
+.film:focus-visible {outline-offset:-5px}
 @media(max-width:960px) {
   .films {grid-auto-columns:46%}
   .timeline {grid-template-columns:1fr;padding:0}
@@ -258,12 +258,13 @@ details[open]>summary svg {transform:rotate(-90deg)}
   .invitation {padding-bottom:145px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  body:not(.motion-off) .running path {stroke-dasharray:1;animation:draw-line 1.3s both}
+  body:not(.motion-off) .timeline.running svg {animation:reveal-track 1.3s linear both}
   body:not(.motion-off) .running:before {animation:grow 1.3s both}
   body:not(.motion-off) .running :is(i,b) {animation:arrive .5s var(--delay,0s) both}
   body:not(.motion-off) .running article:last-child i:after {content:"✦";position:absolute;right:0;color:var(--ocean);animation:arrive .6s 1.3s both}
   body:not(.motion-off) .lens {animation:scan 5s ease-in-out infinite alternate}
 }
+@keyframes reveal-track {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
 @keyframes draw-line {from {stroke-dashoffset:1}}
 @keyframes grow {from {scale:1 0}}
 @keyframes arrive {from {opacity:0;transform:translateY(8px) scale(.88)}}
@@ -304,9 +305,8 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .stories {padding-top:clamp(48px,6vw,94px)}
 .quotation {width:10%}
 .films {padding-bottom:0}
-.pending-film {aspect-ratio:16/9;border-radius:24px;display:grid;place-items:center;font-size:15px;color:var(--ocean);background:#d5eeec;border:1px dashed #24546666}
-.films article:nth-child(2) .pending-film {background:#ffecb7}
-.films article:nth-child(3) .pending-film {background:#eee7f2}
+.films article:nth-child(2) .film {background:#ffecb7}
+.films article:nth-child(3) .film {background:#eee7f2}
 
 /* The whole card stays visible even without scripting. */
 .offers {position:relative;display:flex;gap:18px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none;padding:16px 0 24px;overscroll-behavior-inline:contain}
@@ -318,8 +318,6 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .offers article:nth-child(4) {background:#e1efde}
 .offers article:nth-child(5) {background:#ffe2cd}
 .offers article:nth-child(7) {background:#dcebf9}
-.card-model {width:142px;height:96px;align-self:center;display:grid;place-items:center;transition:transform .4s var(--ease)}
-.card-model img,.card-model .clay {height:100%;width:auto;max-height:96px;object-fit:contain;pointer-events:none}
 .offers h3 {font:600 14px/1.4 var(--body);letter-spacing:0;color:var(--ocean);margin:6px 0 9px}
 .offers strong {font:600 clamp(18px,1.44vw,21px)/1.24 var(--heading);letter-spacing:-.035em;text-wrap:pretty}
 .offers p {font-size:16px;line-height:1.5;margin:12px 0}
@@ -342,7 +340,7 @@ details[open]>summary svg {transform:rotate(-90deg)}
 .avatar {position:relative;width:clamp(70px,7.5vw,110px);aspect-ratio:1;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff8e9;box-shadow:0 6px 15px #24546614}
 .avatar img {position:absolute;width:130%;height:100%;max-width:none;object-fit:contain}
 .avatar span {width:97%}
-.line:last-of-type .avatar img {width:84%}
+.line:last-of-type .avatar img {width:88%;height:88%;transform:translate(-1.5%,-2%)}
 .message {position:relative;background:white;padding:13px 22px;border-radius:26px 26px 26px 5px;box-shadow:0 8px 22px #24546610}
 .line:nth-of-type(even) .message {border-radius:26px 26px 5px 26px;background:#fff8e9}
 .line:nth-of-type(3) .message {background:#b8e8ef}
@@ -372,7 +370,7 @@ details[open]>summary svg {transform:rotate(-90deg)}
 /* Connected steps, audit and reviews */
 #process,#faq {background:var(--white)}
 #process .split {align-items:end}
-.timeline b {box-shadow:0 0 0 5px var(--white);font-size:16px}
+.timeline b {font-size:16px}
 .timeline .object {margin:0 auto 20px}
 .timeline p {line-height:1.55}
 .checkup {margin-top:5vw}
@@ -595,11 +593,8 @@ footer:before {content:"HOPE";position:absolute;z-index:-1;font:700 27vw/1 var(-
 
 /* Narrow-screen rhythm and controls */
 #services mark {white-space:nowrap}
-.offers .card-model {flex:none}
-.offers article {padding-block:14px}
 .offers p {margin:9px 0}
 #player video {max-height:65dvh}
-#player:has(video[hidden]) {max-width:480px}
 #request [name] {scroll-margin:12px}
 #brands .brand-track {will-change:transform}
 .motion-off #logos .brand-run {flex-wrap:nowrap}
@@ -641,17 +636,15 @@ footer:before {content:"HOPE";position:absolute;z-index:-1;font:700 27vw/1 var(-
   #about .factory {width:74%}
   .intro-copy p,.local-copy p {line-height:1.5}
 }
-.films button {position:relative;overflow:hidden}
-.films button img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.films button span {position:relative}
+.film img[hidden] {display:none}
+.film img[hidden] ~ span::after {content:"Watch video";position:absolute;top:100%;width:max-content;font-size:14px;font-weight:600}
+.film img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.film span::before {content:"";margin-left:4px;border:10px solid transparent;border-left:16px solid var(--ink);border-right:0}
 .motion-off .quote-window {scroll-snap-type:x mandatory}
 .motion-off .quote-set figure {scroll-snap-align:start}
 @media(max-width:700px) {
   .quote-window {scroll-snap-type:x mandatory}
   .quote-set figure {scroll-snap-align:start}
-  .offers .card-model {width:162px;height:112px;flex-grow:1;max-height:158px}
-  .offers .card-model img,.offers .card-model .clay {max-height:145px}
-  .offers .card-model img {width:100%;height:auto}
   .offers article p {margin:10px 0 auto}
   .offers .text-link {margin-top:6px}
 }
@@ -713,7 +706,7 @@ footer:before {white-space:nowrap;font-size:26vw}
 .questions details[open] summary::after {background:var(--ocean);color:white}
 .sectors .clay {transition:transform .45s var(--ease),filter .35s}
 .sectors article {transition:border-color .25s}
-.offers article:nth-child(even),.sectors article:nth-child(even) {--lean:4deg}
+.sectors article:nth-child(even) {--lean:4deg}
 .offers article:focus-within {box-shadow:inset 0 0 0 2px var(--ocean)}
 :where(a,button,summary):focus-visible {box-shadow:0 0 0 5px white}
 :is(.icon-button,.choices a,.dropdown>summary,.questions summary):active {color:#193f4b;background-color:#ffe497}
@@ -743,7 +736,7 @@ footer:before {white-space:nowrap;font-size:26vw}
   .questions summary:hover::after {background:var(--gold);color:#193f4b}
   .sectors article:hover {border-color:#63c6d5a6}
   .offers:not(.dragging) article:hover {box-shadow:0 9px 16px -8px #193f4b40}
-  .films button:hover {box-shadow:0 10px 20px #193f4b26}
+  .film:hover {box-shadow:0 10px 20px #193f4b26}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   body:not(.motion-off) {
@@ -755,15 +748,12 @@ footer:before {white-space:nowrap;font-size:26vw}
     .wordmark:hover {transform:scale(1.035)}
     .questions details:not([open]) summary:hover::after {transform:rotate(90deg)}
     .offers:not(.dragging) article:hover {transform:translateY(-4px)}
-    .offers:not(.dragging) article:hover .card-model {
-      transform:translateY(-3px) rotate(var(--lean,-4deg)) scale(1.08);
-    }
     .sectors article:hover .clay {
       transform:translateY(-4px) rotate(var(--lean,-4deg)) scale(1.06);
       filter:drop-shadow(0 8px 5px #132f3940);
     }
-    .films button:hover img {transform:scale(1.05)}
-    .films button:hover span {scale:1.1}
+    .film:hover img {transform:scale(1.05)}
+    .film:hover span {scale:1.1}
     .back:hover span {transform:translateY(-5px)}
   }
 }
@@ -774,7 +764,7 @@ footer:before {white-space:nowrap;font-size:26vw}
 @media(prefers-reduced-motion:reduce) {
   .button:not(:disabled):hover svg,.text-link:hover svg,.button:not(:disabled):active,.icon-button:not(:disabled):active {transform:none}
 }
-.motion-off :is(.button,.icon-button,.text-link,.card-model,.clay,.wordmark,summary,a),
+.motion-off :is(.button,.icon-button,.text-link,.clay,.wordmark,summary,a),
 .motion-off :is(.button,.text-link,summary,a)::before,
 .motion-off :is(.button,.text-link,summary,a)::after,
 .motion-off :is(.button,.text-link,summary,a) svg {transition:none}
