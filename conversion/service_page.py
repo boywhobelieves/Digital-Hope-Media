@@ -201,6 +201,6 @@ def build_service(root,key,cfg,render,form,portrait,home,arrow,diagonal):
 def service_head(cfg,info,url,extra=''):
     return f'''<link rel="preload" as="font" type="font/woff" crossorigin href="../fonts/7.woff">
     <link rel="preload" as="font" type="font/woff" crossorigin href="../fonts/0.woff">
-    <link rel="stylesheet" href="../service.css">
+    <link rel="stylesheet" href="../service.css?v=portrait1">
     <script>try{{if(!sessionStorage.getItem('dhm.banner'))document.documentElement.style.setProperty('--promo','40px')}}catch{{}}</script>
     {extra}<script type="application/ld+json">{graph(cfg, info, url)}</script>'''

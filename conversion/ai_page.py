@@ -115,6 +115,6 @@ def build_ai(root,cfg,render,portrait,arrow,diagonal):
     section('ai_seo_final_cta','ai-sunset',f'''<div>{heading(title,'one good question.')}{para(*body[:2])}
     <div class="buttons">{book('Book My Free 30-Minute Call')}<a class="text-link" href="{wa}" target="_blank" rel="noopener noreferrer">Ask Ashish on WhatsApp{arrow}</a></div><small>{body[-1]}</small></div>
     {landscape(True)}''','split-view')
-    info['head']=service_head(cfg,info,cfg['site']+slug+'/', '<link rel="stylesheet" href="ai.css">')
+    info['head']=service_head(cfg,info,cfg['site']+slug+'/', '<link rel="stylesheet" href="ai.css?v=portrait1">')
     info['scripts']='<script src="ai.js"></script>'
     render(slug,info['title'],info['description'],'\n'.join(pages),0,service=info)

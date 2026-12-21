@@ -64,7 +64,7 @@ body[data-page=ai-seo]{--ai-dark:#193f4b}
 .ai-measure li p,.ai-measure aside p{margin:0;font-size:16px}
 .ai-measure li img{width:67px}
 .ai-measure aside{border-left:5px solid var(--gold);padding:5px 0 5px 18px;font-weight:500}
-.person span{font-size:14px;top:23%;left:-20%;rotate:-6deg}
+.person span{font-size:14px;top:6%;left:-20%;rotate:-6deg}
 .person span:last-child{top:66%;left:auto;right:-20%;rotate:5deg}
 @media(prefers-reduced-motion:no-preference){
  .isles picture,.ai-cloud,.person span{animation:ai-float 6s ease-in-out infinite alternate}
@@ -111,7 +111,7 @@ body[data-page=ai-seo]{--ai-dark:#193f4b}
  .ai-platforms .platforms{margin-top:12px}
  .ai-source img{width:105px}
  .ai-measure li img{width:48px}
- .person span{font-size:11px;left:-18%;top:42%}
+ .person span{font-size:11px;left:-18%;top:4%}
  .person span:last-child{right:-17%;top:73%}
  .conversion section{scroll-margin-top:80px}
 }

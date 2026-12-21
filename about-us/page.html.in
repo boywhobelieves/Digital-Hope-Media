@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../concept03.css">
 <link rel="stylesheet" href="../homepage.css">
 <link rel="stylesheet" href="about.css?v=founder2">
-<link rel="stylesheet" href="founder.css?v=5">
+<link rel="stylesheet" href="founder.css?v=6">
 <link rel="stylesheet" href="../privacy.css">
 <link rel="stylesheet" href="../conversion/site.css"></head><body id="top" data-page="about-us">
 {{header}}
