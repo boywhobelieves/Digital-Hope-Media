@@ -38,6 +38,8 @@ We check which pages bring in relevant visitors, which ones have lost visibility
 
 A person asking “how does it work?” needs a different answer from someone looking for a price. We group related searches by intent and match them to the right service, product, category or guide. You’ll know which pages to improve, which to combine and where a new page earns its place.
 
+[Explore e-commerce SEO services](/services/seo/ecommerce-seo/)
+
 ### Technical SEO services
 
 If a key page disappears after a redesign, publishing another article won’t bring it back. We check crawling, indexing, redirects, duplicate URLs, internal links and mobile performance. We document fixes for your developer or implement them where agreed, then check the affected pages again.

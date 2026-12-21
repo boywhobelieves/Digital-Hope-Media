@@ -214,6 +214,8 @@ from technical_page import build_technical
 build_technical(root,cfg,render,form,call,arrow)
 from local_page import build_local
 build_local(root,cfg,render,form,call,arrow)
+from ecommerce_page import build_ecommerce
+build_ecommerce(root,cfg,render,form,call,arrow)
 from service_page import build_service
 build_service(root, 'seo', cfg, render, form, portrait, home, arrow, diagonal)
 
