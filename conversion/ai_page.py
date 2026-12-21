@@ -72,7 +72,7 @@ def build_ai(root,cfg,render,portrait,arrow,diagonal):
     title,body,items=blocks[3]
     rows=[]
     for t,p,deliverable,*link in items:
-        extra='<a class="text-link" href="../services/seo/#technical-seo">Explore technical SEO services</a>' if link else ''
+        extra='<a class="text-link" href="../services/seo/technical-seo/">Explore technical SEO services</a>' if link else ''
         rows.append((t,para(p,deliverable)+extra))
     section('ai_seo_services','cream offerings',f'''<div class="overview"><div>{heading(title,'actually do?','WHAT WE DO')}</div>{para(*body)}</div>
     <div class="split-view"><div class="gallery" aria-hidden="true">{''.join(img(n) for n in range(3,9))}</div>{accordion(rows,'explore')}</div>''')

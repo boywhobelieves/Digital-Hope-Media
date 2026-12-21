@@ -32,6 +32,7 @@ window.DHM = {
     "home": "Hi Digital Hope Media! I came across your website and would love to discuss how you can help my business grow.",
     "about-us": "Hi Ashish! I came across your website and would love to discuss a project.",
     "seo": "Hi Ashish! I came across your SEO services page and would love to discuss how we can improve my website's search visibility.",
+    "technical-seo": "Hi Ashish! I came across your Technical SEO Services page and would like to discuss a technical issue with my website.",
     "ai-seo": "Hi Ashish! I'm interested in improving my brand's visibility in ChatGPT, Google AI Overviews and other AI search platforms. Could we discuss my website?",
     "google-ads": "Hi! I'd like to discuss Google Ads for my business.",
     "meta-ads": "Hi! I'm interested in advertising my business on Facebook and Instagram.",
@@ -40,9 +41,19 @@ window.DHM = {
     "free-marketing-audit": "Hi! I'd like to know more about your free marketing audit.",
     "contact-us": "Hi Digital Hope Media! I have a quick question about your services."
   },
+  "technicalIssues": [
+    "My website traffic has dropped.",
+    "My pages aren't appearing on Google.",
+    "My website loads slowly.",
+    "I've recently redesigned my website.",
+    "I'm planning a website migration.",
+    "Google Search Console is reporting issues.",
+    "I'm not sure what's wrong."
+  ],
   "services": [
     "Search Engine Optimisation (SEO)",
     "AI Search Optimisation (GEO/AEO)",
+    "Technical SEO",
     "Local SEO",
     "Google Ads",
     "Meta Ads",

@@ -121,8 +121,8 @@ def render(slug,title,desc,body,visual,*,service=None):
 </body></html>
 '''
     if service:
-        html=html.replace('../','../../').replace('data-page="'+slug+'"','data-page="'+service['key']+'"')
-        html=html.replace('<link rel="stylesheet" href="../../fonts.css">','').replace('href="../../assets/digital-hope-media.svg"','href="../../assets/digital-hope-media.svg?v=2"')
+        html=html.replace('../','../' * len(slug.split('/'))).replace('data-page="'+slug+'"','data-page="'+service['key']+'"')
+        html=re.sub(r'<link rel="stylesheet" href="(\.\./)+fonts.css">','',html).replace('assets/digital-hope-media.svg">','assets/digital-hope-media.svg?v=2">')
         html=html.replace('</head>',service['head']+'</head>').replace('</body>',service['scripts']+'</body>')
         html=html.replace(site+'assets/dhm-art-'+str(visual)+'.webp',url+service['cover'])
     (path/'index.html').write_text(html)
@@ -210,6 +210,8 @@ for audit in (False,True):
 <div id="neutral"><h1>Looking for Digital Hope Media?</h1><p>This page confirms a recent submission. If you haven't sent one, you can start here.</p><a class="button button-ocean" href="../{"free-marketing-audit/" if audit else "contact-us/#contact-form"}">{"Request an audit" if audit else "Contact us"}</a></div></div>
 <div class="success-art">{art(int(audit),False)}{"<b>✓</b>" if audit else '<i>➤</i>'}</div></section>''',int(audit))
 
+from technical_page import build_technical
+build_technical(root,cfg,render,form,call,arrow)
 from service_page import build_service
 build_service(root, 'seo', cfg, render, form, portrait, home, arrow, diagonal)
 

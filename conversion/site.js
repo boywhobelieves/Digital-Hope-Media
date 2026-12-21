@@ -7,7 +7,8 @@
   const mobile = matchMedia('(max-width:960px)');
   const seo = page==='seo';
   const ai = page==='ai-seo';
-  const service = ai || seo;
+  const technical = page==='technical-seo';
+  const service = ai || seo || technical;
   const eligible = service || ['home','about-us'].includes(page);
   const promo = eligible || page==='contact-us';
   const read = (key,local=false) => {
@@ -37,8 +38,19 @@
   consent();
   function track(event,params={}) {
     if (!window.dhmConsent?.analytics) return;
-    const context=service ? {page_type:'service',service_name:ai?'ai_seo':'seo',service_category:'organic_search'} : {page_type:page};
+    const context=service ? {page_type:'service',service_name:technical?'technical_seo':ai?'ai_seo':'seo',service_category:'organic_search'} : {page_type:page};
     (window.dataLayer ||= []).push({event,...context,...params});
+  }
+  if(technical){
+    const events = {
+      technical_seo_hero:['technical_hero_interaction','technical_seo_hero'],
+      'the-case-of-the-missing-course':['migration_example_interaction','missing_course_example'],
+      technical_audit_demo:['audit_demo_interaction','technical_audit_demo']
+    };
+    document.addEventListener('dhm-step',e=>{
+      const [name,cta_location]=events[e.target.id];
+      track(name,{cta_location,step:e.detail});
+    });
   }
   if(ai){
     const events = { 'the-chocolate-test':['ai_example_interaction','chocolate_test'],
@@ -67,6 +79,8 @@
     }
   }
   function placement(el) {
+    if(technical && el.closest('#offer'))return 'technical_popup';
+    if(technical && el.closest('#technical_service_explorer [data-book]'))return 'technical_migration';
     if(service && el.closest('#offer'))return ai?'ai_seo_popup':'seo_popup';
     if(el.closest('.sticky-actions'))return 'sticky';
     if(el.closest('.wa-float'))return 'floating';
@@ -212,6 +226,18 @@
     offer.querySelector('form button').firstChild.textContent='Get My Free Marketing Audit';
     offer.querySelector('img').src=url('services/ai-seo/art/tile-3.webp');
   }
+  if(technical){
+    const pitch=offer.querySelector('.pitch');
+    pitch.querySelector('.eyebrow').textContent='SOMETHING FEELS OFF?';
+    pitch.querySelector('h2').innerHTML='Your website might be trying <mark>to tell you something.</mark>';
+    pitch.querySelector('p:not(.eyebrow)').remove();
+    pitch.querySelector('p:not(.eyebrow)').textContent="Slow pages, missing search results or an unexpected traffic drop? Let's take a closer look.";
+    pitch.querySelector('ul').remove();
+    pitch.querySelector('img').src=url('services/seo/technical-seo/art/inspect.webp');
+    offer.querySelector('form').replaceWith($('#technical_review form').cloneNode(true));
+    offer.querySelector('form button').firstChild.textContent='Take a Look at My Website';
+    offer.querySelector('.talk-instead').textContent='Prefer to talk? Book a free call.';
+  }
   let shown=false, trigger='', depth=0;
   function suppress(success){
     shown=true;
@@ -237,7 +263,7 @@
     shown=true;write('seen',1);
     invite.hidden=true;
     offer.showModal();
-    track('audit_popup_view',{popup_trigger:reason,cta_location:ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
+    track('audit_popup_view',{popup_trigger:reason,cta_location:technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
   }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
@@ -253,7 +279,7 @@
     document.body.style.setProperty('--bar-shift',$('.promo')?-Math.min(40,Math.max(0,scrollY))+'px':'0px');
     if($('.letter') && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('.letter').style.translate='0 '+Math.min(scrollY*.035,16)+'px';
     const bottom=footer.getBoundingClientRect().top <= innerHeight;
-    const auditZone=seo && $('#seo_audit').getBoundingClientRect();
+    const auditZone=technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
     const readingAudit=auditZone && auditZone.top<innerHeight && auditZone.bottom>0;
     if(invite && readingAudit)invite.hidden=true;
     const busy=readingAudit||bookingOpen||document.hidden||$('dialog[open],#menu-toggle[aria-expanded=true],.dropdown[open],.dhm-form:focus-within,#privacy-banner:not([hidden])')||window.visualViewport?.height<innerHeight*.78;
@@ -266,7 +292,7 @@
       else showAudit('scroll_time');
     }
     if(invite && bottom)invite.hidden=true;
-    const activeControl=ai && document.activeElement.closest('.ai-deck,.questions') && document.activeElement.getBoundingClientRect();
+    const activeControl=(ai||technical) && document.activeElement.closest('.ai-deck,.questions,.demonstration') && document.activeElement.getBoundingClientRect();
     const interacting=activeControl && activeControl.bottom>0 && activeControl.top<innerHeight;
     sticky.hidden=!mobile.matches||!!busy||!!interacting||bottom||!hero||hero.getBoundingClientRect().bottom>0;
   }
@@ -291,6 +317,7 @@
       if(el.matches('a'))e.preventDefault();
       showAudit(el.closest('.promo')?'announcement':el.closest('.invitation-small')?'mobile_invite':'inline');
     }
+    if(technical && el.matches('#technical_pricing a,#technical_ai a,#technical_definition a,#technical_seo_hero a[href^="#"],#technical_review .text-link'))track('service_click',{cta_location:placement(el)});
     if(ai && el.matches('#ai_seo_founder a:not([data-book]),#ai_seo_pricing a,#ai_seo_faq a,#ai_seo_services a'))track('service_click',{cta_location:placement(el)});
     if(seo && el.matches('#seo_founder a,#seo_pricing a,#seo_audit a:not(.disclosure a)'))track('service_click',{cta_location:placement(el)});
     const type=el.href?.startsWith('https://wa.me/')?'whatsapp_click':el.protocol==='tel:'?'phone_click':el.protocol==='mailto:'?'email_click':el.matches('[data-route^="/services/"],.service-choice,.service-path')?'service_click':null;
@@ -342,8 +369,8 @@
       };
     }
     const interest=new URLSearchParams(location.search).get('service');
-    if(kind==='contact' && ['seo','ai-seo'].includes(interest)){
-      const first=form.querySelectorAll('[name=services]')[interest==='seo'?0:1];
+    if(kind==='contact' && ['seo','ai-seo','technical-seo'].includes(interest)){
+      const first=interest==='technical-seo' ? form.querySelector('[value="Technical SEO"]') : form.querySelectorAll('[name=services]')[interest==='seo'?0:1];
       if(!new FormData(form).has('services')){
         first.checked=true;
         first.dispatchEvent(new Event('change',{bubbles:true}));
@@ -381,7 +408,7 @@
       }
       const values=new FormData(form);
       const data=Object.fromEntries(values);
-      if(service && kind==='audit')data.service=ai?'AI SEO':'SEO';
+      if(service && kind==='audit')data.service=technical?'Technical SEO':ai?'AI SEO':'SEO';
       if(kind==='contact'){
         data.services=values.getAll('services');
         if(!data.services.length){
@@ -395,7 +422,7 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1)+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

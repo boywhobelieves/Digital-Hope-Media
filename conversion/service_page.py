@@ -8,7 +8,10 @@ from urllib.parse import quote
 def graph(cfg, info, url):
     site = cfg['site']
     org, person = site+'#organization', site+'about-us/#ashish-mehta'
-    crumbs = [('Home', site), ('Services', site+'#services'), (info['label'], url)]
+    crumbs = [('Home', site), ('Services', site+'#services')]
+    if info.get('parent'):
+        crumbs.append(('SEO Services', site+'services/seo/'))
+    crumbs.append((info['label'],url))
     nodes = [
         {'@type':'Organization','@id':org,'name':cfg['name'],'url':site,
          'logo':site+'assets/digital-hope-media.svg','founder':{'@id':person},
