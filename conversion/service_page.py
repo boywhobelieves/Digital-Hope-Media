@@ -10,7 +10,7 @@ def graph(cfg, info, url):
     org, person = site+'#organization', site+'about-us/#ashish-mehta'
     crumbs = [('Home', site), ('Services', site+'#services')]
     if info.get('parent'):
-        crumbs.append(('SEO Services', site+'services/seo/'))
+        crumbs.append((info.get('parent_label','SEO Services'), site+'services/seo/'))
     crumbs.append((info['label'],url))
     nodes = [
         {'@type':'Organization','@id':org,'name':cfg['name'],'url':site,
