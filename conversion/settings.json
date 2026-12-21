@@ -10,6 +10,7 @@
   "home":"Hi Digital Hope Media! I came across your website and would love to discuss how you can help my business grow.",
   "about-us":"Hi Ashish! I came across your website and would love to discuss a project.",
   "seo":"Hi Ashish! I came across your SEO services page and would love to discuss how we can improve my website's search visibility.",
+  "international-seo":"Hi Ashish! I'd like to discuss international SEO for my website.",
   "ecommerce-seo":"Hi Ashish! I'd like to discuss e-commerce SEO for my store.",
   "local-seo":"Hi Ashish! I'd like to discuss local SEO for my business.",
   "technical-seo":"Hi Ashish! I came across your Technical SEO Services page and would like to discuss a technical issue with my website.",
@@ -22,7 +23,7 @@
   "contact-us":"Hi Digital Hope Media! I have a quick question about your services."
  },
  "technicalIssues":["My website traffic has dropped.","My pages aren't appearing on Google.","My website loads slowly.","I've recently redesigned my website.","I'm planning a website migration.","Google Search Console is reporting issues.","I'm not sure what's wrong."],
- "services":["Search Engine Optimisation (SEO)","AI Search Optimisation (GEO/AEO)","Technical SEO","Local SEO","E-commerce SEO","Google Ads","Meta Ads","Social Media Marketing","Email Marketing","Branding & Creative","Website Design & Development","Conversion Rate Optimisation","Full-Service Digital Marketing","I'm not sure yet. Let's figure it out together."],
+ "services":["Search Engine Optimisation (SEO)","AI Search Optimisation (GEO/AEO)","Technical SEO","Local SEO","E-commerce SEO","International SEO","Google Ads","Meta Ads","Social Media Marketing","Email Marketing","Branding & Creative","Website Design & Development","Conversion Rate Optimisation","Full-Service Digital Marketing","I'm not sure yet. Let's figure it out together."],
  "ranges":{"INR":["Below ₹15,000","₹15,000–₹30,000","₹30,000–₹50,000","₹50,000–₹1,00,000","₹1,00,000+","Let's discuss"],"USD":["Below $250","$250–$500","$500–$1,000","$1,000–$2,500","$2,500+","Let's discuss"]},
  "endpoint":"api/leads"
 }

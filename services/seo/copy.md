@@ -34,6 +34,8 @@ We agree on the work your website needs after reviewing your goals, existing pag
 
 We check which pages bring in relevant visitors, which ones have lost visibility and where people leave without taking the next step. You get a prioritised plan explaining what to fix first, why it matters and who will do it.
 
+[Explore international SEO services](/services/seo/international-seo/)
+
 ### Keyword research and page mapping
 
 A person asking “how does it work?” needs a different answer from someone looking for a price. We group related searches by intent and match them to the right service, product, category or guide. You’ll know which pages to improve, which to combine and where a new page earns its place.

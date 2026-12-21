@@ -1,0 +1,102 @@
+.conversion [hidden]{display:none!important}
+.conversion .block{scroll-margin-top:90px}
+.conversion .departures{background:radial-gradient(ellipse at 76% 75%,#ffedab,transparent 33%),linear-gradient(170deg,#96e2ea,#c4f4ee 49%,var(--cream) 87%);padding:calc(128px + var(--promo,0px)) 0 52px;overflow:hidden}
+.departures .wrap.split-view{grid-template-columns:49% 50%;gap:1%}
+.departures nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:13px;color:var(--ocean);margin-bottom:15px}
+.departures nav a{display:grid;align-items:center;min-height:44px}
+.departures nav a:hover{text-decoration:underline}
+.conversion .departures h1{font-size:clamp(33px,3.55vw,53px);font-weight:700;line-height:1.15;letter-spacing:-.054em;text-wrap:balance}
+.travel-intro mark,.departures mark{white-space:nowrap}
+.departures .text-link{margin:0;min-height:44px}
+.departures .buttons{gap:10px 20px}
+.concourse{position:relative;pointer-events:none}
+.concourse>img{position:absolute;width:21%;height:auto;right:3%;top:6%;filter:drop-shadow(0 15px 14px #7e542226)}
+.concourse>img:last-child{width:16%;left:-2%;top:44%}
+.baggage{position:relative;aspect-ratio:1.2;overflow:clip;overflow-clip-margin:42px;container-type:inline-size;isolation:isolate}
+.baggage img{width:100%;display:block;height:auto}
+.baggage .belt{position:absolute;width:113%;max-width:none;left:-10%;top:-3%;filter:drop-shadow(0 3cqw 2cqw #5c3e282f)}
+.suitcase{position:absolute;width:68%;left:23%;top:13%}
+.suitcase img{filter:drop-shadow(-1.4cqw 1.2cqw 1.2cqw #57340a33)}
+.suitcase:before{content:"";position:absolute;width:65%;height:8%;bottom:4%;left:10%;border-radius:50%;transform:rotate(5deg);background:#51311e69;filter:blur(1cqw)}
+.suitcase b{position:absolute;top:57%;left:59.2%;transform:translate(-50%,-50%) rotate(4deg);color:white;font:700 3.3cqw/1 var(--body,sans-serif)}
+.travel-intro,.conversion .takeaway{max-width:810px;margin-inline:auto;text-align:center;text-wrap:balance}
+.check-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px 40px;margin:32px auto 25px}
+.conversion .check-in p{font-size:14px;max-width:36ch;margin:0;text-align:center}
+.check-in [role=group]{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.check-in button{min-height:46px;border:1px solid var(--ocean);border-radius:40px;padding:8px 18px;color:var(--ocean);background:var(--white);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.check-in button[aria-pressed=true]{background:var(--ocean);color:white}
+.check-in button:hover{color:#193f4b;background:var(--gold)}
+.check-in button:focus-visible{outline:3px solid #193f4b;outline-offset:3px}
+.market-status{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#luggage-lab .split-view{background:linear-gradient(110deg,#9de6ea,#dff6f0);border-radius:32px;gap:0;overflow:hidden}
+#luggage-lab .baggage{width:94%;margin:auto}
+[data-market=UK] .suitcase{transform:translate(-17%,-2.5%)}
+[data-market=FR] .suitcase{transform:translate(17%,-.5%)}
+.stories{margin:28px 28px 28px 0;background:var(--white);border-radius:20px;padding:clamp(22px,3vw,44px)}
+[data-market] .stories{display:grid}
+[data-market] .stories article{grid-area:1/1}
+[data-market] .stories article:not(.current){visibility:hidden}
+.conversion .stories h3{font:600 14px/1.5 var(--body,sans-serif);text-transform:uppercase;letter-spacing:.12em;margin:0 0 18px;padding-bottom:14px;border-bottom:2px dashed #a4c8c6}
+.conversion .stories .search-phrase,.conversion .takeaway{font:600 clamp(20px,2vw,31px)/1.32 var(--heading);letter-spacing:-.035em;color:#193f4b}
+.stories em{display:block;margin:-8px 0 14px}
+.stories p:last-child{margin-bottom:0}
+.conversion .takeaway{margin-block:38px 0}
+.routes article,.editorial article{border-top:1px solid #acc9c9;padding:10px 0 18px}
+.editorial .text-link{margin:0 0 10px}
+#market-services .wrap{align-items:start}
+#market-choice ul{list-style:none;padding:0;margin:0 0 22px}
+#market-choice li{padding:14px 0 14px 36px;border-bottom:1px solid #24546645;position:relative}
+#market-choice li:before{content:"✓";position:absolute;left:0;border-radius:50%;background:var(--gold);width:24px;text-align:center;font-weight:700}
+#market-detour{background:var(--ocean)}
+#market-detour :is(h2,p,dd){color:var(--cream)}
+#market-detour mark{background:none;color:var(--gold)}
+#market-detour dl,#market-detour dd{margin:0}
+#market-detour dl{padding-left:28px;border-left:2px dashed #8cd3cf}
+#market-detour dt{position:relative;color:var(--gold);font-weight:600;margin-bottom:6px}
+#market-detour dt:before{position:absolute;content:"";background:var(--gold);width:14px;height:14px;border-radius:50%;left:-36px;top:6px}
+#market-detour dl div+div{margin-top:24px}
+#market-pilot h2{max-width:22ch}
+#market-pilot ol{display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:44px 0 0;list-style:none}
+#market-pilot li{position:relative;padding:36px 24px 0 0;border-top:2px dashed var(--ocean)}
+#market-pilot li:last-child{border-color:transparent}
+#market-pilot li:before{content:counter(list-item,decimal-leading-zero);position:absolute;top:-22px;left:0;background:var(--gold);width:44px;line-height:44px;border-radius:50%;text-align:center;font-weight:700}
+#market-pilot strong{display:block;margin-bottom:12px}
+#market-final{background:radial-gradient(ellipse at bottom left,#ffe6a0,transparent 50%),#c0efee}
+@media(min-width:801px){
+ #market-services .wrap>div:first-child{position:sticky;top:155px}
+}
+@media(max-width:1000px){
+ #market-pilot ol{grid-template-columns:1fr 1fr;row-gap:48px}
+ .check-in button{font-size:14px;padding-inline:11px}
+}
+@media(max-width:800px){
+ .conversion .departures{padding:calc(92px + var(--promo,0px)) 0 0}
+ .departures .wrap.split-view{grid-template-columns:100%;gap:0}
+ .departures nav{font-size:12px;gap:0 5px;margin-bottom:6px}
+ .conversion .departures h1{font-size:clamp(26px,7.4vw,42px);text-wrap:pretty}
+ .concourse,#luggage-lab .baggage{width:min(100%,440px);margin:auto}
+ #luggage-lab .baggage{width:min(84%,325px)}
+ .stories{margin:0 10px 10px;padding:20px}
+ .check-in{margin:20px auto;gap:12px}
+ .check-in button{font-size:13px;padding-inline:9px}
+ .conversion .takeaway{margin-top:24px}
+ .conversion .block:not(.departures){padding-block:52px}
+ .conversion .buttons{align-items:center}
+}
+@media(max-width:600px){
+ .departures .buttons{flex-direction:column;gap:4px}
+ .conversion .departures .buttons .button{padding-inline:10px;font-size:clamp(12px,3.6vw,14px)}
+ .check-in button{font-size:12px;padding-inline:7px}
+ #market-pilot ol{display:block;margin-top:24px}
+ #market-pilot li{padding:0 0 32px 34px;margin-left:20px;border-top:0;border-left:2px dashed var(--ocean)}
+ #market-pilot li:before{top:0;left:-23px}
+ #market-pilot li:last-child{padding-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .departures .suitcase{animation:arrival 1.5s cubic-bezier(.22,.72,.24,1) both}
+ #luggage-lab .suitcase{transition:transform .65s cubic-bezier(.22,.72,.24,1)}
+ .stories .current{animation:stamp .36s ease-out}
+ .check-in button{transition:color .22s,background .22s}
+ @keyframes arrival{from{transform:translate(-36%,-9%)}}
+ @keyframes stamp{from{opacity:.35;transform:translateY(6px)}}
+}

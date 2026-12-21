@@ -10,7 +10,9 @@
   const technical = page==='technical-seo';
   const localSEO = page==='local-seo';
   const shop = page==='ecommerce-seo';
+  const international = page==='international-seo';
   const serviceNames = {
+    'international-seo':'International SEO',
     'seo':'SEO', 'ai-seo':'AI SEO', 'local-seo':'Local SEO',
     'technical-seo':'Technical SEO', 'ecommerce-seo':'E-commerce SEO'
   };
@@ -85,6 +87,7 @@
     }
   }
   function placement(el) {
+    if(international && el.closest('#offer'))return 'market_popup';
     if(shop && el.closest('#offer'))return 'store_popup';
     if(localSEO && el.closest('#offer'))return 'local_popup';
     if(technical && el.closest('#offer'))return 'technical_popup';
@@ -234,11 +237,11 @@
     offer.querySelector('form button').firstChild.textContent='Get My Free Marketing Audit';
     offer.querySelector('img').src=url('services/ai-seo/art/tile-3.webp');
   }
-  if(shop){
-    const review=$('#store-review');
+  if(shop || international){
+    const review=$(international?'#market-review':'#store-review');
     offer.querySelector('form').replaceWith(review.querySelector('form').cloneNode(true));
     offer.querySelector('h2').textContent=review.querySelector('h2').textContent;
-    offer.querySelector('.pitch img').src=url('services/seo/ecommerce-seo/art/sunday.webp');
+    offer.querySelector('.pitch img').src=international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
     offer.querySelectorAll('.pitch p:not(.eyebrow),.pitch ul').forEach(el=>el.remove());
     offer.querySelector('.pitch').append(review.querySelector('p').cloneNode(true));
   }
@@ -283,7 +286,7 @@
     shown=true;write('seen',1);
     invite.hidden=true;
     offer.showModal();
-    track('audit_popup_view',{popup_trigger:reason,cta_location:shop?'store_popup':localSEO?'local_popup':technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
+    track('audit_popup_view',{popup_trigger:reason,cta_location:international?'market_popup':shop?'store_popup':localSEO?'local_popup':technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
   }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
@@ -299,7 +302,7 @@
     document.body.style.setProperty('--bar-shift',$('.promo')?-Math.min(40,Math.max(0,scrollY))+'px':'0px');
     if($('.letter') && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('.letter').style.translate='0 '+Math.min(scrollY*.035,16)+'px';
     const bottom=footer.getBoundingClientRect().top <= innerHeight;
-    const auditZone=shop ? $('#store-review').getBoundingClientRect() : localSEO ? $('#local_review').getBoundingClientRect() : technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
+    const auditZone=international ? $('#market-review').getBoundingClientRect() : shop ? $('#store-review').getBoundingClientRect() : localSEO ? $('#local_review').getBoundingClientRect() : technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
     const readingAudit=auditZone && auditZone.top<innerHeight && auditZone.bottom>0;
     if(invite && readingAudit)invite.hidden=true;
     const busy=readingAudit||bookingOpen||document.hidden||$('dialog[open],#menu-toggle[aria-expanded=true],.dropdown[open],.dhm-form:focus-within,#privacy-banner:not([hidden])')||window.visualViewport?.height<innerHeight*.78;
@@ -312,7 +315,7 @@
       else showAudit('scroll_time');
     }
     if(invite && bottom)invite.hidden=true;
-    const activeControl=(ai||technical||localSEO||shop) && document.activeElement.closest('.ai-deck,.questions,.demonstration') && document.activeElement.getBoundingClientRect();
+    const activeControl=(ai||technical||localSEO||shop||international) && document.activeElement.closest('.ai-deck,.questions,.demonstration') && document.activeElement.getBoundingClientRect();
     const interacting=activeControl && activeControl.bottom>0 && activeControl.top<innerHeight;
     sticky.hidden=!mobile.matches||!!busy||!!interacting||bottom||!hero||hero.getBoundingClientRect().bottom>0;
   }
@@ -337,6 +340,7 @@
       if(el.matches('a'))e.preventDefault();
       showAudit(el.closest('.promo')?'announcement':el.closest('.invitation-small')?'mobile_invite':'inline');
     }
+    if(international && el.matches('#travel-hero .buttons a,#market-services a,#market-final [data-book]'))track('service_click',{cta_location:placement(el)});
     if(shop && el.matches('#store-hero a,#store-scope a,#store-final [data-book]'))track('service_click',{cta_location:placement(el)});
     if(technical && el.matches('#technical_pricing a,#technical_ai a,#technical_definition a,#technical_seo_hero a[href^="#"],#technical_review .text-link'))track('service_click',{cta_location:placement(el)});
     if(ai && el.matches('#ai_seo_founder a:not([data-book]),#ai_seo_pricing a,#ai_seo_faq a,#ai_seo_services a'))track('service_click',{cta_location:placement(el)});
@@ -447,9 +451,9 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
-          .map(([key,value])=>key[0].toUpperCase()+key.slice(1)+': '+value).join('\r\n');
+          .map(([key,value])=>key[0].toUpperCase()+key.slice(1).replaceAll('_',' ')+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
         if(draft.length>1900){
           status.textContent='This draft is too long for an email link. Please copy your details into an email to '+cfg.email+'.';
