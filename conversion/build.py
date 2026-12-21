@@ -212,3 +212,6 @@ for audit in (False,True):
 
 from service_page import build_service
 build_service(root, 'seo', cfg, render, form, portrait, home, arrow, diagonal)
+
+from ai_page import build_ai
+build_ai(root, cfg, render, portrait, arrow, diagonal)

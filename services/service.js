@@ -39,6 +39,11 @@
       if (item.open) pictures.forEach((pic,j) => pic.classList.toggle('active',i === j));
     });
   });
+  function openLinkedService(){
+    if(location.hash==='#technical-seo')document.getElementById('technical-seo').open=true;
+  }
+  openLinkedService();
+  addEventListener('hashchange',openLinkedService);
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

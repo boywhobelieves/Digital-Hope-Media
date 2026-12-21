@@ -28,7 +28,7 @@ base = 'https://digitalhopemedia.in/'
 titles = {key: escape((source/(key+'.md')).read_text().splitlines()[0][2:]) for key in pages}
 def shared(start, end):
     part = home[home.index(start):home.index(end,home.index(start))]
-    part = part.replace('href="services/seo/"','href="../services/seo/"')
+    part = part.replace('href="services/seo/"','href="../services/seo/"').replace('href="services/ai-seo/"','href="../services/ai-seo/"')
     part = part.replace('href="contact-us/#contact-form"','href="../contact-us/#contact-form"')
     part = part.replace('src="assets/', 'src="../assets/')
     part = re.sub(r'(<a [^>]*href=")#(?!main")', r'\1../index.html#', part)
@@ -37,7 +37,7 @@ def shared(start, end):
 header = shared('<svg class="svg-defs"', '<main')
 footer = shared('<footer>', '<dialog')
 nav = script.split('// Local previews')[0]
-sitemap = [base,base+'services/seo/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
+sitemap = [base,base+'services/seo/',base+'services/ai-seo/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
 for slug,(label,lead,description) in pages.items():
     canonical = base+slug+'/'
     title = titles[slug]

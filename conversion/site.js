@@ -6,7 +6,9 @@
   const $ = selector => document.querySelector(selector);
   const mobile = matchMedia('(max-width:960px)');
   const seo = page==='seo';
-  const eligible = ['home','about-us','seo'].includes(page);
+  const ai = page==='ai-seo';
+  const service = ai || seo;
+  const eligible = service || ['home','about-us'].includes(page);
   const promo = eligible || page==='contact-us';
   const read = (key,local=false) => {
     try {return (local?localStorage:sessionStorage).getItem('dhm.'+key)} catch {return null}
@@ -35,10 +37,18 @@
   consent();
   function track(event,params={}) {
     if (!window.dhmConsent?.analytics) return;
-    const context=seo ? {page_type:'service',service_name:'seo',service_category:'organic_search'} : {page_type:page};
+    const context=service ? {page_type:'service',service_name:ai?'ai_seo':'seo',service_category:'organic_search'} : {page_type:page};
     (window.dataLayer ||= []).push({event,...context,...params});
   }
-  if(seo){
+  if(ai){
+    const events = { 'the-chocolate-test':['ai_example_interaction','chocolate_test'],
+      ai_comparison:['ai_comparison_interaction','ai_comparison'],visibility_report:['report_demo_interaction','visibility_report'] };
+    document.addEventListener('dhm-step', e=>{
+      const [name,cta_location]=events[e.target.id];
+      track(name,{cta_location,step:e.detail});
+    });
+  }
+  if(service){
     let viewed=false;
     function view(){
       if(!viewed && window.dhmConsent?.analytics){
@@ -57,7 +67,7 @@
     }
   }
   function placement(el) {
-    if(seo && el.closest('#offer'))return 'seo_popup';
+    if(service && el.closest('#offer'))return ai?'ai_seo_popup':'seo_popup';
     if(el.closest('.sticky-actions'))return 'sticky';
     if(el.closest('.wa-float'))return 'floating';
     if(el.closest('.promo'))return 'announcement';
@@ -77,7 +87,7 @@
     bar.querySelectorAll('span,[data-audit]').forEach((el,i)=>el.textContent=cfg.banner[i]);
     bar.querySelector('.close-x').onclick=()=>{write('banner',1);bar.remove();refresh()};
     $('header').before(bar);
-    if(seo)document.documentElement.style.removeProperty('--promo');
+    if(service)document.documentElement.style.removeProperty('--promo');
   }
   if (promo || page==='free-marketing-audit') {
     insert(`<a class="wa-float" ${link} aria-label="Chat on WhatsApp">${waIcon}<span>Have a quick question?<br>We're just a message away.</span></a>
@@ -194,6 +204,14 @@
     offer.querySelector('form button').firstChild.textContent='Get My Free SEO Audit';
     offer.querySelector('img').src=url('services/seo/art/piece-0.webp');
   }
+  if(ai){
+    offer.querySelector('h2').innerHTML='What does your website <mark>tell AI about you?</mark>';
+    offer.querySelector('.pitch p:not(.eyebrow)').remove();
+    offer.querySelector('.pitch p:not(.eyebrow)').textContent='Discover opportunities to make your website clearer, more useful and easier to understand.';
+    offer.querySelector('.talk-instead').textContent='Book a Free AI SEO Consultation ↗';
+    offer.querySelector('form button').firstChild.textContent='Get My Free Marketing Audit';
+    offer.querySelector('img').src=url('services/ai-seo/art/tile-3.webp');
+  }
   let shown=false, trigger='', depth=0;
   function suppress(success){
     shown=true;
@@ -219,7 +237,7 @@
     shown=true;write('seen',1);
     invite.hidden=true;
     offer.showModal();
-    track('audit_popup_view',{popup_trigger:reason,cta_location:seo && reason==='inline'?'seo_hero':reason});
+    track('audit_popup_view',{popup_trigger:reason,cta_location:ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
   }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
@@ -248,7 +266,9 @@
       else showAudit('scroll_time');
     }
     if(invite && bottom)invite.hidden=true;
-    sticky.hidden=!mobile.matches||!!busy||bottom||!hero||hero.getBoundingClientRect().bottom>0;
+    const activeControl=ai && document.activeElement.closest('.ai-deck,.questions') && document.activeElement.getBoundingClientRect();
+    const interacting=activeControl && activeControl.bottom>0 && activeControl.top<innerHeight;
+    sticky.hidden=!mobile.matches||!!busy||!!interacting||bottom||!hero||hero.getBoundingClientRect().bottom>0;
   }
   if(sticky){
     let scheduled=false;
@@ -271,6 +291,7 @@
       if(el.matches('a'))e.preventDefault();
       showAudit(el.closest('.promo')?'announcement':el.closest('.invitation-small')?'mobile_invite':'inline');
     }
+    if(ai && el.matches('#ai_seo_founder a:not([data-book]),#ai_seo_pricing a,#ai_seo_faq a,#ai_seo_services a'))track('service_click',{cta_location:placement(el)});
     if(seo && el.matches('#seo_founder a,#seo_pricing a,#seo_audit a:not(.disclosure a)'))track('service_click',{cta_location:placement(el)});
     const type=el.href?.startsWith('https://wa.me/')?'whatsapp_click':el.protocol==='tel:'?'phone_click':el.protocol==='mailto:'?'email_click':el.matches('[data-route^="/services/"],.service-choice,.service-path')?'service_click':null;
     if(type)track(type,{cta_location:placement(el)});
@@ -320,8 +341,9 @@
         if(selected.length)status.textContent='';
       };
     }
-    if(kind==='contact' && new URLSearchParams(location.search).get('service')==='seo'){
-      const first=form.querySelector('[name=services]');
+    const interest=new URLSearchParams(location.search).get('service');
+    if(kind==='contact' && ['seo','ai-seo'].includes(interest)){
+      const first=form.querySelectorAll('[name=services]')[interest==='seo'?0:1];
       if(!new FormData(form).has('services')){
         first.checked=true;
         first.dispatchEvent(new Event('change',{bubbles:true}));
@@ -359,7 +381,7 @@
       }
       const values=new FormData(form);
       const data=Object.fromEntries(values);
-      if(seo && kind==='audit')data.service='SEO';
+      if(service && kind==='audit')data.service=ai?'AI SEO':'SEO';
       if(kind==='contact'){
         data.services=values.getAll('services');
         if(!data.services.length){
@@ -373,7 +395,7 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1)+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

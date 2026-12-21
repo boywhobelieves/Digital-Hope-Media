@@ -147,7 +147,7 @@
   // Touch uses native scrolling. Mouse drags temporarily suspend snapping.
   let drag;
   rail.onpointerdown = e => {
-    if (e.pointerType !== 'mouse' || e.button || e.target.closest('button')) return;
+    if (e.pointerType !== 'mouse' || e.button || e.target.closest('button,a')) return;
     drag = {x:e.clientX, left:rail.scrollLeft};
     rail.setPointerCapture(e.pointerId);
   };

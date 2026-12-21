@@ -14,7 +14,7 @@ def graph(cfg, info, url):
          'logo':site+'assets/digital-hope-media.svg','founder':{'@id':person},
          'address':{'@type':'PostalAddress','addressLocality':'Rohtak','addressRegion':'Haryana','addressCountry':'IN'}},
         {'@type':'Person','@id':person,'name':cfg['founder'],'jobTitle':'Founder','url':site+'about-us/#founder'},
-        {'@type':'Service','@id':url+'#service','name':info['label'],'serviceType':'Search engine optimisation',
+        {'@type':'Service','@id':url+'#service','name':info['label'],'serviceType':info.get('serviceType','Search engine optimisation'),
          'provider':{'@id':org},'areaServed':['India','Worldwide'],'url':url},
         {'@type':'WebPage','@id':url+'#page','url':url,'name':info['title'],'description':info['description'],
          'mainEntity':{'@id':url+'#service'},'breadcrumb':{'@id':url+'#crumbs'}},
@@ -51,10 +51,11 @@ def heading(text, emphasis='', eyebrow='', level=2):
 def accordion(rows, group):
     output=[]
     for i,(title, body) in enumerate(rows):
+        anchor=' id="technical-seo"' if title=='Technical SEO services' else ''
         start=' open' if not i and group!='faq-list' else ''
         icon=art(f'step-{i+4}') if group=='case' else ''
         number=f'<span>0{i+1}</span>' if group=='explore' else ''
-        output.append(f'''<details name="{group}"{start}><summary>{icon}{number}<h3>{escape(title)}</h3>
+        output.append(f'''<details{anchor} name="{group}"{start}><summary>{icon}{number}<h3>{escape(title)}</h3>
         <svg aria-hidden="true"><use href="#chevron"/></svg></summary><div>{body}</div></details>''')
     return f'<div class="questions {group}">{"".join(output)}</div>'
 
@@ -192,10 +193,14 @@ def build_service(root,key,cfg,render,form,portrait,home,arrow,diagonal):
     <small>{body[-1]}</small></div>'''))
 
     service=dict(info,key=key)
-    service['head']=f'''<link rel="preload" as="font" type="font/woff" crossorigin href="../fonts/7.woff">
+    service['head']=service_head(cfg,info,url)
+    service['scripts']='<script src="../service.js"></script>'
+    render(slug,info['title'],info['description'],'\n'.join(pages),0,service=service)
+
+
+def service_head(cfg,info,url,extra=''):
+    return f'''<link rel="preload" as="font" type="font/woff" crossorigin href="../fonts/7.woff">
     <link rel="preload" as="font" type="font/woff" crossorigin href="../fonts/0.woff">
     <link rel="stylesheet" href="../service.css">
     <script>try{{if(!sessionStorage.getItem('dhm.banner'))document.documentElement.style.setProperty('--promo','40px')}}catch{{}}</script>
-    <script type="application/ld+json">{graph(cfg, info, url)}</script>'''
-    service['scripts']='<script src="../service.js"></script>'
-    render(slug,info['title'],info['description'],'\n'.join(pages),0,service=service)
+    {extra}<script type="application/ld+json">{graph(cfg, info, url)}</script>'''
