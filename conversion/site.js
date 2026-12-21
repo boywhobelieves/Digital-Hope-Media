@@ -11,7 +11,9 @@
   const localSEO = page==='local-seo';
   const shop = page==='ecommerce-seo';
   const international = page==='international-seo';
+  const paid = page==='paid-advertising';
   const serviceNames = {
+    'paid-advertising':'Paid Advertising',
     'international-seo':'International SEO',
     'seo':'SEO', 'ai-seo':'AI SEO', 'local-seo':'Local SEO',
     'technical-seo':'Technical SEO', 'ecommerce-seo':'E-commerce SEO'
@@ -46,8 +48,15 @@
   consent();
   function track(event,params={}) {
     if (!window.dhmConsent?.analytics) return;
-    const context=service ? {page_type:'service',service_name:page.replaceAll('-','_'),service_category:'organic_search'} : {page_type:page};
+    const context=service ? {page_type:'service',service_name:page.replaceAll('-','_'),service_category:paid?'paid_advertising':'organic_search'} : {page_type:page};
     (window.dataLayer ||= []).push({event,...context,...params});
+  }
+  if(paid){
+    document.addEventListener('click',event=>{
+      const choice=event.target.closest('[data-frame],[data-channel]');
+      if(choice)track(choice.dataset.frame?'studio_frame_select':'campaign_channel_select',
+        {selection:choice.dataset.frame || choice.dataset.channel});
+    });
   }
   if(technical){
     const events = {
@@ -87,6 +96,7 @@
     }
   }
   function placement(el) {
+    if(paid && el.closest('#offer'))return 'campaign_popup';
     if(international && el.closest('#offer'))return 'market_popup';
     if(shop && el.closest('#offer'))return 'store_popup';
     if(localSEO && el.closest('#offer'))return 'local_popup';
@@ -237,11 +247,11 @@
     offer.querySelector('form button').firstChild.textContent='Get My Free Marketing Audit';
     offer.querySelector('img').src=url('services/ai-seo/art/tile-3.webp');
   }
-  if(shop || international){
-    const review=$(international?'#market-review':'#store-review');
+  if(shop || international || paid){
+    const review=paid ? $('#review-band') : $(international?'#market-review':'#store-review');
     offer.querySelector('form').replaceWith(review.querySelector('form').cloneNode(true));
     offer.querySelector('h2').textContent=review.querySelector('h2').textContent;
-    offer.querySelector('.pitch img').src=international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
+    offer.querySelector('.pitch img').src=paid ? url('services/paid-advertising/art/tart.webp') : international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
     offer.querySelectorAll('.pitch p:not(.eyebrow),.pitch ul').forEach(el=>el.remove());
     offer.querySelector('.pitch').append(review.querySelector('p').cloneNode(true));
   }
@@ -286,7 +296,7 @@
     shown=true;write('seen',1);
     invite.hidden=true;
     offer.showModal();
-    track('audit_popup_view',{popup_trigger:reason,cta_location:international?'market_popup':shop?'store_popup':localSEO?'local_popup':technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
+    track('audit_popup_view',{popup_trigger:reason,cta_location:paid?'campaign_popup':international?'market_popup':shop?'store_popup':localSEO?'local_popup':technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
   }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
@@ -302,7 +312,7 @@
     document.body.style.setProperty('--bar-shift',$('.promo')?-Math.min(40,Math.max(0,scrollY))+'px':'0px');
     if($('.letter') && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('.letter').style.translate='0 '+Math.min(scrollY*.035,16)+'px';
     const bottom=footer.getBoundingClientRect().top <= innerHeight;
-    const auditZone=international ? $('#market-review').getBoundingClientRect() : shop ? $('#store-review').getBoundingClientRect() : localSEO ? $('#local_review').getBoundingClientRect() : technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
+    const auditZone=paid ? $('#review-band').getBoundingClientRect() : international ? $('#market-review').getBoundingClientRect() : shop ? $('#store-review').getBoundingClientRect() : localSEO ? $('#local_review').getBoundingClientRect() : technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
     const readingAudit=auditZone && auditZone.top<innerHeight && auditZone.bottom>0;
     if(invite && readingAudit)invite.hidden=true;
     const busy=readingAudit||bookingOpen||document.hidden||$('dialog[open],#menu-toggle[aria-expanded=true],.dropdown[open],.dhm-form:focus-within,#privacy-banner:not([hidden])')||window.visualViewport?.height<innerHeight*.78;
@@ -315,7 +325,7 @@
       else showAudit('scroll_time');
     }
     if(invite && bottom)invite.hidden=true;
-    const activeControl=(ai||technical||localSEO||shop||international) && document.activeElement.closest('.ai-deck,.questions,.demonstration') && document.activeElement.getBoundingClientRect();
+    const activeControl=(ai||technical||localSEO||shop||international||paid) && document.activeElement.closest('.ai-deck,.questions,.demonstration') && document.activeElement.getBoundingClientRect();
     const interacting=activeControl && activeControl.bottom>0 && activeControl.top<innerHeight;
     sticky.hidden=!mobile.matches||!!busy||!!interacting||bottom||!hero||hero.getBoundingClientRect().bottom>0;
   }
@@ -451,7 +461,7 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1).replaceAll('_',' ')+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

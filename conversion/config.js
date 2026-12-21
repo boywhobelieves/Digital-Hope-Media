@@ -37,6 +37,7 @@ window.DHM = {
     "local-seo": "Hi Ashish! I'd like to discuss local SEO for my business.",
     "technical-seo": "Hi Ashish! I came across your Technical SEO Services page and would like to discuss a technical issue with my website.",
     "ai-seo": "Hi Ashish! I'm interested in improving my brand's visibility in ChatGPT, Google AI Overviews and other AI search platforms. Could we discuss my website?",
+    "paid-advertising": "Hi Ashish! I'd like to discuss paid advertising for my business.",
     "google-ads": "Hi! I'd like to discuss Google Ads for my business.",
     "meta-ads": "Hi! I'm interested in advertising my business on Facebook and Instagram.",
     "social-media": "Hi! I'm interested in your social media marketing services.",

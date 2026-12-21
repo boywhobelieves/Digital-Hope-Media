@@ -62,17 +62,30 @@ def form(kind):
 <small>{"Free. Personalised. No strings attached." if audit else "You'll hear back from us "+cfg['response']+"."}</small></form>'''
 
 # Keep home navigation and footer as the shared source for all page builders.
+from geography import locations, navigation
 home=(root/'index.html').read_text()
+if '<!-- countries -->' in home:
+    home=navigation(home, locations(root))
 home=re.sub('data-book href="[^"]+"',f'data-book href="{booking}"',home)
 home=re.sub('<a href="mailto:[^"]+">[^<]+</a>',f'<a href="mailto:{email}">{email}</a>',home)
 home=re.sub('<a href="tel:[^"]+">[^<]+</a>',f'<a href="tel:{tel}">{phone}</a>',home)
 for network in ('instagram','linkedin'):
     home=re.sub(f'https://www.{network}.com/[^"]+',cfg[network],home)
 (root/'index.html').write_text(home)
+paid_preview = "--paid-preview" in sys.argv
 about=root/'about-us/page.html.in'
-about.write_text(re.sub('data-book href="[^"]+"',f'data-book href="{booking}"',re.sub('https://www.linkedin.com/[^"]+',cfg['linkedin'],about.read_text())))
-for folder in ('about-us','legal'):
+if not paid_preview:
+    about.write_text(re.sub('data-book href="[^"]+"',f'data-book href="{booking}"',re.sub('https://www.linkedin.com/[^"]+',cfg['linkedin'],about.read_text())))
+# A scoped preview rebuild keeps the approved About and Contact files intact.
+for folder in (('legal',) if paid_preview else ('about-us','legal')):
     subprocess.run([sys.executable,root/folder/'build.py'],check=True)
+    # Older child builders handle only a fixed set of service URLs.
+    output = root/folder/'index.html'
+    if output.is_file():
+        markup = output.read_text()
+        fixed = markup.replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
+        if fixed != markup:
+            output.write_text(fixed)
 sys.path.insert(0,str(root/'about-us'))
 from portrait import founder_image
 portrait=founder_image()
@@ -120,12 +133,18 @@ def render(slug,title,desc,body,visual,*,service=None):
 <script src="../conversion/config.js"></script><script src="../conversion/site.js"></script>
 </body></html>
 '''
+    if service and service['key']=='paid-advertising' and '<!-- countries -->' not in html:
+        # The hub uses country navigation even when built with the legacy header.
+        html = re.sub(r'(?:<a data-route="/locations/[^"]*"[^>]*>[^<]*</a>\s*)+',
+                      '<!-- countries -->\n<!-- /countries -->', html)
+        html = navigation(html, locations(root)).replace('href="locations/', 'href="../locations/')
     if service:
         html=html.replace('../','../' * len(slug.split('/'))).replace('data-page="'+slug+'"','data-page="'+service['key']+'"')
         html=re.sub(r'<link rel="stylesheet" href="(\.\./)+fonts.css">','',html).replace('assets/digital-hope-media.svg">','assets/digital-hope-media.svg?v=2">')
         html=html.replace('</head>',service['head']+'</head>').replace('</body>',service['scripts']+'</body>')
         html=html.replace(site+'assets/dhm-art-'+str(visual)+'.webp',url+service['cover'])
-    (path/'index.html').write_text(html)
+    if not (paid_preview and slug == 'contact-us'):
+        (path/'index.html').write_text(html)
 
 wa=cfg['whatsapp']+'?text='+quote(cfg['messages']['contact-us'])
 def link(u,label):
@@ -216,6 +235,8 @@ from local_page import build_local
 build_local(root,cfg,render,form,call,arrow)
 from ecommerce_page import build_ecommerce
 build_ecommerce(root,cfg,render,form,call,arrow)
+from paid_page import build_paid
+build_paid(root,cfg,render,form,call,arrow)
 from international_page import build_international
 build_international(root,cfg,render,form,call,arrow)
 from service_page import build_service

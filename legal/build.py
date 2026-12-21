@@ -2,11 +2,13 @@
 from pathlib import Path
 from html import escape
 import re
-import subprocess
+import subprocess, sys
 from datetime import date
 
 source = Path(__file__).resolve().parent
 root = source.parent
+sys.path.insert(0, str(root/'conversion'))
+from geography import locations
 home = (root/'index.html').read_text()
 script = (root/'script.js').read_text()
 pages = {
@@ -32,12 +34,14 @@ def shared(start, end):
     part = part.replace('href="contact-us/#contact-form"','href="../contact-us/#contact-form"')
     part = part.replace('src="assets/', 'src="../assets/')
     part = re.sub(r'(<a [^>]*href=")#(?!main")', r'\1../index.html#', part)
+    part = part.replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
+    part = part.replace('href="locations/', 'href="../locations/')
     return re.sub(r'href="([a-z-]+)/"',r'href="../\1/"',part)
 
 header = shared('<svg class="svg-defs"', '<main')
 footer = shared('<footer>', '<dialog')
 nav = script.split('// Local previews')[0]
-sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
+sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/paid-advertising/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
 for slug,(label,lead,description) in pages.items():
     canonical = base+slug+'/'
     title = titles[slug]
@@ -100,4 +104,6 @@ for slug,(label,lead,description) in pages.items():
 '''
     (root/slug).mkdir(exist_ok=True)
     (root/slug/'index.html').write_text(page)
+sitemap.extend(base.rstrip('/') + row['url'] for row in locations(root)
+               if row['published'] and row['indexable'] and row['sitemap'])
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in sitemap)+'</urlset>\n')

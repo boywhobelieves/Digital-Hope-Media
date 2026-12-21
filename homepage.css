@@ -764,3 +764,13 @@ footer:before {white-space:nowrap;font-size:26vw}
 .motion-off :is(.button,.text-link,summary,a)::after,
 .motion-off :is(.button,.text-link,summary,a) svg {transition:none}
 .motion-off .button:not(:disabled):hover svg,.motion-off .text-link:hover svg {transform:none}
+
+/* Country directory. Only published destinations receive link affordances. */
+.choices .country {display:flex;align-items:center;gap:14px;min-height:46px;padding:8px 10px}
+.choices .country b {font:600 12px/26px var(--body);letter-spacing:.06em;text-align:center;width:40px;border-radius:10px;color:var(--ocean);background:#daf3f0}
+.choices .country:nth-child(3n+2) b {background:#ffedbd}
+.choices .country:nth-child(3n) b {background:#eee7f3}
+.foot-grid span.country {display:block;padding:5px 0}
+@media(max-width:960px){
+  .foot-grid span.country {padding:8px 0}
+}
