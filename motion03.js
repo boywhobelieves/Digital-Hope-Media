@@ -1,59 +1,64 @@
 (() => {
   const hero = document.querySelector('.journey');
   const stage = hero.querySelector('.hero-stage');
-  const scene = hero.querySelector('.hero-landscape');
-  const portal = hero.querySelector('.journey-portal');
+  const world = hero.querySelector('.dhm-world');
   const copy = hero.querySelector('.hero-copy');
-  const clouds = [...hero.querySelectorAll('.cloud')];
-  const wash = hero.querySelector('.journey-wash');
+  const door = hero.querySelector('.dhm-door');
+  const light = hero.querySelector('.dhm-bloom');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(1, n));
-  function smooth(start, end, progress) {
-    const t = clamp((progress - start) / (end - start));
+  function smooth(start, end, p) {
+    const t = clamp((p-start)/(end-start));
     return t*t*(3-2*t);
   }
-  let frame = 0, travel = 1, overflow = 0;
-  function draw() {
+  let frame, overflow, travel, dx, dy, zoom, last;
+  function paint() {
     frame = 0;
     if (reduced.matches) return;
-    const p = clamp((-hero.getBoundingClientRect().top - overflow) / travel);
-    const camera = Math.pow(clamp((p-.035)/.77),1.16);
-    scene.style.transform = 'translateY('+camera*11+'%) scale('+(1+camera*1.42)+')';
-    portal.style.transform = 'translate(-50%,'+(-camera*innerHeight*.24)+'px) scale('+Math.exp(camera*2.74)+')';
-    portal.style.opacity = 1-smooth(.8,1,camera);
-    copy.style.opacity = 1-smooth(.015,.16,p);
-    copy.inert = p >= .16;
-    copy.style.transform = 'translateY('+(-smooth(0,.23,p)*55)+'px)';
-    clouds.forEach((cloud,i) => {
-      const depth = i === 2 ? .15 : 1;
-      const dx = (i === 0 ? -1 : 1)*camera*52*depth;
-      cloud.style.transform = 'translate('+dx+'vw,'+(-camera*19*depth)+'vh) scale('+(1+camera*.65*depth)+')';
-    });
-    wash.style.opacity = smooth(.83,1,p);
+    const p = clamp((-hero.getBoundingClientRect().top-overflow)/travel);
+    if (p === last) return;
+    last = p;
+    const approach = smooth(.04,.88,p);
+    copy.style.opacity = 1-smooth(.02,.23,p);
+    copy.inert = p >= .23;
+    copy.style.transform = 'translateY('+(-smooth(0,.25,p)*44)+'px)';
+    world.style.transform = 'translate('+dx*approach+'px,'+dy*approach+'px) scale('+(1+zoom*approach)+')';
+    door.style.transform = 'rotateY('+(-103*smooth(.56,.83,p))+'deg)';
+    light.style.transform = 'translateY('+overflow/2+'px) scale('+(.04+2*smooth(.72,1,p))+')';
+    light.style.opacity = smooth(.66,.83,p);
+    stage.style.opacity = 1-smooth(.82,1,p);
+    hero.style.pointerEvents = p >= .94 ? 'none' : '';
   }
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (!frame) frame = requestAnimationFrame(paint);
   }
   function measure() {
-    // On short screens scroll the entire introduction into view before zooming.
-    overflow = Math.max(0, stage.offsetHeight - innerHeight);
-    stage.style.top = reduced.matches ? '' : -overflow + 'px';
-    travel = Math.max(1, hero.offsetHeight - stage.offsetHeight);
-    schedule();
-  }
-  function update() {
     const off = reduced.matches;
     document.body.classList.toggle('motion-off',off);
-    if (off) {
-      copy.inert = false;
-      [scene,portal,copy,wash,...clouds].forEach(el => el.removeAttribute('style'));
-    }
-    measure();
+    hero.classList.toggle('has-trip',!off);
+    for (const el of [copy,world,door,light]) el.removeAttribute('style');
+    copy.inert = false;
+    stage.style.opacity = '';
+    hero.style.pointerEvents = '';
+    last = null;
+    overflow = Math.max(0,stage.offsetHeight-innerHeight);
+    stage.style.top = off ? '' : -overflow+'px';
+    if (off) return;
+    travel = Math.max(1,hero.offsetHeight-stage.offsetHeight);
+    const box = stage.getBoundingClientRect();
+    const target = door.getBoundingClientRect();
+    const x = target.left-box.left+target.width/2;
+    const y = target.top-box.top+target.height/2;
+    world.style.transformOrigin = x+'px '+y+'px';
+    // Keep the ground below the doorway in frame even on tall phones.
+    zoom = Math.max(2.45, innerHeight / (2 * (box.height-y))) - 1;
+    dx = box.width/2-x;
+    dy = (box.height+overflow)/2-y;
+    schedule();
   }
-  reduced.addEventListener('change',update);
+  reduced.addEventListener('change',measure);
   addEventListener('scroll',schedule,{passive:true});
-  const size = new ResizeObserver(measure);
-  size.observe(stage);
   addEventListener('resize',measure);
-  update();
+  new ResizeObserver(measure).observe(stage);
+  measure();
 })();

@@ -1,0 +1,56 @@
+.dhm-connectors{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 6px 5px #8c5e2533)}
+.dhm-service{position:absolute;z-index:2}
+.dhm-service img{display:block;width:100%;height:auto;transition:transform 280ms cubic-bezier(.2,.8,.2,1);user-select:none}
+@media(hover:hover){.dhm-service:hover img{transform:translateY(-9px) rotate(-2deg) scale(1.035)}}
+.dhm-doorway{position:absolute;left:40.8%;top:42.2%;width:14.5%;height:30%;perspective:850px;isolation:isolate}
+.dhm-door-light{position:absolute;inset:1px;background:linear-gradient(90deg,#fff6c5,#fff 48%,#fff9de);border-radius:5px;box-shadow:0 0 28px #ffe8a0;z-index:-1}
+.dhm-door{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.dhm-door img{display:block;width:100%;height:100%;backface-visibility:hidden}
+.dhm-door:after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#123e4b,#286571);border:2px solid #1b4b58;border-radius:5px;backface-visibility:hidden;transform:rotateY(180deg)}
+.hero.journey{height:auto;min-height:0;background:var(--white)}
+body:not(.motion-off) .hero.journey:after{content:none}
+body:not(.motion-off) .hero.journey.has-trip:after{content:"";display:block;height:145svh}
+.hero.journey .hero-stage{perspective:none;display:grid;align-items:center;min-height:100svh;background:var(--white);padding:calc(124px + var(--promo,0px)) 0 44px}
+.hero.journey.has-trip{position:relative;z-index:1;background:transparent;margin-bottom:min(0px,110px - 100svh)}
+.dhm-world{position:absolute;inset:0;background:linear-gradient(90deg,#a8eded,#6ed7de)}
+.dhm-world:before{
+ content:"";position:absolute;inset:max(0px,184px - 11svh) 0 0;
+ background:linear-gradient(90deg,#c5f4f3b0,transparent 58%),url(assets/storefront/background.webp) center/100% 100% no-repeat;
+ mask-image:linear-gradient(transparent,#000 8%);
+}
+.dhm-scene{position:absolute;isolation:isolate;width:min(56%,91svh,1080px);aspect-ratio:20/17;right:2%;bottom:3%}
+.dhm-shop{position:absolute;left:18%;top:25%;width:64%}
+.dhm-shop-image{display:block;width:100%;height:auto}
+.dhm-service{width:30%}
+.dhm-search{left:0;top:25%}
+.dhm-social{right:0;top:31%}
+.dhm-ads{left:35%;top:0;width:29%}
+.dhm-bloom{position:absolute;inset:0;background:radial-gradient(circle,#fffdf6 0%,#fff4c9ed 26%,transparent 62%);opacity:0;pointer-events:none;z-index:4}
+.hero.journey .hero-copy{padding:0;text-align:left;margin:0 0 0 5vw;width:min(36vw,650px)}
+.hero.journey .hero-copy h1{font-size:clamp(40px,4.55vw,86px);text-wrap:balance;line-height:1.07;letter-spacing:-.055em;margin:0}
+.hero.journey .hero-copy p{margin-inline:0;text-wrap:pretty;font-size:clamp(16px,1.24vw,20px);color:#193f4b}
+.hero-copy .actions{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+.hero-copy .actions .button{padding-inline:clamp(14px,1.55vw,28px);gap:12px}
+.hero-copy :is(.service-path,.call-note){margin-left:0;color:#193f4b}
+@media(min-width:961px) and (max-width:1170px){
+ .hero-copy .actions .button{font-size:14px;gap:6px}
+}
+@media(max-width:960px){
+ .hero.journey .hero-stage{padding:calc(101px + var(--promo,0px)) 0 0;align-content:space-between;gap:12px}
+ .hero.journey .hero-stage:after{content:"";width:min(92%,635px);aspect-ratio:20/17}
+ .hero.journey .hero-copy{text-align:center;width:min(90%,580px);margin:auto}
+ .hero.journey .hero-copy h1{font-size:clamp(30px,8vw,48px);margin:auto}
+ .hero-copy .portrait{display:none}
+ .hero.journey .hero-copy p{margin:12px auto 0;line-height:1.45}
+ .hero-copy .actions{justify-content:center;flex-direction:row;margin-top:18px}
+ .hero-copy .actions .button{width:auto;font-size:14px;padding:12px 15px;gap:6px}
+ .hero-copy :is(.service-path,.call-note){margin:8px auto 0;font-size:13px}
+ .dhm-world{background:linear-gradient(#9fe5e9,#a8eded 55%)}
+ .dhm-world:before{inset:auto 0 0;height:min(79vw,530px);background-size:cover;background-position:right bottom;mask-image:linear-gradient(transparent,#000 16%)}
+ .dhm-scene{width:min(92%,635px);right:50%;translate:50% 0;bottom:0}
+ body:not(.motion-off) .hero.journey.has-trip:after{height:115svh}
+}
+@media(max-width:390px){
+ .hero-copy .actions .button{font-size:13px;padding-inline:8px}
+ .hero-copy .button svg{display:none}
+}

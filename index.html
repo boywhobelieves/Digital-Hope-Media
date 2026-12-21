@@ -11,10 +11,11 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="concept03.css?v=classic1">
-  <link rel="preload" href="assets/journey-landscape.webp" as="image">
+  <link rel="preload" href="assets/storefront/background.webp" as="image">
   <link rel="stylesheet" href="homepage.css?v=sunlit5">
   <link rel="stylesheet" href="privacy.css">
 <link rel="stylesheet" href="conversion/site.css">
+<link rel="stylesheet" href="storefront.css">
 </head>
 <body data-page="home">
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,8 +68,17 @@
 <main id="main">
  <section class="hero journey" id="top" aria-labelledby="hero-title">
  <div class="hero-stage">
-  <img class="hero-landscape" src="assets/journey-landscape.webp" alt="" fetchpriority="high" width="1774" height="887">
-  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="dhm-world" aria-hidden="true">
+   <div class="dhm-scene">
+    <svg class="dhm-connectors" viewBox="0 0 1000 850"><defs><linearGradient id="dhm-gold-pipe" x2="1" y2="1"><stop stop-color="#ffe8a0"/><stop offset=".5" stop-color="#f7b92c"/><stop offset="1" stop-color="#ffdf77"/></linearGradient></defs>
+    <path fill="none" stroke="url(#dhm-gold-pipe)" stroke-width="16" stroke-linecap="round" d="M152 355 Q122 604 365 568 M493 440 Q539 302 497 176 M655 643 Q881 658 850 409"/></svg>
+    <div class="dhm-service dhm-search"><img src="assets/storefront/search.webp" width="1254" height="1254" alt="" draggable="false" decoding="async"></div>
+    <div class="dhm-service dhm-ads"><img src="assets/storefront/ads.webp" width="1254" height="1254" alt="" draggable="false" decoding="async"></div>
+    <div class="dhm-service dhm-social"><img src="assets/storefront/social.webp" width="1254" height="1254" alt="" draggable="false" decoding="async"></div>
+    <div class="dhm-shop"><img class="dhm-shop-image" src="assets/storefront/shop.webp" width="1254" height="1254" alt="" draggable="false" fetchpriority="high"><div class="dhm-doorway"><div class="dhm-door-light"></div><div class="dhm-door"><img src="assets/storefront/door.webp" width="828" height="1900" alt="" draggable="false"></div></div></div>
+   </div>
+  </div>
+  <div class="dhm-bloom" aria-hidden="true"></div>
   <div class="hero-copy">
 <h1 id="hero-title">For Brands<br class="portrait"> That <mark>Hope<br class="portrait"> for More.</mark></h1>
 <p>More eyes on your brand. More conversations with the right people. More reasons for customers to choose you.</p>
@@ -77,11 +87,6 @@
 <a class="button button-gold" data-book href="https://calendly.com/digitalhopemedia-1dof/30min">Book a Free Call<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
 <a class="button button-ocean" href="free-marketing-audit/">Get a Free Audit<svg aria-hidden="true"><use href="#arrow"/></svg></a></div><small class="call-note">30 minutes. Real conversations. No obligation.</small><a class="service-path" href="#services">Explore our services ↓</a>
   </div>
-  <div class="journey-portal" aria-hidden="true"><img src="assets/journey-portal.webp" alt="" width="1024" height="1536"></div>
-  <div class="cloud cloud-left" aria-hidden="true"><img src="assets/cloud.webp" alt="" width="1774" height="887"></div>
-  <div class="cloud cloud-right" aria-hidden="true"><img src="assets/cloud.webp" alt="" width="1774" height="887"></div>
-  <div class="cloud cloud-distant" aria-hidden="true"><img src="assets/cloud.webp" alt="" width="1774" height="887"></div>
-<div class="journey-wash" aria-hidden="true"></div>
 </div></section>
 
 <section class="brands" id="brands" aria-labelledby="brands-title">
@@ -360,6 +365,6 @@
 <p role="status" hidden>Having trouble playing this video? <a class="text-link">Open the original video</a></p></dialog>
 <script src="privacy.js"></script>
 <script src="script.js?v=leads1"></script>
-<script src="motion03.js?v=sunlit4"></script>
+<script src="motion03.js?v=shop1"></script>
 <script src="conversion/config.js"></script><script src="conversion/site.js"></script>
 </body></html>
