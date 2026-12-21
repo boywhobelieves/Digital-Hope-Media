@@ -60,8 +60,12 @@ def build_paid(root, cfg, render, form, call, arrow):
     for channel,(name,headline,one,two,cta) in zip(('google','meta'),rows[:2],strict=True):
         if not cta.endswith('(#campaign-review)'):
             raise ValueError('Channel review link missing')
+        if channel == 'google':
+            action = link('[Explore Google Ads Management](/services/paid-advertising/google-ads/)','text-link')
+        else:
+            action = f'<a class="text-link" href="#campaign-review" data-channel="{channel}">Ask about {name}{arrow}</a>'
         columns.append(f'''<article><h3>{name}</h3>{prose([headline,one,two])}
-        <a class="text-link" href="#campaign-review" data-channel="{channel}">Ask about {name}{arrow}</a></article>''')
+        {action}</article>''')
     both,*lines = rows[-1]
     section('channels','',f'''{heading(title,'ad budget')}<div class="spread">{"".join(columns)}</div>
         <div class="both"><h3>{both}</h3><div>{prose(lines)}</div></div>''')

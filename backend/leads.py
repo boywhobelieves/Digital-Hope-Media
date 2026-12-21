@@ -11,7 +11,7 @@ ENV=os.environ
 cfg=json.loads((Path(__file__).resolve().parents[1]/'conversion/settings.json').read_text())
 recipient=cfg['email']
 goals={'Search visibility','Website experience','Content and messaging','Conversions','Local visibility',"I'm not sure yet",''}
-pages={'paid-advertising','home','seo','ai-seo','technical-seo','local-seo','ecommerce-seo','international-seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
+pages={'google-ads','paid-advertising','home','seo','ai-seo','technical-seo','local-seo','ecommerce-seo','international-seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
 def require(ok):
     if not ok: raise ValueError()
 
@@ -50,7 +50,7 @@ def validate(payload):
         elif international:
             require(clean.get('target_market'))
             clean['service']='International SEO'
-        elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO'): clean['service']=data['service']
+        elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO','Google Ads'): clean['service']=data['service']
     else:
         require(clean.get('message'))
         choices=data.get('services')
@@ -91,6 +91,9 @@ def messages(kind,clean):
     response['Subject']="Your free marketing audit request is in!" if audit else f"We've received your message, {first}!"
     if audit:
         copy=['Thanks for sharing your website with Digital Hope Media.',"We've received your free marketing audit request and will get back to you within one business day to confirm the next steps.","If you'd like to share more about your business and goals, you can also book a free 30-minute discovery call."]
+        if clean.get('service') == 'Google Ads':
+            response.replace_header('Subject', 'Your Google Ads review request is in!')
+            copy[1] = "We’ve received your Google Ads review request and will get back to you within one business day to confirm the next steps."
         if clean.get('service') == 'Paid Advertising':
             response.replace_header('Subject', 'Your campaign review request is in!')
             copy[1] = "We’ve received your campaign review request and will get back to you within one business day to confirm the next steps."
