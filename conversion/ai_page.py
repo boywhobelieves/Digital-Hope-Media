@@ -102,7 +102,7 @@ def build_ai(root,cfg,render,portrait,arrow,diagonal):
     <aside>{para(body[2])}</aside></div><ul>{metrics}</ul>''','split-view')
     title,body,_=blocks[7]
     section('ai_seo_founder','cream',f'''<div class="person">{portrait}<span aria-hidden="true">Do they offer this?</span><span aria-hidden="true">How does it work?</span></div>
-    <div>{heading(title,'recommended for?')}{para(*body[:2])}<div class="buttons">{book('Book a Free Discovery Call')}<a class="text-link" href="../about-us/">Meet Ashish{arrow}</a></div></div>''','split-view')
+    <div>{heading(title,'recommended for?')}{para(*body[:2])}<div class="buttons">{book('Book a Free Discovery Call')}<a class="text-link" href="../about-us/">Meet Our Founder{arrow}</a></div></div>''','split-view')
     title,body,_=blocks[8]
     section('ai_seo_pricing','pricing soft',f'''<div>{heading(title,'AI SEO services','LET’S TALK NUMBERS')}{para(*body[:2])}
     <a class="button button-ocean" href="../contact-us/?service=ai-seo#contact-form">Request a Tailored Proposal{arrow}</a></div>
@@ -113,7 +113,7 @@ def build_ai(root,cfg,render,portrait,arrow,diagonal):
     title,body,_=blocks[10]
     wa=cfg['whatsapp']+'?text='+quote(cfg['messages']['ai-seo'],safe='')
     section('ai_seo_final_cta','ai-sunset',f'''<div>{heading(title,'one good question.')}{para(*body[:2])}
-    <div class="buttons">{book('Book My Free 30-Minute Call')}<a class="text-link" href="{wa}" target="_blank" rel="noopener noreferrer">Ask Ashish on WhatsApp{arrow}</a></div><small>{body[-1]}</small></div>
+    <div class="buttons">{book('Book My Free 30-Minute Call')}<a class="text-link" href="{wa}" target="_blank" rel="noopener noreferrer">Ask an AI Search Expert on WhatsApp{arrow}</a></div><small>{body[-1]}</small></div>
     {landscape(True)}''','split-view')
     info['head']=service_head(cfg,info,cfg['site']+slug+'/', '<link rel="stylesheet" href="ai.css?v=portrait1">')
     info['scripts']='<script src="ai.js"></script>'

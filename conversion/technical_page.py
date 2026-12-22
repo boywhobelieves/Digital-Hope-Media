@@ -71,7 +71,7 @@ def build_technical(root,cfg,render,form,call,arrow):
     title,body,items=blocks[3]
     gallery=''.join(image(x) for x in ['crawl','bridge','files','speed','phone','data','van'])
     rows=[(name,prose([p for p in lines if not p.startswith('[')])) for name,*lines in items]
-    rows[-1]=(rows[-1][0],rows[-1][1]+call('Planning a Move? Talk to Ashish'))
+    rows[-1]=(rows[-1][0],rows[-1][1]+call('Discuss Your Site Migration'))
     section('technical_service_explorer','cream',f'''<div class="lead">{heading(title,'technical SEO services','BEHIND THE SCREENS')}{prose(body)}</div>
     <div class="split-view"><div class="gallery">{gallery}</div>{accordion(rows,'explore')}</div>''')
 
@@ -117,7 +117,7 @@ def build_technical(root,cfg,render,form,call,arrow):
     title,body,_=blocks[11]
     wa=cfg['whatsapp']+'?text='+quote(cfg['messages']['technical-seo'])
     section('technical_final_cta','workshop sunset',f'''<div>{heading(title,'keeping you up at night?')}{prose(body[:1])}
-    <div class="buttons">{callcta}<a class="button button-ocean" href="{wa}" target="_blank" rel="noopener noreferrer">Ask Ashish on WhatsApp{arrow}</a></div><small>{body[-1]}</small></div>
+    <div class="buttons">{callcta}<a class="button button-ocean" href="{wa}" target="_blank" rel="noopener noreferrer">Ask a Technical SEO Expert on WhatsApp{arrow}</a></div><small>{body[-1]}</small></div>
     <div class="machine">{model(True)}</div>''','split-view')
     info['head']=service_head(cfg,info,cfg['site']+slug+'/', '<link rel="stylesheet" href="technical.css">').replace('href="../','href="../../')
     info['scripts']='<script src="technical.js"></script>'

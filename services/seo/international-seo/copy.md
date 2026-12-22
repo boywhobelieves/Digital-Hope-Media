@@ -148,7 +148,7 @@ Send us your website and one country you’re considering. If you’ve already g
 
 We’ll look at the public journey and talk through a practical first step. A paid audit goes deeper into search data, technical checks and a prioritised plan for your team.
 
-[Ask Ashish for a Free Review](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20an%20international%20SEO%20review.%20My%20website%20is%20)
+[Get a Free International SEO Review](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20an%20international%20SEO%20review.%20My%20website%20is%20)
 
 ## International SEO questions, answered
 
@@ -185,4 +185,4 @@ Agree on the decision before the pilot starts. For example, a B2B team might loo
 Tell us the country. Send us the page you’d want them to find. We’ll take the journey from there.
 
 [Book a Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)
-[Talk to Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20international%20SEO%20for%20my%20website.)
+[Talk to an Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20international%20SEO%20for%20my%20website.)

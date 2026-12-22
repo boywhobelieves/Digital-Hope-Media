@@ -137,7 +137,7 @@ Starting fresh? Tell us what you sell and who you want to reach. We’ll talk th
 
 The free review covers an initial recommendation. A detailed account audit, tracking setup and campaign management are scoped separately.
 
-[Talk to Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20a%20free%20paid%20advertising%20review.%20My%20website%20is%20)
+[Get a Free Campaign Review](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20a%20free%20paid%20advertising%20review.%20My%20website%20is%20)
 
 ## Paid advertising questions, answered
 
@@ -174,4 +174,4 @@ A full workshop? A busier sales calendar? More orders for the product with your 
 Bring that answer to the call. We’ll work backwards from there.
 
 [Book a Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)
-[Discuss My Campaign on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20paid%20advertising%20for%20my%20business.)
+[Discuss My Campaign on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20paid%20advertising%20for%20my%20business.)

@@ -155,7 +155,7 @@ Send us your store URL and one collection you’d love to sell more of. We’ll 
 
 A paid audit goes further with a catalogue review, technical checks, a prioritised list of changes and a plan for measuring the results.
 
-[Send My Store to Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20a%20free%20store%20review.%20My%20store%20URL%20is%20)
+[Get a Free Store Review](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20a%20free%20store%20review.%20My%20store%20URL%20is%20)
 
 ## E-commerce SEO questions, answered
 
@@ -192,4 +192,4 @@ A public URL is enough for the free review. For a deeper audit or implementation
 Send us the one you always recommend to friends. We’ll take a look at what it takes for a stranger to find it.
 
 [Book a Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)
-[Talk to Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20e-commerce%20SEO%20for%20my%20store.)
+[Talk to an Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20e-commerce%20SEO%20for%20my%20store.)

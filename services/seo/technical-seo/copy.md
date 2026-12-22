@@ -78,7 +78,7 @@ We check whether the information in your markup matches what visitors can see. F
 
 Planning a redesign, domain change or platform move? Before launch, we map valuable old URLs to relevant destinations and test a staging copy where available. After launch, we check redirects, indexing instructions, analytics and priority pages for unexpected changes.
 
-[Planning a Move? Talk to Ashish](https://calendly.com/digitalhopemedia-1dof/30min)
+[Discuss Your Site Migration](https://calendly.com/digitalhopemedia-1dof/30min)
 
 ## What does a technical SEO audit actually give you?
 
@@ -188,6 +188,6 @@ A repaired link can work as soon as the change goes live. Search results may tak
 Bring the link. If you remember the last time it worked properly, bring that too.
 
 [Book a Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)  
-[Ask Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20a%20technical%20SEO%20issue%20on%20my%20website.)
+[Ask a Technical SEO Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20a%20technical%20SEO%20issue%20on%20my%20website.)
 
 No passwords needed. No obligation.

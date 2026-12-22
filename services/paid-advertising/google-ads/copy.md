@@ -146,7 +146,7 @@ If you’re starting from scratch, tell us what you sell and where you can deliv
 
 The free review covers an initial recommendation. A detailed account audit, campaign build and ongoing management are scoped separately.
 
-[Ask Ashish About My Ads](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20a%20Google%20Ads%20review.%20My%20website%20is%20)
+[Get a Free Campaign Review](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20a%20Google%20Ads%20review.%20My%20website%20is%20)
 
 ## Google Ads questions, answered
 
@@ -181,4 +181,4 @@ If customers already search for your offer, Google Search is a good place to inv
 Tell us what your best customer asks for. We’ll start there.
 
 [Book a Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)
-[Talk to Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20Can%20we%20discuss%20Google%20Ads%20management%3F)
+[Talk to an Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20Can%20we%20discuss%20Google%20Ads%20management%3F)

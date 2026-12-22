@@ -115,7 +115,7 @@ Send us your website, your Google Maps link if you have one, and the service you
 
 A paid audit goes deeper with branch-by-branch checks, a prioritised action plan and instructions for verifying each fix. Implementation can be included in your proposal.
 
-[Ask Ashish for a Free Review](https://wa.me/918168418249?text=Hi%20Ashish%21%20Could%20you%20review%20my%20local%20visibility%3F%20My%20website%20is%20)
+[Get a Free Local SEO Review](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20Could%20you%20review%20my%20local%20visibility%3F%20My%20website%20is%20)
 
 ## Local SEO questions, answered
 
@@ -154,4 +154,4 @@ Maybe you’re open on Sundays. Maybe you deliver the same day. Maybe you’re t
 Tell us the one thing customers always say they wish they’d known sooner. We’ll help them find it sooner.
 
 [Book a Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)
-[Ask Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20local%20SEO%20for%20my%20business.)
+[Ask a Local SEO Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20local%20SEO%20for%20my%20business.)

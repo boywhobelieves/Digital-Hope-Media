@@ -1,7 +1,7 @@
 <!-- Digital Hope Media | SEO service page | Editorial notes, exclude from rendered copy
 Route /services/seo/
 Title: SEO Services in India | Digital Hope Media
-Description: Explore SEO services in India for technical fixes, content strategy and AI search visibility. Get a free website review or book a 30-minute call with Ashish.
+Description: Explore SEO services in India for technical fixes, content strategy and AI search visibility. Get a free website review or book a 30-minute call with an SEO expert.
 Breadcrumb: Home / Services / SEO
 Use one H1. Use the existing audit button with the dedicated page as fallback. Calendly links should use the existing branded booking component. Only activate internal links once the corresponding routes work.
 -->
@@ -16,7 +16,7 @@ At Digital Hope Media, we find out how your customers search, fix what’s keepi
 [Get My Free Audit](/free-marketing-audit/)  
 [Book a Free Call](https://calendly.com/digitalhopemedia-1dof/30min)
 
-30 minutes with Ashish. Bring your questions.
+30 minutes with an SEO expert. Bring your questions.
 
 ## Hide and seek is fun. Unless you’re the brand.
 
@@ -142,7 +142,7 @@ One question I like to ask early on is “What makes an enquiry worth your time?
 
 You’ll work directly with me on priorities and reporting.
 
-[Meet Ashish](/about-us/)
+[Meet Our Founder](/about-us/)
 
 <!-- Optional proof placement. Use one verified SEO review with permission and accurate personal attribution. Omit the block if unavailable. No confidential metrics or client dashboards. -->
 
@@ -209,6 +209,6 @@ No. Organic search and paid advertising are separate. If you already run ads, yo
 Bring one service, one product or one question about your website. We’ll use our 30 minutes to work out where to start.
 
 [Book a Free Discovery Call](https://calendly.com/digitalhopemedia-1dof/30min)  
-[Ask Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20SEO%20for%20my%20website.)
+[Ask an SEO Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20SEO%20for%20my%20website.)
 
 Free for 30 minutes. No obligation.

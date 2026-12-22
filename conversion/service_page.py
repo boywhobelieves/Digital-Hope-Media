@@ -165,7 +165,7 @@ def build_service(root,key,cfg,render,form,portrait,home,arrow,diagonal):
     bio=paragraphs(body[:-1]).replace('“What makes an enquiry worth your time?”','<strong>“What makes an enquiry worth your time?”</strong>')
     pages.append(section('founder','cream',f'''<div class="person">{portrait}{art('step-8')}{art('step-7')}</div>
     <div>{heading(title,'who’s doing the work.','THE PERSON BEHIND YOUR STRATEGY')}{bio}
-    <a class="button button-gold" href="../about-us/">Meet Ashish{arrow}</a></div>''','split-view'))
+    <a class="button button-gold" href="../about-us/">Meet Our Founder{arrow}</a></div>''','split-view'))
 
     quote_html=next(q for q in re.findall('<figure>.*?</figure>',home) if 'Alexander Sogliero' in q and 'SEO' in q)
     pages.append(section('proof','proof',f'''<article>{heading('Good people. Good things to say.',eyebrow='KIND WORDS')}</article><div>{quote_html}</div>''','split-view'))
@@ -192,7 +192,7 @@ def build_service(root,key,cfg,render,form,portrait,home,arrow,diagonal):
     wa=cfg['whatsapp']+'?text='+quote(cfg['messages'][key],safe='')
     pages.append(section('final_cta','destination',f'''<div class="scenery" aria-hidden="true">{hills()}{art('step-3')}</div>
     <div class="intro-copy">{heading(title,'found you for?')}{paragraphs(body[:1])}
-    <div class="buttons">{book('Book a Free Discovery Call','gold')}<a class="button button-ocean" href="{wa}" target="_blank" rel="noopener noreferrer">Ask Ashish on WhatsApp{arrow}</a></div>
+    <div class="buttons">{book('Book a Free Discovery Call','gold')}<a class="button button-ocean" href="{wa}" target="_blank" rel="noopener noreferrer">Ask an SEO Expert on WhatsApp{arrow}</a></div>
     <small>{body[-1]}</small></div>'''))
 
     service=dict(info,key=key)

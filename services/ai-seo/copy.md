@@ -149,7 +149,7 @@ Hi, I’m Ashish Mehta, founder of Digital Hope Media. I started working in SEO 
 
 Bring one of those questions to our call. We’ll look at how your website answers it today and where a little more detail could help.
 
-[Book a Free Discovery Call](https://calendly.com/digitalhopemedia-1dof/30min) · [Meet Ashish](/about-us/)
+[Book a Free Discovery Call](https://calendly.com/digitalhopemedia-1dof/30min) · [Meet Our Founder](/about-us/)
 
 ## How much do AI SEO services cost?
 
@@ -196,6 +196,6 @@ What would your ideal customer type into ChatGPT five minutes before choosing a 
 Bring it along. We’ll take it from there.
 
 [Book My Free 30-Minute Call](https://calendly.com/digitalhopemedia-1dof/30min)
-[Ask Ashish on WhatsApp](https://wa.me/918168418249?text=Hi%20Ashish%21%20I%27d%20like%20to%20discuss%20AI%20search%20visibility%20for%20my%20business.)
+[Ask an AI Search Expert on WhatsApp](https://wa.me/918168418249?text=Hi%20Digital%20Hope%20Media%21%20I%27d%20like%20to%20discuss%20AI%20search%20visibility%20for%20my%20business.)
 
 No preparation needed. No obligation.
