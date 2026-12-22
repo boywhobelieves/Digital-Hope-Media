@@ -41,7 +41,7 @@ def shared(start, end):
 header = shared('<svg class="svg-defs"', '<main')
 footer = shared('<footer>', '<dialog')
 nav = script.split('// Local previews')[0]
-sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
+sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
 for slug,(label,lead,description) in pages.items():
     canonical = base+slug+'/'
     title = titles[slug]

@@ -92,7 +92,7 @@ def build_google(root, cfg, render, form, call, arrow):
     review = heading(title,'Google Ads review').replace('<h2>', '<h2 id="ads-review">')
     section('review-band','service-review',f'<div>{review}{prose(body[:-1])}{link(body[-1])}</div><div class="paper">{audit}</div>')
     title, _, items = blocks[10]
-    section('google-faq','answers','<div>'+heading(title,'answered')+'</div>'+accordion([(q,prose(a)) for q,*a in items],'faq-list'))
+    section('google-faq','answers','<div>'+heading(title,'answered')+link('[Explore Meta Ads Management](/services/paid-advertising/meta-ads/)','text-link')+'</div>'+accordion([(q,prose(a)) for q,*a in items],'faq-list'))
     title, body, _ = blocks[11]
     section('google-final','soft',f'''<div>{heading(title,'a sale?')}{prose(body[:1])}</div>
         <div class="buttons">{''.join(link(line) for line in body[-1].splitlines())}</div>''')

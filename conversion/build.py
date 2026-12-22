@@ -105,7 +105,7 @@ def render(slug,title,desc,body,visual,*,service=None):
     thanks='thank-you' in slug
     meta='<meta name="robots" content="noindex">' if thanks else ''
     pageheader=header
-    if slug in ('services/paid-advertising','services/paid-advertising/google-ads'):
+    if slug in ('services/paid-advertising','services/paid-advertising/google-ads','services/paid-advertising/meta-ads'):
         pageheader=header.replace('paid-advertising/?channel=google#campaign-review','paid-advertising/google-ads/')
     if slug=='contact-us':
         pageheader=header.replace('href="../contact-us/#contact-form">Contact','aria-current="page" href="#contact-form">Contact')
@@ -135,7 +135,7 @@ def render(slug,title,desc,body,visual,*,service=None):
 <script src="../conversion/config.js"></script><script src="../conversion/site.js"></script>
 </body></html>
 '''
-    if service and service['key'] in ('paid-advertising','google-ads') and '<!-- countries -->' not in html:
+    if service and service['key'] in ('paid-advertising','google-ads','meta-ads') and '<!-- countries -->' not in html:
         # The hub uses country navigation even when built with the legacy header.
         html = re.sub(r'(?:<a data-route="/locations/[^"]*"[^>]*>[^<]*</a>\s*)+',
                       '<!-- countries -->\n<!-- /countries -->', html)
@@ -237,6 +237,8 @@ from local_page import build_local
 build_local(root,cfg,render,form,call,arrow)
 from ecommerce_page import build_ecommerce
 build_ecommerce(root,cfg,render,form,call,arrow)
+from meta_page import build_meta
+build_meta(root,cfg,render,form,call,arrow)
 from google_page import build_google
 build_google(root,cfg,render,form,call,arrow)
 from paid_page import build_paid

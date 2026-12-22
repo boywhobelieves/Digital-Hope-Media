@@ -12,9 +12,16 @@
   const shop = page==='ecommerce-seo';
   const international = page==='international-seo';
   const googleAds = page==='google-ads';
-  const paid = page==='paid-advertising' || googleAds;
+  const metaAds = page==='meta-ads';
+  const paid = page==='paid-advertising' || googleAds || metaAds;
+  // Older About and Contact headers use the route as a fallback marker.
+  const metaLink = $('#navigation [data-route="/services/paid-advertising/meta-ads/"]');
+  if(metaLink){
+    metaLink.href=url('services/paid-advertising/meta-ads/');
+    metaLink.removeAttribute('data-route');
+  }
   const serviceNames = {
-    'google-ads':'Google Ads', 'paid-advertising':'Paid Advertising',
+    'meta-ads':'Meta Ads', 'google-ads':'Google Ads', 'paid-advertising':'Paid Advertising',
     'international-seo':'International SEO',
     'seo':'SEO', 'ai-seo':'AI SEO', 'local-seo':'Local SEO',
     'technical-seo':'Technical SEO', 'ecommerce-seo':'E-commerce SEO'
@@ -257,7 +264,7 @@
     const review=paid ? $('#review-band') : $(international?'#market-review':'#store-review');
     offer.querySelector('form').replaceWith(review.querySelector('form').cloneNode(true));
     offer.querySelector('h2').textContent=review.querySelector('h2').textContent;
-    offer.querySelector('.pitch img').src=googleAds ? url('services/paid-advertising/google-ads/art/desk.webp') : paid ? url('services/paid-advertising/art/tart.webp') : international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
+    offer.querySelector('.pitch img').src=metaAds ? url('services/paid-advertising/meta-ads/lamp.webp') : googleAds ? url('services/paid-advertising/google-ads/art/desk.webp') : paid ? url('services/paid-advertising/art/tart.webp') : international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
     offer.querySelectorAll('.pitch p:not(.eyebrow),.pitch ul').forEach(el=>el.remove());
     offer.querySelector('.pitch').append(review.querySelector('p').cloneNode(true));
   }
@@ -321,7 +328,7 @@
     const auditZone=paid ? $('#review-band').getBoundingClientRect() : international ? $('#market-review').getBoundingClientRect() : shop ? $('#store-review').getBoundingClientRect() : localSEO ? $('#local_review').getBoundingClientRect() : technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
     const readingAudit=auditZone && auditZone.top<innerHeight && auditZone.bottom>0;
     if(invite && readingAudit)invite.hidden=true;
-    const pressZone=googleAds && $('.press-game').getBoundingClientRect();
+    const pressZone=metaAds ? $('#creative-studio').getBoundingClientRect() : googleAds && $('.press-game').getBoundingClientRect();
     const choosingSearch=pressZone && pressZone.top<innerHeight && pressZone.bottom>0;
     if(invite && choosingSearch)invite.hidden=true;
     const busy=choosingSearch||readingAudit||bookingOpen||document.hidden||$('dialog[open],#menu-toggle[aria-expanded=true],.dropdown[open],.dhm-form:focus-within,#privacy-banner:not([hidden])')||window.visualViewport?.height<innerHeight*.78;
@@ -470,7 +477,7 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=googleAds?'Google Ads — Free review':paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=metaAds?'Meta Ads — Free campaign review':googleAds?'Google Ads — Free review':paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1).replaceAll('_',' ')+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

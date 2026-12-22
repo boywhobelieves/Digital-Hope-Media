@@ -63,7 +63,7 @@ def build_paid(root, cfg, render, form, call, arrow):
         if channel == 'google':
             action = link('[Explore Google Ads Management](/services/paid-advertising/google-ads/)','text-link')
         else:
-            action = f'<a class="text-link" href="#campaign-review" data-channel="{channel}">Ask about {name}{arrow}</a>'
+            action = link('[Explore Meta Ads Management](/services/paid-advertising/meta-ads/)','text-link')
         columns.append(f'''<article><h3>{name}</h3>{prose([headline,one,two])}
         {action}</article>''')
     both,*lines = rows[-1]

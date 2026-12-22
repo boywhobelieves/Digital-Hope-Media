@@ -50,7 +50,7 @@ def validate(payload):
         elif international:
             require(clean.get('target_market'))
             clean['service']='International SEO'
-        elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO','Google Ads'): clean['service']=data['service']
+        elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO','Google Ads','Meta Ads'): clean['service']=data['service']
     else:
         require(clean.get('message'))
         choices=data.get('services')
@@ -91,6 +91,10 @@ def messages(kind,clean):
     response['Subject']="Your free marketing audit request is in!" if audit else f"We've received your message, {first}!"
     if audit:
         copy=['Thanks for sharing your website with Digital Hope Media.',"We've received your free marketing audit request and will get back to you within one business day to confirm the next steps.","If you'd like to share more about your business and goals, you can also book a free 30-minute discovery call."]
+        if clean.get('service') == 'Meta Ads':
+            response.replace_header('Subject', 'Your Meta Ads review request is in!')
+            copy[0] = 'Thanks for getting in touch with Digital Hope Media.'
+            copy[1] = 'We’ve received your Meta Ads campaign review request and will get back to you within one business day to confirm the next steps.'
         if clean.get('service') == 'Google Ads':
             response.replace_header('Subject', 'Your Google Ads review request is in!')
             copy[1] = "We’ve received your Google Ads review request and will get back to you within one business day to confirm the next steps."
