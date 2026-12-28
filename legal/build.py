@@ -30,11 +30,12 @@ base = 'https://digitalhopemedia.in/'
 titles = {key: escape((source/(key+'.md')).read_text().splitlines()[0][2:]) for key in pages}
 def shared(start, end):
     part = home[home.index(start):home.index(end,home.index(start))]
+    part = part.replace('href="services/"','href="../services/"').replace('href="services/#cro"','href="../services/#cro"')
     part = part.replace('href="services/seo/"','href="../services/seo/"').replace('href="services/seo/technical-seo/"','href="../services/seo/technical-seo/"').replace('href="services/seo/local-seo/"','href="../services/seo/local-seo/"').replace('href="services/seo/ecommerce-seo/"','href="../services/seo/ecommerce-seo/"').replace('href="services/seo/international-seo/"','href="../services/seo/international-seo/"').replace('href="services/ai-seo/"','href="../services/ai-seo/"')
     part = part.replace('href="contact-us/#contact-form"','href="../contact-us/#contact-form"')
     part = part.replace('src="assets/', 'src="../assets/')
     part = re.sub(r'(<a [^>]*href=")#(?!main")', r'\1../index.html#', part)
-    part = part.replace('href="services/branding-creative/', 'href="../services/branding-creative/').replace('href="services/website-design/', 'href="../services/website-design/').replace('href="services/email-marketing/', 'href="../services/email-marketing/').replace('href="services/content-marketing/', 'href="../services/content-marketing/')
+    part = part.replace('href="services/conversion-rate-optimisation/', 'href="../services/conversion-rate-optimisation/').replace('href="services/branding-creative/', 'href="../services/branding-creative/').replace('href="services/website-design/', 'href="../services/website-design/').replace('href="services/email-marketing/', 'href="../services/email-marketing/').replace('href="services/content-marketing/', 'href="../services/content-marketing/')
     part = part.replace('href="services/social-media/', 'href="../services/social-media/')
     part = part.replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
     part = part.replace('href="locations/', 'href="../locations/')
@@ -43,7 +44,7 @@ def shared(start, end):
 header = shared('<svg class="svg-defs"', '<main')
 footer = shared('<footer>', '<dialog')
 nav = script.split('// Local previews')[0]
-sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/social-media/',base+'services/content-marketing/',base+'services/email-marketing/',base+'services/website-design/',base+'services/branding-creative/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
+sitemap = [base,base+'services/',base+'services/conversion-rate-optimisation/',base+'services/seo/',base+'services/seo/technical-seo/',base+'services/seo/local-seo/',base+'services/seo/ecommerce-seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/social-media/',base+'services/content-marketing/',base+'services/email-marketing/',base+'services/website-design/',base+'services/branding-creative/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
 for slug,(label,lead,description) in pages.items():
     canonical = base+slug+'/'
     title = titles[slug]

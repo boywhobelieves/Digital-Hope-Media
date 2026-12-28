@@ -161,20 +161,6 @@
     rail.classList.remove('dragging');
   };
   const dialog = document.querySelector('#explore');
-  const content = document.querySelector('#explore-copy');
-  const all = document.querySelector('#all-services');
-  all.onclick = () => {
-    document.querySelector('#explore-title').textContent = all.textContent;
-    content.replaceChildren();
-    for (const card of cards) {
-      const link = document.createElement('a');
-      link.className = 'service-choice';
-      link.href = card.querySelector('a.text-link')?.href || '#' + card.id;
-      link.append(card.querySelector('h3').textContent, all.querySelector('svg').cloneNode(true));
-      content.append(link);
-    }
-    dialog.showModal();
-  };
   function openService(hash) {
     const index = cards.findIndex(card => '#'+card.id === hash);
     if (index < 0) return;

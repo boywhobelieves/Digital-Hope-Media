@@ -32,9 +32,22 @@
   const brandLink = $('#navigation [data-route="/services/branding-creative/"]');
   if(brandLink?.hash) brandLink.href=url('services/branding-creative/');
   const branding = page==='branding-creative';
-  const editorial = branding || webDesign || mail || content || social;
-  const reviewLabel = branding ? 'brand' : webDesign ? 'website' : mail ? 'email' : content ? 'content' : 'social media';
-  const editorialReview = branding ? '#brand-enquiry' : webDesign ? '#web-enquiry' : mail ? '#mail-enquiry' : content ? '#content-enquiry' : '#social-review';
+  const hub = page==='services';
+  for(const link of document.querySelectorAll('a[data-route="/services/"]')){
+    if(link.hash==='#services') link.href=url('services/');
+  }
+  const cro = page==='conversion-rate-optimisation';
+  // Static headers on previously approved pages may predate this service.
+  if(websiteLink && !$('#navigation [data-route="/services/conversion-rate-optimisation/"]')){
+    const link=document.createElement('a');
+    link.dataset.route='/services/conversion-rate-optimisation/';
+    link.href=url('services/conversion-rate-optimisation/');
+    link.textContent='Conversion Rate Optimisation';
+    websiteLink.after(link);
+  }
+  const editorial = cro || branding || webDesign || mail || content || social;
+  const reviewLabel = cro ? 'conversion' : branding ? 'brand' : webDesign ? 'website' : mail ? 'email' : content ? 'content' : 'social media';
+  const editorialReview = cro ? '#cro-enquiry' : branding ? '#brand-enquiry' : webDesign ? '#web-enquiry' : mail ? '#mail-enquiry' : content ? '#content-enquiry' : '#social-review';
   const metaAds = page==='meta-ads';
   const paid = page==='paid-advertising' || googleAds || metaAds;
   // Older About and Contact headers use the route as a fallback marker.
@@ -44,7 +57,7 @@
     metaLink.removeAttribute('data-route');
   }
   const serviceNames = {
-    'branding-creative':'Branding & Creative Design', 'website-design':'Website Design & Development', 'email-marketing':'Email Marketing', 'content-marketing':'Content Marketing', 'social-media':'Social Media Marketing', 'meta-ads':'Meta Ads', 'google-ads':'Google Ads', 'paid-advertising':'Paid Advertising',
+    'conversion-rate-optimisation':'Conversion Rate Optimisation', 'branding-creative':'Branding & Creative Design', 'website-design':'Website Design & Development', 'email-marketing':'Email Marketing', 'content-marketing':'Content Marketing', 'social-media':'Social Media Marketing', 'meta-ads':'Meta Ads', 'google-ads':'Google Ads', 'paid-advertising':'Paid Advertising',
     'international-seo':'International SEO',
     'seo':'SEO', 'ai-seo':'AI SEO', 'local-seo':'Local SEO',
     'technical-seo':'Technical SEO', 'ecommerce-seo':'E-commerce SEO'
@@ -79,7 +92,7 @@
   consent();
   function track(event,params={}) {
     if (!window.dhmConsent?.analytics) return;
-    const context=service ? {page_type:'service',service_name:page.replaceAll('-','_'),service_category:branding?'branding_creative':webDesign?'website_design':mail?'email_marketing':content?'content_marketing':social?'social_media':paid?'paid_advertising':'organic_search'} : {page_type:page};
+    const context=service ? {page_type:'service',service_name:page.replaceAll('-','_'),service_category:cro?'conversion_rate_optimisation':branding?'branding_creative':webDesign?'website_design':mail?'email_marketing':content?'content_marketing':social?'social_media':paid?'paid_advertising':'organic_search'} : {page_type:page};
     (window.dataLayer ||= []).push({event,...context,...params});
   }
   if(googleAds){
@@ -132,7 +145,7 @@
     }
   }
   function placement(el) {
-    if(editorial && el.closest('#offer'))return branding?'brand_popup':webDesign?'website_popup':mail?'email_popup':content?'content_popup':'social_popup';
+    if(editorial && el.closest('#offer'))return cro?'cro_popup':branding?'brand_popup':webDesign?'website_popup':mail?'email_popup':content?'content_popup':'social_popup';
     if(paid && el.closest('#offer'))return 'campaign_popup';
     if(international && el.closest('#offer'))return 'market_popup';
     if(shop && el.closest('#offer'))return 'store_popup';
@@ -156,12 +169,12 @@
     const bar=document.createElement('div');
     bar.className='promo';
     bar.innerHTML='<i class="clay sun" aria-hidden="true"></i><span></span><button class="desktop-promo" data-audit></button><button class="mobile-promo" data-audit></button>'+close;
-    bar.querySelectorAll('span,[data-audit]').forEach((el,i)=>el.textContent=editorial ? [branding?'Have a question about your brand?':webDesign?'Have a question about your website?':mail?'Have a question about your emails?':'Have a question about your content?', `Get a free ${reviewLabel} review →`, `Free ${reviewLabel} review →`][i] : cfg.banner[i]);
+    bar.querySelectorAll('span,[data-audit]').forEach((el,i)=>el.textContent=editorial ? [cro?'Where do your visitors get stuck?':branding?'Have a question about your brand?':webDesign?'Have a question about your website?':mail?'Have a question about your emails?':'Have a question about your content?', `Get a free ${reviewLabel} review →`, `Free ${reviewLabel} review →`][i] : cfg.banner[i]);
     bar.querySelector('.close-x').onclick=()=>{write('banner',1);bar.remove();refresh()};
     $('header').before(bar);
     if(service)document.documentElement.style.removeProperty('--promo');
   }
-  if (promo || page==='free-marketing-audit') {
+  if (hub || promo || page==='free-marketing-audit') {
     insert(`<a class="wa-float" ${link} aria-label="Chat on WhatsApp">${waIcon}<span>Have a quick question?<br>We're just a message away.</span></a>
     <nav class="sticky-actions" hidden aria-label="Quick contact">${book}<a ${link}>${waIcon}WhatsApp</a></nav>`);
   }
@@ -289,7 +302,7 @@
     const review=editorial ? $(editorialReview) : paid ? $('#review-band') : $(international?'#market-review':'#store-review');
     offer.querySelector('form').replaceWith(review.querySelector('form').cloneNode(true));
     offer.querySelector('h2').textContent=review.querySelector('h2').textContent;
-    offer.querySelector('.pitch img').src=branding ? url('services/branding-creative/worktable.svg') : webDesign ? url('services/website-design/studio.webp') : mail ? url('services/email-marketing/post.webp') : content ? url('services/content-marketing/shelf.webp') : social ? url('services/social-media/flowers.webp') : metaAds ? url('services/paid-advertising/meta-ads/lamp.webp') : googleAds ? url('services/paid-advertising/google-ads/art/desk.webp') : paid ? url('services/paid-advertising/art/tart.webp') : international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
+    offer.querySelector('.pitch img').src=cro ? url('services/conversion-rate-optimisation/pottery.svg') : branding ? url('services/branding-creative/worktable.svg') : webDesign ? url('services/website-design/studio.webp') : mail ? url('services/email-marketing/post.webp') : content ? url('services/content-marketing/shelf.webp') : social ? url('services/social-media/flowers.webp') : metaAds ? url('services/paid-advertising/meta-ads/lamp.webp') : googleAds ? url('services/paid-advertising/google-ads/art/desk.webp') : paid ? url('services/paid-advertising/art/tart.webp') : international ? url('services/seo/international-seo/art/case.webp') : url('services/seo/ecommerce-seo/art/sunday.webp');
     offer.querySelectorAll('.pitch p:not(.eyebrow),.pitch ul').forEach(el=>el.remove());
     offer.querySelector('.pitch').append(review.querySelector('p').cloneNode(true));
   }
@@ -334,7 +347,7 @@
     shown=true;write('seen',1);
     invite.hidden=true;
     offer.showModal();
-    track('audit_popup_view',{popup_trigger:reason,cta_location:branding?'brand_popup':webDesign?'website_popup':mail?'email_popup':content?'content_popup':social?'social_popup':paid?'campaign_popup':international?'market_popup':shop?'store_popup':localSEO?'local_popup':technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
+    track('audit_popup_view',{popup_trigger:reason,cta_location:cro?'cro_popup':branding?'brand_popup':webDesign?'website_popup':mail?'email_popup':content?'content_popup':social?'social_popup':paid?'campaign_popup':international?'market_popup':shop?'store_popup':localSEO?'local_popup':technical?'technical_popup':ai?'ai_seo_popup':seo && reason==='inline'?'seo_hero':reason});
   }
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
@@ -353,10 +366,14 @@
     const auditZone=editorial ? $(editorialReview).getBoundingClientRect() : paid ? $('#review-band').getBoundingClientRect() : international ? $('#market-review').getBoundingClientRect() : shop ? $('#store-review').getBoundingClientRect() : localSEO ? $('#local_review').getBoundingClientRect() : technical ? $('#technical_review').getBoundingClientRect() : seo && $('#seo_audit').getBoundingClientRect();
     const readingAudit=auditZone && auditZone.top<innerHeight && auditZone.bottom>0;
     if(invite && readingAudit)invite.hidden=true;
-    const pressZone=editorial ? $(branding?'#brand-studio':webDesign?'#design-studio':mail?'#post-office':content?'#publishing-studio':'#content-studio').getBoundingClientRect() : metaAds ? $('#creative-studio').getBoundingClientRect() : googleAds && $('.press-game').getBoundingClientRect();
+    const pressZone=editorial ? $(cro?'#booking-lab':branding?'#brand-studio':webDesign?'#design-studio':mail?'#post-office':content?'#publishing-studio':'#content-studio').getBoundingClientRect() : metaAds ? $('#creative-studio').getBoundingClientRect() : googleAds && $('.press-game').getBoundingClientRect();
     const choosingSearch=pressZone && pressZone.top<innerHeight && pressZone.bottom>0;
     if(invite && choosingSearch)invite.hidden=true;
-    const busy=choosingSearch||readingAudit||bookingOpen||document.hidden||$('dialog[open],#menu-toggle[aria-expanded=true],.dropdown[open],.dhm-form:focus-within,#privacy-banner:not([hidden])')||window.visualViewport?.height<innerHeight*.78;
+    const exploring=hub && ['#start-here','#discuss-project'].some(id=>{
+      const box=$(id).getBoundingClientRect();
+      return box.top<innerHeight && box.bottom>0;
+    });
+    const busy=exploring||choosingSearch||readingAudit||bookingOpen||document.hidden||$('dialog[open],#menu-toggle[aria-expanded=true],.dropdown[open],.dhm-form:focus-within,#privacy-banner:not([hidden])')||window.visualViewport?.height<innerHeight*.78;
     depth=Math.max(depth,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
     const [seconds,minimum]=cfg.popup[mobile.matches?'mobile':'desktop'];
     if(eligible&&!shown&&!busy&&!bottom&&!read('seen')&&!(+read('until',true)>Date.now()) &&
@@ -429,7 +446,7 @@
     const original=button.innerHTML;
     let busy=false, begun=false, attempt;
     button.disabled=false;
-    if(kind==='contact'){
+    if(kind==='contact' && fields.currency){
       fields.currency.onchange=()=>{
         const ranges=cfg.ranges[fields.currency.value];
         fields.budget.disabled=fields.budget.hidden=!ranges;
@@ -446,7 +463,7 @@
       };
     }
     const interest=new URLSearchParams(location.search).get('service');
-    if(kind==='contact' && Object.hasOwn(serviceNames,interest)){
+    if(kind==='contact' && !hub && Object.hasOwn(serviceNames,interest)){
       const first=[...form.querySelectorAll('[name=services]')].find(
         input=>input.value.startsWith(serviceNames[interest]) ||
           (interest==='ai-seo' && input.value.startsWith('AI Search')) ||
@@ -515,7 +532,7 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=branding?'Branding — Free review':webDesign?'Website design — Free review':mail?'Email marketing — Free review':content?'Content marketing — Free review':social?'Social media — Free review':metaAds?'Meta Ads — Free campaign review':googleAds?'Google Ads — Free review':paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=cro?'CRO — Free conversion review':branding?'Branding — Free review':webDesign?'Website design — Free review':mail?'Email marketing — Free review':content?'Content marketing — Free review':social?'Social media — Free review':metaAds?'Meta Ads — Free campaign review':googleAds?'Google Ads — Free review':paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1).replaceAll('_',' ')+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);

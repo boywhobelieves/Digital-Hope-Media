@@ -111,6 +111,8 @@ We plan page titles, headings, internal links and indexable URLs. We check how i
 
 We agree on what counts as an enquiry, booking or purchase. Where your tools allow, we’ll check that tracking records the completed action and that a second tap doesn’t turn one enquiry into two.
 
+[Explore Conversion Rate Optimisation](/services/conversion-rate-optimisation/)
+
 ## WordPress, Shopify or a custom build?
 
 We’ll ask who’s updating the website on a Tuesday afternoon.

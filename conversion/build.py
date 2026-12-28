@@ -1,7 +1,7 @@
 """Build static conversion pages, their shared components and the existing pages."""
 from pathlib import Path
 from html import escape
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 import json, re, subprocess, sys
 
 src=Path(__file__).resolve().parent
@@ -83,7 +83,7 @@ for folder in (('legal',) if paid_preview else ('about-us','legal')):
     output = root/folder/'index.html'
     if output.is_file():
         markup = output.read_text()
-        fixed = markup.replace('href="services/branding-creative/', 'href="../services/branding-creative/').replace('href="services/website-design/', 'href="../services/website-design/').replace('href="services/email-marketing/', 'href="../services/email-marketing/').replace('href="services/content-marketing/', 'href="../services/content-marketing/').replace('href="services/social-media/', 'href="../services/social-media/').replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
+        fixed = markup.replace('href="services/"','href="../services/"').replace('href="services/#cro"','href="../services/#cro"').replace('href="services/conversion-rate-optimisation/', 'href="../services/conversion-rate-optimisation/').replace('href="services/branding-creative/', 'href="../services/branding-creative/').replace('href="services/website-design/', 'href="../services/website-design/').replace('href="services/email-marketing/', 'href="../services/email-marketing/').replace('href="services/content-marketing/', 'href="../services/content-marketing/').replace('href="services/social-media/', 'href="../services/social-media/').replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
         if fixed != markup:
             output.write_text(fixed)
 sys.path.insert(0,str(root/'about-us'))
@@ -135,16 +135,17 @@ def render(slug,title,desc,body,visual,*,service=None):
 <script src="../conversion/config.js"></script><script src="../conversion/site.js"></script>
 </body></html>
 '''
-    if service and service['key'] in ('paid-advertising','google-ads','meta-ads','social-media','content-marketing','email-marketing','website-design','branding-creative') and '<!-- countries -->' not in html:
+    if service and service['key'] in ('paid-advertising','google-ads','meta-ads','social-media','content-marketing','email-marketing','website-design','branding-creative','conversion-rate-optimisation') and '<!-- countries -->' not in html:
         # The hub uses country navigation even when built with the legacy header.
         html = re.sub(r'(?:<a data-route="/locations/[^"]*"[^>]*>[^<]*</a>\s*)+',
                       '<!-- countries -->\n<!-- /countries -->', html)
         html = navigation(html, locations(root)).replace('href="locations/', 'href="../locations/')
     if service:
+        html=html.replace('href="../#services">Services</a>', 'href="../services/">Services</a>')
         html=html.replace('../','../' * len(slug.split('/'))).replace('data-page="'+slug+'"','data-page="'+service['key']+'"')
         html=re.sub(r'<link rel="stylesheet" href="(\.\./)+fonts.css">','',html).replace('assets/digital-hope-media.svg">','assets/digital-hope-media.svg?v=2">')
         html=html.replace('</head>',service['head']+'</head>').replace('</body>',service['scripts']+'</body>')
-        html=html.replace(site+'assets/dhm-art-'+str(visual)+'.webp',url+service['cover'])
+        html=html.replace(site+'assets/dhm-art-'+str(visual)+'.webp',urljoin(url,service['cover']))
     if not (paid_preview and slug == 'contact-us'):
         (path/'index.html').write_text(html)
 
@@ -225,7 +226,7 @@ for audit in (False,True):
     slug='audit-thank-you' if audit else 'thank-you'
     heading="You're on our radar!" if audit else 'Well, hello there!'
     copy="""<p>Your free marketing audit request is in.</p><p>We'll get back to you within one business day to confirm the next steps.</p><h2>Want to give us a little more context?</h2><p>Book a free 30-minute discovery call and tell us about your business, your challenges and what you're hoping to achieve.</p>""" if audit else """<p>Your message has landed safely in our inbox.</p><p>We'll get back to you within one business day.</p><p>If you'd prefer to get a conversation in the calendar, you're welcome to book a free discovery call.</p>"""
-    secondary="""<a href="../">I'll wait for my audit.</a>""" if audit else '<a href="../#services">Explore Our Services →</a>'
+    secondary="""<a href="../">I'll wait for my audit.</a>""" if audit else '<a href="../services/">Explore Our Services →</a>'
     render(slug,heading+' | Digital Hope Media','Next steps with Digital Hope Media.',f'''
 <section class="thanks wrap duo"><div><div id="receipt" hidden><h1>{heading}</h1>{copy}<div class="buttons">{call("Book My Free Discovery Call" if audit else "Book a Free Discovery Call")}{secondary}</div></div>
 <div id="neutral"><h1>Looking for Digital Hope Media?</h1><p>This page confirms a recent submission. If you haven't sent one, you can start here.</p><a class="button button-ocean" href="../{"free-marketing-audit/" if audit else "contact-us/#contact-form"}">{"Request an audit" if audit else "Contact us"}</a></div></div>
@@ -237,6 +238,8 @@ from local_page import build_local
 build_local(root,cfg,render,form,call,arrow)
 from ecommerce_page import build_ecommerce
 build_ecommerce(root,cfg,render,form,call,arrow)
+from cro_page import build_cro
+build_cro(root,cfg,render,form,call,arrow)
 from branding_page import build_branding
 build_branding(root,cfg,render,form,call,arrow)
 from website_page import build_website
@@ -260,3 +263,6 @@ build_service(root, 'seo', cfg, render, form, portrait, home, arrow, diagonal)
 
 from ai_page import build_ai
 build_ai(root, cfg, render, portrait, arrow, diagonal)
+
+from overview import build_overview
+build_overview(root,cfg,render,form,call,arrow)

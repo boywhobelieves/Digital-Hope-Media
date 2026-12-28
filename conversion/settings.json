@@ -7,6 +7,7 @@
  "banner":["Wondering what's holding your website back?","Get a free marketing audit →","Free marketing audit. Find out what's missing →"],
  "popup":{"desktop":[30,0.5],"mobile":[40,0.6],"dismissDays":7,"successDays":30},
  "messages":{
+  "services":"Hi Digital Hope Media! I'd like help choosing the right marketing services.",
   "home":"Hi Digital Hope Media! I came across your website and would love to discuss how you can help my business grow.",
   "about-us":"Hi Digital Hope Media! I came across your website and would love to discuss a project.",
   "seo":"Hi Digital Hope Media! I came across your SEO services page and would love to discuss how we can improve my website's search visibility.",
@@ -21,12 +22,14 @@
   "email-marketing":"Hi Digital Hope Media! I'd like to discuss email marketing.",
   "content-marketing":"Hi Digital Hope Media! I'd like to discuss content marketing for my business.",
   "social-media":"Hi Digital Hope Media! I'm interested in your social media marketing services.",
+  "conversion-rate-optimisation":"Hi Digital Hope Media! I'd like to discuss conversion rate optimisation.",
   "branding-creative":"Hi Digital Hope Media! I'd like to discuss branding and creative design.",
   "website-design":"Hi Digital Hope Media! I'm looking for help with website design and development.",
   "free-marketing-audit":"Hi Digital Hope Media! I'd like to know more about your free marketing audit.",
   "contact-us":"Hi Digital Hope Media! I have a quick question about your services."
  },
  "technicalIssues":["My website traffic has dropped.","My pages aren't appearing on Google.","My website loads slowly.","I've recently redesigned my website.","I'm planning a website migration.","Google Search Console is reporting issues.","I'm not sure what's wrong."],
+ "hubServices":["Help me choose","SEO Audit","Content Marketing","Paid Advertising"],
  "services":["Search Engine Optimisation (SEO)","AI Search Optimisation (GEO/AEO)","Technical SEO","Local SEO","E-commerce SEO","International SEO","Google Ads","Meta Ads","Social Media Marketing","Email Marketing","Branding & Creative","Website Design & Development","Conversion Rate Optimisation","Full-Service Digital Marketing","I'm not sure yet. Let's figure it out together."],
  "ranges":{"INR":["Below ₹15,000","₹15,000–₹30,000","₹30,000–₹50,000","₹50,000–₹1,00,000","₹1,00,000+","Let's discuss"],"USD":["Below $250","$250–$500","$500–$1,000","$1,000–$2,500","$2,500+","Let's discuss"]},
  "endpoint":"api/leads"

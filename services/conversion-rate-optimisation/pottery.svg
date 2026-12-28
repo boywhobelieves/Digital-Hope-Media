@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 620" width="680" height="620">
+<title>A sunlit pottery workshop</title>
+<defs>
+ <linearGradient id="wall" x2=".85" y2=".9"><stop stop-color="#fffef2"/><stop offset=".52" stop-color="#ffedc6"/><stop offset="1" stop-color="#dea970"/></linearGradient>
+ <linearGradient id="base"><stop stop-color="#d8a373"/><stop offset=".16" stop-color="#fff1d1"/><stop offset=".75" stop-color="#f7cf91"/><stop offset="1" stop-color="#bc8458"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#e78a15"/><stop offset=".13" stop-color="#ffca44"/><stop offset=".43" stop-color="#ffe37c"/><stop offset=".8" stop-color="#ffb726"/><stop offset="1" stop-color="#ce6a15"/></linearGradient>
+ <linearGradient id="ocean"><stop stop-color="#15444c"/><stop offset=".2" stop-color="#36868a"/><stop offset=".62" stop-color="#245866"/><stop offset="1" stop-color="#0d3444"/></linearGradient>
+ <linearGradient id="glaze"><stop stop-color="#5ba8a9"/><stop offset=".17" stop-color="#cbf6e9"/><stop offset=".62" stop-color="#7accc7"/><stop offset="1" stop-color="#398291"/></linearGradient>
+ <radialGradient id="clay" cx=".28" cy=".14" r=".8"><stop stop-color="#ffca98"/><stop offset=".54" stop-color="#e88754"/><stop offset="1" stop-color="#963d29"/></radialGradient>
+ <linearGradient id="inside" x2=".45" y2="1"><stop stop-color="#883b21"/><stop offset=".45" stop-color="#bc5730"/><stop offset="1" stop-color="#ffae75"/></linearGradient>
+ <filter id="soft" x="-50%" y="-90%" width="220%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="lift" x="-40%" y="-40%" width="200%" height="200%"><feDropShadow dx="9" dy="12" stdDeviation="7" flood-color="#693510" flood-opacity=".32"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <g id="cup">
+  <path d="M64 10c44-14 37 46-8 40" fill="none" stroke="url(#glaze)" stroke-width="10"/>
+  <path d="M0 6q0 59 21 59h29Q70 65 70 6" fill="url(#glaze)"/>
+  <ellipse cx="35" cy="6" rx="33" ry="8" fill="url(#ocean)" stroke="#b6ebda" stroke-width="4"/>
+  <path d="M5 33q31 12 60 0m-58 7q29 12 56 0" fill="none" stroke="#fff8d6" stroke-width="3"/>
+ </g>
+ <path id="bowl" d="M233 308Q247 375 307 399L314 410Q365 428 421 410L429 399Q489 373 507 306C479 340 255 343 233 308Z"/>
+</defs>
+<style>
+@keyframes coast{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+@media(prefers-reduced-motion:no-preference){#turn{animation:coast 3.3s cubic-bezier(.13,.66,.28,1) both}}
+</style>
+<ellipse cx="340" cy="565" rx="266" ry="29" fill="#764b28" filter="url(#soft)" opacity=".23"/>
+<path d="M95 460V250a248 226 0 0 1 496 0v210Z" fill="url(#base)"/>
+<path d="M79 460V250a244 226 0 0 1 488 0v210Z" fill="url(#wall)" stroke="#fff3d3" stroke-width="4"/>
+<path d="M116 420V250a207 192 0 0 1 414 0v170" fill="none" stroke="#e7b485" stroke-width="4"/>
+<path d="M135 173 367 408h82L181 131m16-16 270 279 46-29L239 87" fill="#fffdf1" opacity=".46"/>
+<path d="M19 478v36c0 94 642 94 642 0v-36" fill="url(#base)"/>
+<ellipse cx="340" cy="478" rx="321" ry="86" fill="url(#wall)" stroke="#fff3d6" stroke-width="4"/>
+<!-- Hanging apron -->
+<g filter="url(#lift)">
+ <path d="M167 199Q206 48 240 198" stroke="#ce7719" stroke-width="11" fill="none"/>
+ <circle cx="204" cy="131" r="14" fill="url(#ocean)"/>
+ <path d="M171 185h67q1 62 30 70l11 134q-75 23-156 0l16-134q30-11 32-70" fill="url(#gold)"/>
+ <path d="M173 200h61m-101 175q68 21 136 0" fill="none" stroke="#ffecac" stroke-dasharray="5 4" stroke-width="3"/>
+ <path d="M163 287q38 8 78 0l-2 47q-37 21-74 0Z" fill="url(#gold)" stroke="#df902a" stroke-width="2"/>
+ <path d="M139 254q-55 119-29 153m159-154q58 63 35 111" fill="none" stroke="#ffba29" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g filter="url(#lift)">
+ <rect x="297" y="198" width="237" height="31" rx="15" fill="url(#glaze)"/>
+ <rect x="298" y="198" width="234" height="13" rx="7" fill="#bdece4"/>
+ <use href="#cup" transform="translate(323 137)"/>
+ <use href="#cup" transform="translate(428 146) scale(.86)"/>
+</g>
+<!-- Wheel and class ticket -->
+<ellipse cx="386" cy="509" rx="167" ry="36" fill="#573524" opacity=".33" filter="url(#soft)"/>
+<path d="M242 437l13 64c0 38 219 38 219 0l15-64" fill="url(#ocean)"/>
+<ellipse cx="365" cy="473" rx="111" ry="20" fill="#123a43" opacity=".55"/>
+<path d="M174 414v26c0 59 388 59 388 0v-26" fill="url(#glaze)"/>
+<ellipse cx="368" cy="414" rx="194" ry="46" fill="#cbede2" stroke="#edf6de" stroke-width="3"/>
+<g transform="translate(368 414) scale(1 .225)">
+ <circle r="182" stroke="#529197" stroke-width="5" fill="#9cd4cf"/>
+ <circle r="154" stroke="#689e9d" stroke-width="3" fill="none"/>
+ <g id="turn" fill="#265c64"><circle cx="171" r="7"/><circle cy="171" r="5"/><path d="M-177 0h45m-40 15h17" stroke="#377779" stroke-width="5"/></g>
+</g>
+<g transform="translate(394 409) rotate(-10)" filter="url(#lift)">
+ <path d="M0 0h157v27a10 10 0 0 0 0 20v27H0Z" fill="#fff9e7"/>
+ <path d="M123 2v70" stroke="#bc9872" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M64 24h42M64 36h28M64 48h36" stroke="#245466" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="37" cy="37" r="16" fill="#f7bc41"/>
+</g>
+<ellipse cx="373" cy="413" rx="80" ry="12" fill="#6e3924" opacity=".55" filter="url(#soft)"/>
+<use href="#bowl" fill="url(#clay)"/>
+<use href="#bowl" filter="url(#grain)" opacity=".19"/>
+<path d="M248 342q112 43 243 0m-232 15q102 40 219 0m-198 21q86 33 176 0" fill="none" stroke="#843723" stroke-width="3" opacity=".3"/>
+<path d="M238 308c-12-39 110-19 158-28 50-9 107 4 106 25-2 36-263 38-264 3Z" fill="url(#inside)" stroke="#ffa870" stroke-width="11"/>
+<path d="M238 303q6-17 48-16" fill="none" stroke="#ffda9f" stroke-width="5" stroke-linecap="round"/>
+<g filter="url(#lift)" transform="translate(72 425) scale(1 .94)">
+ <path d="M0 7h100l-6 55q-43 20-88 0" fill="url(#clay)"/>
+ <ellipse cx="50" cy="7" rx="50" ry="12" fill="url(#inside)" stroke="#ffb477" stroke-width="6"/>
+ <path d="M36 10l-19-88m34 88 17-115m-4 115 36-67" stroke="#be7337" stroke-width="10" stroke-linecap="round"/>
+ <path d="M18-72l-4-25m56-6 4-27m25 75 14-21" stroke="#245466" stroke-width="17" stroke-linecap="round"/>
+</g>
+</svg>

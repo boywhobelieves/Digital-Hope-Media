@@ -8,7 +8,7 @@ from urllib.parse import quote
 def graph(cfg, info, url):
     site = cfg['site']
     org, person = site+'#organization', site+'about-us/#ashish-mehta'
-    crumbs = [('Home', site), ('Services', site+'#services')]
+    crumbs = [('Home', site), ('Services', site+'services/')]
     if info.get('parent'):
         crumbs.append((info.get('parent_label','SEO Services'), site+info.get('parent_path','services/seo/')))
     crumbs.append((info['label'],url))
@@ -55,7 +55,7 @@ def accordion(rows, group):
     output=[]
     for i,(title, body) in enumerate(rows):
         anchor=' id="technical-seo"' if title=='Technical SEO services' else ''
-        start=' open' if not i and group!='faq-list' else ''
+        start=' open' if not i and group not in ('faq-list','goals') else ''
         icon=art(f'step-{i+4}') if group=='case' else ''
         number=f'<span>0{i+1}</span>' if group=='explore' else ''
         output.append(f'''<details{anchor} name="{group}"{start}><summary>{icon}{number}<h3>{escape(title)}</h3>

@@ -29,6 +29,7 @@ window.DHM = {
     "successDays": 30
   },
   "messages": {
+    "services": "Hi Digital Hope Media! I'd like help choosing the right marketing services.",
     "home": "Hi Digital Hope Media! I came across your website and would love to discuss how you can help my business grow.",
     "about-us": "Hi Digital Hope Media! I came across your website and would love to discuss a project.",
     "seo": "Hi Digital Hope Media! I came across your SEO services page and would love to discuss how we can improve my website's search visibility.",
@@ -43,6 +44,7 @@ window.DHM = {
     "email-marketing": "Hi Digital Hope Media! I'd like to discuss email marketing.",
     "content-marketing": "Hi Digital Hope Media! I'd like to discuss content marketing for my business.",
     "social-media": "Hi Digital Hope Media! I'm interested in your social media marketing services.",
+    "conversion-rate-optimisation": "Hi Digital Hope Media! I'd like to discuss conversion rate optimisation.",
     "branding-creative": "Hi Digital Hope Media! I'd like to discuss branding and creative design.",
     "website-design": "Hi Digital Hope Media! I'm looking for help with website design and development.",
     "free-marketing-audit": "Hi Digital Hope Media! I'd like to know more about your free marketing audit.",
@@ -56,6 +58,12 @@ window.DHM = {
     "I'm planning a website migration.",
     "Google Search Console is reporting issues.",
     "I'm not sure what's wrong."
+  ],
+  "hubServices": [
+    "Help me choose",
+    "SEO Audit",
+    "Content Marketing",
+    "Paid Advertising"
   ],
   "services": [
     "Search Engine Optimisation (SEO)",
