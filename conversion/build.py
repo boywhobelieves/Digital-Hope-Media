@@ -83,7 +83,7 @@ for folder in (('legal',) if paid_preview else ('about-us','legal')):
     output = root/folder/'index.html'
     if output.is_file():
         markup = output.read_text()
-        fixed = markup.replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
+        fixed = markup.replace('href="services/social-media/', 'href="../services/social-media/').replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
         if fixed != markup:
             output.write_text(fixed)
 sys.path.insert(0,str(root/'about-us'))
@@ -135,7 +135,7 @@ def render(slug,title,desc,body,visual,*,service=None):
 <script src="../conversion/config.js"></script><script src="../conversion/site.js"></script>
 </body></html>
 '''
-    if service and service['key'] in ('paid-advertising','google-ads','meta-ads') and '<!-- countries -->' not in html:
+    if service and service['key'] in ('paid-advertising','google-ads','meta-ads','social-media') and '<!-- countries -->' not in html:
         # The hub uses country navigation even when built with the legacy header.
         html = re.sub(r'(?:<a data-route="/locations/[^"]*"[^>]*>[^<]*</a>\s*)+',
                       '<!-- countries -->\n<!-- /countries -->', html)
@@ -237,6 +237,8 @@ from local_page import build_local
 build_local(root,cfg,render,form,call,arrow)
 from ecommerce_page import build_ecommerce
 build_ecommerce(root,cfg,render,form,call,arrow)
+from social_page import build_social
+build_social(root,cfg,render,form,call,arrow)
 from meta_page import build_meta
 build_meta(root,cfg,render,form,call,arrow)
 from google_page import build_google

@@ -34,6 +34,7 @@ def shared(start, end):
     part = part.replace('href="contact-us/#contact-form"','href="../contact-us/#contact-form"')
     part = part.replace('src="assets/', 'src="../assets/')
     part = re.sub(r'(<a [^>]*href=")#(?!main")', r'\1../index.html#', part)
+    part = part.replace('href="services/social-media/', 'href="../services/social-media/')
     part = part.replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
     part = part.replace('href="locations/', 'href="../locations/')
     return re.sub(r'href="([a-z-]+)/"',r'href="../\1/"',part)
@@ -41,7 +42,7 @@ def shared(start, end):
 header = shared('<svg class="svg-defs"', '<main')
 footer = shared('<footer>', '<dialog')
 nav = script.split('// Local previews')[0]
-sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
+sitemap = [base,base+'services/seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/social-media/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
 for slug,(label,lead,description) in pages.items():
     canonical = base+slug+'/'
     title = titles[slug]
