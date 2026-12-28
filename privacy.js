@@ -21,7 +21,7 @@
         <p>Digital Hope Media remembers your choices, policy version and save time in this browser’s local storage (dhm.privacy) until you clear it. This record stays on your device.</p></section>
       <section ${external?'':'hidden'}><label for="media-choice">External Media</label>
         <input type="checkbox" id="media-choice">
-        <p>When you open a testimonial, your browser requests an MP4 and poster from Digital Hope Media at digitalhopemedia.in. Its host receives your IP address and browser details. This site stores no playback preferences. Host cookies and log retention are unconfirmed.</p></section>
+        <p>Allowing external media loads testimonial thumbnails from digitalhopemedia.in. Opening a video requests its MP4 from the same host. Its host receives your IP address and browser details. This site stores no playback preferences. Host cookies and log retention are unconfirmed.</p></section>
       <section><label for="analytics-choice">Analytics</label>
         <input type="checkbox" id="analytics-choice" ${signal?'disabled':''}>
         <p>Allow Digital Hope Media to measure actions locally and include the landing page and campaign tags with enquiries. Session storage lasts for this tab. No details from your form go into analytics.</p></section>
@@ -38,6 +38,11 @@
   const checkbox = dialog.querySelector('input');
   const feedback = document.querySelector('#privacy-feedback');
   const permission = document.querySelector('#media-permission');
+  const posters = document.querySelectorAll('.film img[data-poster]');
+  for (const image of posters) {
+    image.onload = () => { image.hidden = !image.hasAttribute('src'); };
+    image.onerror = () => { image.hidden = true; };
+  }
   let pending = null;
   function read() {
     try {
@@ -48,7 +53,16 @@
   }
   let choice = read();
   function sync() {
-    if (permission) permission.hidden = !external || !!choice?.media;
+    const allowMedia = !external || !!choice?.media;
+    if (permission) permission.hidden = allowMedia;
+    for (const image of posters) {
+      if (!allowMedia) {
+        image.hidden = true;
+        image.removeAttribute('src');
+      } else if (!image.hasAttribute('src')) {
+        image.src = image.dataset.poster;
+      }
+    }
     banner.hidden = !!choice || dialog.open;
     dialog.querySelector('#analytics-choice').checked = !signal && !!choice?.analytics;
     dialog.querySelector('#preference-choice').checked = !!choice?.preferences;

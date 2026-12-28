@@ -26,7 +26,9 @@ def navigation(home, rows):
     def entry(row, header):
         name = escape(row['name'])
         if header:
-            name = f'<b aria-hidden="true">{escape(row["code"])}</b>{name}'
+            code = row['code'].lower()
+            flag = 'gb' if code == 'uk' else code
+            name = f'<img class="country-flag" src="assets/flags/{escape(flag)}.svg" alt="" width="32" height="24">{name}'
         if row['published']:
             return f'<a class="country" href="{row["url"][1:]}">{name}</a>'
         return f'<span class="country">{name}</span>'
