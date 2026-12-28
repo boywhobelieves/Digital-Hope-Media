@@ -83,7 +83,7 @@ for folder in (('legal',) if paid_preview else ('about-us','legal')):
     output = root/folder/'index.html'
     if output.is_file():
         markup = output.read_text()
-        fixed = markup.replace('href="services/social-media/', 'href="../services/social-media/').replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
+        fixed = markup.replace('href="services/branding-creative/', 'href="../services/branding-creative/').replace('href="services/website-design/', 'href="../services/website-design/').replace('href="services/email-marketing/', 'href="../services/email-marketing/').replace('href="services/content-marketing/', 'href="../services/content-marketing/').replace('href="services/social-media/', 'href="../services/social-media/').replace('href="services/paid-advertising/', 'href="../services/paid-advertising/')
         if fixed != markup:
             output.write_text(fixed)
 sys.path.insert(0,str(root/'about-us'))
@@ -135,7 +135,7 @@ def render(slug,title,desc,body,visual,*,service=None):
 <script src="../conversion/config.js"></script><script src="../conversion/site.js"></script>
 </body></html>
 '''
-    if service and service['key'] in ('paid-advertising','google-ads','meta-ads','social-media') and '<!-- countries -->' not in html:
+    if service and service['key'] in ('paid-advertising','google-ads','meta-ads','social-media','content-marketing','email-marketing','website-design','branding-creative') and '<!-- countries -->' not in html:
         # The hub uses country navigation even when built with the legacy header.
         html = re.sub(r'(?:<a data-route="/locations/[^"]*"[^>]*>[^<]*</a>\s*)+',
                       '<!-- countries -->\n<!-- /countries -->', html)
@@ -237,6 +237,14 @@ from local_page import build_local
 build_local(root,cfg,render,form,call,arrow)
 from ecommerce_page import build_ecommerce
 build_ecommerce(root,cfg,render,form,call,arrow)
+from branding_page import build_branding
+build_branding(root,cfg,render,form,call,arrow)
+from website_page import build_website
+build_website(root,cfg,render,form,call,arrow)
+from email_page import build_email
+build_email(root,cfg,render,form,call,arrow)
+from content_page import build_content
+build_content(root,cfg,render,form,call,arrow)
 from social_page import build_social
 build_social(root,cfg,render,form,call,arrow)
 from meta_page import build_meta

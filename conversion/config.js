@@ -40,7 +40,10 @@ window.DHM = {
     "paid-advertising": "Hi Digital Hope Media! I'd like to discuss paid advertising for my business.",
     "google-ads": "Hi Digital Hope Media! I'd like to discuss Google Ads for my business.",
     "meta-ads": "Hi Digital Hope Media! I'm interested in advertising my business on Facebook and Instagram.",
+    "email-marketing": "Hi Digital Hope Media! I'd like to discuss email marketing.",
+    "content-marketing": "Hi Digital Hope Media! I'd like to discuss content marketing for my business.",
     "social-media": "Hi Digital Hope Media! I'm interested in your social media marketing services.",
+    "branding-creative": "Hi Digital Hope Media! I'd like to discuss branding and creative design.",
     "website-design": "Hi Digital Hope Media! I'm looking for help with website design and development.",
     "free-marketing-audit": "Hi Digital Hope Media! I'd like to know more about your free marketing audit.",
     "contact-us": "Hi Digital Hope Media! I have a quick question about your services."

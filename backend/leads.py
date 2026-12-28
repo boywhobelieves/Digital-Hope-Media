@@ -11,7 +11,7 @@ ENV=os.environ
 cfg=json.loads((Path(__file__).resolve().parents[1]/'conversion/settings.json').read_text())
 recipient=cfg['email']
 goals={'Search visibility','Website experience','Content and messaging','Conversions','Local visibility',"I'm not sure yet",''}
-pages={'google-ads','paid-advertising','home','seo','ai-seo','technical-seo','local-seo','ecommerce-seo','international-seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
+pages={'branding-creative','website-design','email-marketing','content-marketing','google-ads','paid-advertising','home','seo','ai-seo','technical-seo','local-seo','ecommerce-seo','international-seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
 def require(ok):
     if not ok: raise ValueError()
 
@@ -23,6 +23,13 @@ def validate(payload):
     require(isinstance(data,dict) and not data.get('fax'))
     limits={'name':90,'email':180,'website':500}
     limits.update({'notes':2500,'goal':80} if kind=='audit' else {'message':4000,'phone':30,'currency':3,'budget':50,'amount':20})
+    branding = kind=='audit' and data.get('service')=='Branding & Creative Design'
+    design = kind=='audit' and data.get('service')=='Website Design & Development'
+    if design:
+        limits.update(project_type=30)
+    content = kind=='audit' and data.get('service')=='Content Marketing'
+    if content:
+        limits.update(topic=500, business_goal=500)
     paid = kind=='audit' and data.get('service')=='Paid Advertising'
     if paid:
         limits.update(channel=24, campaign_goal=500)
@@ -37,7 +44,17 @@ def validate(payload):
         require(not re.search(r'[\x00-\x09\x0b-\x1f\x7f]',v) and ('\n' not in v or k in ('notes','message')))
         if v: clean[k]=v
     require(clean.get('name') and re.fullmatch(r"[a-zA-Z0-9_+.%'-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,63}",clean.get('email','')))
-    if kind=='audit' or 'website' in clean:
+    if content:
+        require((clean.get('topic') or clean.get('website')) and clean.get('business_goal'))
+        clean['service']='Content Marketing'
+    if design:
+        require(clean.get('website') or clean.get('notes'))
+        require(clean.get('project_type') in ('New site','Redesign','Online store','Landing page'))
+        clean['service']='Website Design & Development'
+    if branding:
+        require(clean.get('website') or clean.get('notes'))
+        clean['service']='Branding & Creative Design'
+    if (kind=='audit' and not (content or design or branding)) or 'website' in clean:
         u=urlsplit(clean.get('website',''))
         require(u.scheme in ('https','http') and u.hostname and '.' in u.hostname and not u.username and not re.search(r'\s',u.netloc))
         _=u.port
@@ -50,7 +67,7 @@ def validate(payload):
         elif international:
             require(clean.get('target_market'))
             clean['service']='International SEO'
-        elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO','Google Ads','Meta Ads','Social Media Marketing'): clean['service']=data['service']
+        elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO','Google Ads','Meta Ads','Email Marketing','Social Media Marketing'): clean['service']=data['service']
     else:
         require(clean.get('message'))
         choices=data.get('services')
@@ -91,6 +108,22 @@ def messages(kind,clean):
     response['Subject']="Your free marketing audit request is in!" if audit else f"We've received your message, {first}!"
     if audit:
         copy=['Thanks for sharing your website with Digital Hope Media.',"We've received your free marketing audit request and will get back to you within one business day to confirm the next steps.","If you'd like to share more about your business and goals, you can also book a free 30-minute discovery call."]
+        if clean.get('service') == 'Branding & Creative Design':
+            response.replace_header('Subject', 'Your brand review request is in!')
+            copy[0] = 'Thanks for getting in touch with Digital Hope Media.'
+            copy[1] = 'We’ve received your brand review request and will get back to you within one business day to confirm the next steps.'
+        if clean.get('service') == 'Website Design & Development':
+            response.replace_header('Subject', 'Your website review request is in!')
+            copy[0] = 'Thanks for getting in touch with Digital Hope Media.'
+            copy[1] = 'We’ve received your website review request and will get back to you within one business day to confirm the next steps.'
+        if clean.get('service') == 'Email Marketing':
+            response.replace_header('Subject', 'Your email review request is in!')
+            copy[0] = 'Thanks for getting in touch with Digital Hope Media.'
+            copy[1] = 'We’ve received your email marketing review request and will get back to you within one business day to confirm the next steps.'
+        if clean.get('service') == 'Content Marketing':
+            response.replace_header('Subject', 'Your content review request is in!')
+            copy[0] = 'Thanks for getting in touch with Digital Hope Media.'
+            copy[1] = 'We’ve received your content review request and will get back to you within one business day to confirm the next steps.'
         if clean.get('service') == 'Social Media Marketing':
             response.replace_header('Subject', 'Your social media review request is in!')
             copy[0] = 'Thanks for getting in touch with Digital Hope Media.'

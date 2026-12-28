@@ -1,0 +1,96 @@
+.conversion [hidden]{display:none!important}
+.conversion h1,.conversion h2,.conversion h3{text-wrap:balance}
+#mail-day{background:radial-gradient(ellipse at 76% 63%,#ffdf8b 0,transparent 33%),linear-gradient(155deg,#bceff2,#d9f5ee 57%,var(--cream) 92%);padding:calc(135px + var(--promo,0px)) 0 60px}
+#mail-day .wrap{grid-template-columns:49% 49%;gap:2%}
+#mail-day nav{display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;font-size:13px;color:var(--ocean);margin-bottom:18px}
+#mail-day nav a{display:grid;align-items:center;min-height:44px}
+#mail-day nav a:hover{text-decoration:underline}
+#mail-day h1{font-weight:700;font-size:clamp(35px,3.85vw,59px);line-height:1.16;letter-spacing:-.055em}
+#mail-day h1 mark{color:inherit;background:linear-gradient(transparent 73%,var(--gold) 73% 93%,transparent 93%)}
+#mail-day h1+p{margin-bottom:0}
+#mail-day h1+p+p{font-weight:600}
+#mail-day .buttons{gap:6px 20px}
+#mail-day .buttons a{margin:0;gap:10px;font-size:14px}
+#mail-day .button{padding-inline:18px}
+.kiosk{position:relative;width:92%;margin:auto;filter:drop-shadow(0 24px 13px #82572529)}
+.kiosk img{display:block;width:100%;height:auto}
+.envelope{display:block;position:absolute;background:linear-gradient(125deg,#ffe9bb,#ffd18e);aspect-ratio:1.53;border-radius:8%;box-shadow:inset 0 -3px 5px #98591545,0 4px 6px #51290c47}
+.envelope:before,.envelope:after{content:"";position:absolute}
+.envelope:before{inset:0;border-radius:8%;background:linear-gradient(#fff9e9,#ffdfa6 60%,#ba8344 64%);clip-path:polygon(0 0,100% 0,100% 10%,50% 66%,0 10%)}
+.envelope:after{width:19%;aspect-ratio:1;background:radial-gradient(circle at 34% 25%,#fa8968,#b53925);left:40%;top:42%;border-radius:100%}
+.kiosk i{width:18%;top:58%;left:22%;transform:rotate(-6deg);clip-path:polygon(0 0,100% 0,100% 100%,0 81%)}
+@keyframes delivery{
+ 0%{transform:translate(310%,-260%) rotate(25deg);opacity:0}
+ 23%{opacity:1}
+ 60%{transform:translate(40%,-135%) rotate(-15deg)}
+ 85%{transform:translate(0,-20%) rotate(-2deg)}
+}
+.counter{margin-top:36px;background:linear-gradient(120deg,#d9f4ef,#afdfda);border-radius:36px;padding:clamp(20px,4vw,60px);color:#193f4b}
+.counter em{display:block;text-align:center;font-weight:500;margin-bottom:24px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.slots button{display:flex;align-items:center;justify-content:center;gap:12px;font:600 16px var(--body);background:var(--white);padding:16px 4px;color:inherit;border:0;border-radius:22px;scroll-margin-block:135px}
+.slots button[aria-pressed=true]{background:var(--ocean);color:var(--white);box-shadow:0 5px #123746}
+.slots button span{position:relative;display:block;width:58px;height:51px;background:#113440;border-radius:30px 30px 6px 6px;border:4px solid #65bbb9;box-shadow:inset 0 6px 9px #091e27}
+.slots .envelope{width:38px;bottom:0;left:6px;transform:translateY(0)}
+.slots button:not([aria-pressed=true]) i{transform:rotate(-9deg) translateY(-5px)}
+.slots .stopped i{transform:translateY(-82%) rotate(-14deg)}
+.slots .stopped span{border-color:var(--gold)}
+.slots button:focus-visible,.purchase input:focus-visible{outline:3px solid #193f4b;outline-offset:6px}
+.mail-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.counter article{display:grid;grid-template-columns:35% 60%;gap:5%;margin-top:44px;align-items:start}
+.routing h3{font-size:clamp(21px,2vw,32px);margin:0 0 24px;line-height:1.28}
+.routing strong{display:block}
+.timing{border-top:1px dashed #62989c;padding-top:20px;margin-top:22px}
+.purchase{background:var(--gold);border-radius:15px;padding:13px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:15px}
+.purchase input{appearance:auto;accent-color:var(--ocean);width:23px;height:23px;flex:none;cursor:pointer;scroll-margin-block:140px}
+.stationery,.plain-mail{padding:clamp(24px,3vw,48px);background:var(--white);box-shadow:0 6px #f9f1de,0 9px #fff,0 18px 24px #15333521;transform-origin:top;border-radius:6px}
+.stationery{border-top:8px solid;border-image:repeating-linear-gradient(120deg,#277684 0 17px,#fff 17px 32px,#ed9166 32px 49px,#fff 49px 64px) 8}
+.stationery h4{font:600 clamp(19px,1.6vw,25px)/1.35 var(--heading);letter-spacing:-.04em;margin:0 0 16px}
+.stationery strong{font:600 14px/1.6 var(--body);letter-spacing:0;color:#245463}
+.stationery .postal-mark{height:auto;aspect-ratio:8/7;float:right;width:15%;max-width:76px;transform:rotate(8deg);margin:0 0 16px 18px;background:var(--ocean);border:4px dotted var(--white);fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.stationery hr{border:0;border-top:1px solid #b6c9c4;margin:20px 0}
+.stationery .sample-label{background:#e4f2e9;border-left:4px solid #71b8ab;padding:9px 15px;margin-bottom:0}
+.held{margin-top:22px}
+.held strong{font-size:21px}
+#priority p:last-child strong,.plain-mail strong{color:inherit}
+.plain-mail{border-radius:0;margin-bottom:32px;font-size:16px;border-left:5px solid var(--gold)}
+#mail-services ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:24px 6%;margin:40px 0 0}
+#mail-services li{border-top:1px solid #8ebebf;padding-top:18px}
+#mail-services h3{font-size:clamp(20px,1.65vw,28px);margin:0 0 14px}
+#mail-services li:last-child{grid-column:1/-1}
+#report table{width:100%;border-collapse:collapse;margin:32px 0;text-align:left;background:var(--white)}
+#report th,#report td{padding:16px;border-bottom:1px solid #bbd8d5;vertical-align:top}
+#report thead{background:var(--ocean);color:white}
+#last-send{background:linear-gradient(145deg,#ffe6a1,#b3efed)}
+#email-review{scroll-margin-top:12px}
+@media(prefers-reduced-motion:no-preference){
+ .kiosk i{animation:delivery 1.7s .25s cubic-bezier(.3,.6,.4,1) both}
+ .slots button{transition:background .22s,transform .22s}
+ .slots button:hover{transform:translateY(-4px)}
+}
+@media(max-width:1000px){
+ .slots button{flex-direction:column;gap:6px;font-size:14px}
+ .counter article{grid-template-columns:37% 59%;gap:4%}
+}
+@media(max-width:760px){
+ #mail-day .wrap,.counter article,#mail-services ul{grid-template-columns:100%;gap:22px}
+ #mail-day{padding:calc(100px + var(--promo,0px)) 0 36px}
+ #mail-day nav{gap:0 6px;font-size:12px;margin-bottom:12px}
+ #mail-day h1{font-size:clamp(30px,8vw,43px)}
+ #mail-day .buttons{flex-direction:column;margin-top:14px}
+ #mail-day .button{width:100%}
+ .kiosk{max-width:355px}
+ .counter{padding:18px 14px 30px;margin-inline:0;border-radius:24px}
+ .slots{grid-template-columns:1fr 1fr;gap:12px 8px}
+ .slots button{padding:10px 2px;border-radius:16px;flex-direction:row;font-size:13px;gap:4px}
+ .slots button span{zoom:.72}
+ .counter article{margin-top:28px}
+ .routing h3{margin-bottom:12px}
+ .timing{margin-top:14px;padding-top:12px}
+ .stationery,.plain-mail{padding:18px}
+ #report table{table-layout:fixed}
+ #report td,#report th{overflow-wrap:anywhere;font-size:13px;padding:12px 6px}
+ #report th:first-child{width:28%}
+}
+#mail-day h1 mark{white-space:nowrap}
+@media(max-width:370px){#mail-day h1{font-size:8.4vw}}
