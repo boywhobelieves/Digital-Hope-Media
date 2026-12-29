@@ -1,0 +1,100 @@
+body[data-page=locations] .conversion :is(h1,h2,h3){text-wrap:balance}
+.conversion :is(article,section,#markets,summary,input,a,select,textarea){scroll-margin-block:22px 100px}
+#travel{color:#fff8e6;background:radial-gradient(ellipse at 77% 48%,#357c89,transparent 42%),linear-gradient(142deg,#163948,#205463 63%,#184051);padding:136px 0 68px}
+#travel .wrap{width:min(90%,1360px);display:grid;grid-template-columns:47% 51%;column-gap:2%;align-items:center}
+#travel :is(h1,h2,p){color:inherit}
+#travel .eyebrow{color:#9ce4e4;letter-spacing:.12em;font-weight:600}
+.travel-copy nav{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:12px}
+.travel-copy nav a{display:flex;align-items:center;min-height:44px}
+.travel-copy nav a:hover{text-decoration:underline}
+#travel h1{font-size:clamp(44px,4.6vw,74px);font-weight:700;line-height:1.12;letter-spacing:-.056em;max-width:11ch;margin:12px 0 22px}
+#travel h1 mark{color:var(--gold);background:none;white-space:nowrap}
+#travel p:not(.eyebrow){line-height:1.62;max-width:54ch;font-size:clamp(16px,1.22vw,19px)}
+#travel .buttons,#discuss-market .buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#travel .button,#discuss-market .button{font-size:15px;margin:0;padding-inline:22px}
+#travel .button-cream{background:var(--cream);color:#183e4a}
+#travel .button:hover{background:#9de4df;color:#153946}
+#travel :focus-visible{outline:3px solid #ffe591;outline-offset:4px}
+#markets{grid-column:1;border-top:1px solid #fff8e653;margin-top:36px;padding-top:30px}
+#markets h2{font-size:clamp(22px,1.7vw,28px);margin:0 0 10px}
+#markets p{font-size:16px;color:#ddf4f1}
+#markets nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+#markets a{display:flex;align-items:center;gap:11px;min-height:52px;line-height:1.35;font-size:clamp(14px,1.1vw,17px);font-weight:500;border-radius:15px;padding:10px 14px;background:#ffffff0f;border:1px solid #a6eae84d;transition:background .25s,color .25s}
+#markets img,.market-list h3 img{border-radius:4px;flex:none;box-shadow:0 1px 5px #132a3636}
+#markets svg{width:18px;height:18px;margin-left:auto;transform:rotate(45deg)}
+#markets a:is(:hover,:focus-visible,:active){background:#ffe49a;color:#153946}
+.flight{grid-column:2;grid-row:1/3;position:relative;aspect-ratio:620/590;isolation:isolate;align-self:center;pointer-events:none}
+.flight .cloud{position:absolute;height:auto;filter:drop-shadow(0 17px 16px #122d3f4f)}
+.flight .distant{width:30%;left:0;top:16%}
+.atlas-ball{position:absolute;inset:8% 12% auto;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 4px #b5f9ec,0 35px 65px #0e2d3a7a,0 0 92px #82eeed46}
+.atlas-ball>*{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.atlas-ball:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -18px -26px 48px #13395060,inset 8px 11px 24px #fff7c97a,inset -3px -3px 7px #6cd4d6}
+.flight .bank{width:49%;left:0;bottom:6%}
+.flight .near{width:41%;right:3%;bottom:10%}
+.flight .airway{position:absolute;inset:0;width:100%;height:auto;fill:none;stroke:none;overflow:visible}
+.trail{stroke:#ffcc55;stroke-width:4;filter:drop-shadow(0 2px 2px #9e5b1677)}
+.trail.faint{stroke-width:2;stroke-dasharray:5 10}
+.plane{filter:drop-shadow(-8px 10px 5px #56310066)}
+@media(prefers-reduced-motion:no-preference){
+ .plane{animation:arriving 1.7s cubic-bezier(.22,.72,.18,1) both}
+ @keyframes arriving{0%{transform:translate(-190px,-46px) rotate(18deg);opacity:0}25%{opacity:1}65%{transform:translate(-54px,-2px) rotate(6deg)}100%{transform:none}}
+}
+.market-list{padding-block:32px}
+.market-list article{display:grid;grid-template-columns:38% 54%;gap:8%;padding:clamp(42px,5vw,76px) 0;border-bottom:1px solid #24546635}
+.market-list article:last-child{border-bottom:0}
+.market-list article:target h3{background:#ffe89f}
+.market-list h3{display:flex;align-items:center;gap:12px;background:#d8f2ef;border-radius:50px;width:fit-content;padding:10px 18px;margin:0 0 20px;font:600 16px var(--body);letter-spacing:0}
+.market-list article:nth-child(even) h3{background:#fff0bf}
+.market-list article>div:first-child p{font:600 clamp(24px,2.05vw,32px)/1.3 var(--heading);letter-spacing:-.04em;color:#193f4b;text-wrap:balance}
+.market-list strong{font-weight:inherit}
+.market-list p:first-child{margin-top:0}
+.market-list .routes{display:flex;flex-wrap:wrap;gap:16px}
+#adapt .adapt-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:40px}
+.adapt-steps section{border-top:3px solid var(--gold);display:flex;flex-direction:column;align-items:flex-start}
+.adapt-steps .text-link{margin-top:auto}
+#time-zone{background:#d6f2f0}
+#market-choice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#discuss-market .field-pair{display:grid;grid-template-columns:1fr 1fr}
+#discuss-market .field-pair label:last-child{grid-column:1/-1}
+#discuss-market .text-link{display:inline-flex}
+body[data-page=locations]:has(.conversion :focus-visible) .sticky-actions{visibility:hidden}
+@media(max-width:1100px){
+ #travel .wrap{grid-template-columns:50% 48%}
+ #markets a{gap:8px;padding:10px}
+ #markets a svg{display:none}
+}
+@media(max-width:960px){
+ #travel{padding:104px 0 40px}
+ #travel .wrap,.conversion .split-view,#adapt .adapt-steps{grid-template-columns:100%;gap:20px}
+ .flight{grid-column:1;grid-row:auto;width:min(82%,450px);justify-self:center}
+ #travel h1{max-width:none;font-size:clamp(36px,6.1vw,54px)}
+ #travel p:not(.eyebrow){max-width:68ch}
+ #markets{margin-top:12px;padding-top:26px}
+ .market-list article{grid-template-columns:1fr;gap:6px}
+ #discuss-market .field-pair{grid-template-columns:1fr}
+}
+@media(max-width:570px){
+ #travel{padding:92px 0 20px}
+ #travel .wrap{width:calc(100% - 36px)}
+ .travel-copy nav{margin-bottom:6px}
+ #travel h1{font-size:clamp(34px,10.4vw,49px);max-width:11ch}
+ #travel .button{font-size:14px;gap:6px;padding:12px;min-height:48px}
+ #travel .buttons{gap:8px}
+ #markets a{font-size:14px;min-height:58px;border-radius:13px;padding:8px;gap:8px}
+ #markets img{width:26px;height:auto}
+ #markets nav{gap:8px}
+ .market-list{padding-block:6px}
+ .market-list article>div:first-child p{margin-bottom:10px}
+ .market-list .text-link{gap:8px;font-size:14px;white-space:normal}
+ .flight{width:min(88%,345px)}
+}
+@media(max-width:570px){
+ #travel .buttons a{font-size:clamp(13px,3.55vw,14px);padding:12px 10px}
+ #travel .buttons svg{width:16px;height:16px}
+}
+@media(max-width:960px) and (scripting:none){
+ #menu-toggle{display:none}
+ body[data-page=locations] .site-header{position:relative;inset:auto;flex-wrap:wrap;height:auto;border-radius:20px;padding:14px}
+ body[data-page=locations] #navigation{display:grid;position:static;order:5;height:auto;max-height:none;width:100%;box-shadow:none;padding:0}
+ #travel{padding-top:36px}
+}

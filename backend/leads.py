@@ -11,7 +11,7 @@ ENV=os.environ
 cfg=json.loads((Path(__file__).resolve().parents[1]/'conversion/settings.json').read_text())
 recipient=cfg['email']
 goals={'Search visibility','Website experience','Content and messaging','Conversions','Local visibility',"I'm not sure yet",''}
-pages={'services','conversion-rate-optimisation','branding-creative','website-design','email-marketing','content-marketing','google-ads','paid-advertising','home','seo','ai-seo','technical-seo','local-seo','ecommerce-seo','international-seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
+pages={'uae','canada','australia','uk','usa','india','locations','services','conversion-rate-optimisation','branding-creative','website-design','email-marketing','content-marketing','google-ads','paid-advertising','home','seo','ai-seo','technical-seo','local-seo','ecommerce-seo','international-seo','about-us','contact-us','free-marketing-audit','legal','thank-you','audit-thank-you'}
 def require(ok):
     if not ok: raise ValueError()
 
@@ -24,6 +24,14 @@ def validate(payload):
     limits={'name':90,'email':180,'website':500}
     limits.update({'notes':2500,'goal':80} if kind=='audit' else {'message':4000,'phone':30,'currency':3,'budget':50,'amount':20})
     cro = kind=='audit' and data.get('service')=='Conversion Rate Optimisation'
+    if kind=='contact' and 'target_market' in data:
+        limits.update(target_market=120, target_area=250)
+        if data.get('target_market')=='Canada':
+            limits.update(campaign_language=60)
+        if data.get('target_market')=='Australia':
+            limits.update(contact_hours=160)
+        if data.get('target_market')=='United Kingdom':
+            limits.update(business_type=60)
     if cro:
         limits.update(desired_action=500)
     branding = kind=='audit' and data.get('service')=='Branding & Creative Design'
@@ -76,6 +84,9 @@ def validate(payload):
         elif data.get('service') in ('SEO','AI SEO','Technical SEO','Local SEO','E-commerce SEO','Google Ads','Meta Ads','Email Marketing','Social Media Marketing'): clean['service']=data['service']
     else:
         require(clean.get('message'))
+        if 'target_market' in data:
+            countries=json.loads((Path(__file__).resolve().parents[1]/'conversion/locations.json').read_text())
+            require(clean.get('target_market') in {r['name'] for r in countries if not r['parent']} | {'Another market / still deciding'})
         choices=data.get('services')
         require(isinstance(choices,list) and 1<=len(choices)<=len(cfg['services']) and all(v in cfg['services'] or v in cfg['hubServices'] for v in choices))
         clean['services']=', '.join(dict.fromkeys(choices))

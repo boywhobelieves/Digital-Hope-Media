@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" aria-hidden="true"><defs>
+
+<filter id="uk-lift" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="-4" dy="9" stdDeviation="6" flood-color="#622e0c" flood-opacity=".25"/></filter>
+<filter id="uk-soft"><feGaussianBlur stdDeviation="12"/></filter>
+<linearGradient id="uk-mint" x2=".23" y2="1"><stop offset="0.0" stop-color="#c5fff5"/><stop offset="0.3333333333333333" stop-color="#78d4d2"/><stop offset="0.6666666666666666" stop-color="#46aaa9"/><stop offset="1.0" stop-color="#287877"/></linearGradient>
+<linearGradient id="uk-teal" x2=".23" y2="1"><stop offset="0.0" stop-color="#5ab6b5"/><stop offset="0.3333333333333333" stop-color="#286571"/><stop offset="0.6666666666666666" stop-color="#173e49"/><stop offset="1.0" stop-color="#0d313e"/></linearGradient>
+<linearGradient id="uk-cream" x2=".23" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.3333333333333333" stop-color="#fff6dd"/><stop offset="0.6666666666666666" stop-color="#f5d6a3"/><stop offset="1.0" stop-color="#d6a372"/></linearGradient>
+<linearGradient id="uk-sun" x2=".23" y2="1"><stop offset="0.0" stop-color="#fff6a1"/><stop offset="0.3333333333333333" stop-color="#ffd44d"/><stop offset="0.6666666666666666" stop-color="#ffb12e"/><stop offset="1.0" stop-color="#db6a16"/></linearGradient>
+<linearGradient id="uk-wood" x2=".23" y2="1"><stop offset="0.0" stop-color="#ffdd9e"/><stop offset="0.5" stop-color="#e69952"/><stop offset="1.0" stop-color="#b76636"/></linearGradient>
+<linearGradient id="uk-sky" x2=".23" y2="1"><stop offset="0.0" stop-color="#50cded"/><stop offset="0.5" stop-color="#beeefa"/><stop offset="1.0" stop-color="#fff9c6"/></linearGradient>
+<linearGradient id="uk-leaf" x2=".23" y2="1"><stop offset="0.0" stop-color="#c9ef8e"/><stop offset="0.5" stop-color="#62b598"/><stop offset="1.0" stop-color="#21756a"/></linearGradient>
+<linearGradient id="uk-page" x2=".23" y2="1"><stop offset="0.0" stop-color="#fffef5"/><stop offset="0.5" stop-color="#fffaf0"/><stop offset="1.0" stop-color="#fceace"/></linearGradient>
+<linearGradient id="uk-steel" x2=".23" y2="1"><stop offset="0.0" stop-color="#e2fcff"/><stop offset="0.5" stop-color="#81afae"/><stop offset="1.0" stop-color="#476d74"/></linearGradient>
+</defs>
+<defs><radialGradient id="uk-light"><stop stop-color="#fffcd8"/><stop offset=".55" stop-color="#ffe89d" stop-opacity=".72"/><stop offset="1" stop-color="#ffc54c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="uk-tin"><stop stop-color="#be6917"/><stop offset=".12" stop-color="#ffb020"/><stop offset=".35" stop-color="#ffdf65"/><stop offset=".7" stop-color="#ffc337"/><stop offset="1" stop-color="#da8219"/></linearGradient></defs>
+<style>@media(prefers-reduced-motion:no-preference){.curl{stroke-dasharray:1;animation:curl 1.45s ease-out both}@keyframes curl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}</style>
+<ellipse cx="350" cy="566" rx="302" ry="42" fill="#825824" opacity=".24" filter="url(#uk-soft)"/>
+<g transform="" filter="url(#uk-lift)">
+<rect x="47" y="472" width="626" height="109" rx="56" fill="url(#uk-teal)" />
+<rect x="46" y="454" width="628" height="106" rx="53" fill="url(#uk-cream)" />
+<rect x="45" y="442" width="630" height="92" rx="46" fill="url(#uk-page)" />
+<rect x="150" y="88" width="429" height="412" rx="24" fill="url(#uk-teal)" />
+<rect x="166" y="107" width="396" height="367" rx="12" fill="url(#uk-mint)" />
+<rect x="176" y="164" width="238" height="280" rx="12" fill="url(#uk-wood)" />
+<rect x="184" y="171" width="222" height="259" rx="9" fill="url(#uk-cream)" />
+<rect x="430" y="169" width="120" height="310" rx="7" fill="url(#uk-teal)" />
+<rect x="442" y="185" width="96" height="187" rx="5" fill="url(#uk-sky)" />
+<rect x="443" y="394" width="93" height="68" rx="5" fill="url(#uk-mint)" />
+<path d="M490 196V371" stroke="url(#uk-teal)" stroke-linecap="round" stroke-width="8" fill="none"/>
+<path d="M437 304H541" stroke="url(#uk-teal)" stroke-linecap="round" stroke-width="8" fill="none"/>
+<ellipse cx="452" cy="382" rx="10" ry="10" fill="url(#uk-sun)" />
+<rect x="200" y="232" width="192" height="200" rx="19" fill="url(#uk-light)" />
+<path d="M230 199v229M361 199v229" stroke="url(#uk-wood)" stroke-linecap="round" stroke-width="7" fill="none"/>
+<rect x="160" y="424" width="265" height="24" rx="10" fill="url(#uk-cream)" />
+<rect x="131" y="86" width="468" height="46" rx="17" fill="url(#uk-wood)" />
+<rect x="140" y="70" width="450" height="62" rx="17" fill="url(#uk-teal)" />
+<rect x="126" y="62" width="480" height="21" rx="10" fill="url(#uk-mint)" />
+<g transform="translate(166 134) scale(1)" filter="url(#uk-lift)">
+<path d="M0 0h45L24 64H-27Z" fill="url(#uk-mint)"/>
+<rect x="-27" y="53" width="50" height="32" rx="15" fill="url(#uk-mint)" />
+<path d="M44 0h45L74 64H23Z" fill="url(#uk-cream)"/>
+<rect x="23" y="53" width="50" height="32" rx="15" fill="url(#uk-cream)" />
+<path d="M88 0h45L124 64H73Z" fill="url(#uk-mint)"/>
+<rect x="73" y="53" width="50" height="32" rx="15" fill="url(#uk-mint)" />
+<path d="M132 0h45L174 64H123Z" fill="url(#uk-cream)"/>
+<rect x="123" y="53" width="50" height="32" rx="15" fill="url(#uk-cream)" />
+<path d="M176 0h45L224 64H173Z" fill="url(#uk-mint)"/>
+<rect x="173" y="53" width="50" height="32" rx="15" fill="url(#uk-mint)" />
+<path d="M220 0h45L274 64H223Z" fill="url(#uk-cream)"/>
+<rect x="223" y="53" width="50" height="32" rx="15" fill="url(#uk-cream)" />
+<path d="M264 0h45L324 64H273Z" fill="url(#uk-mint)"/>
+<rect x="273" y="53" width="50" height="32" rx="15" fill="url(#uk-mint)" />
+<path d="M308 0h45L374 64H323Z" fill="url(#uk-cream)"/>
+<rect x="323" y="53" width="50" height="32" rx="15" fill="url(#uk-cream)" />
+<path d="M352 0h45L424 64H373Z" fill="url(#uk-mint)"/>
+<rect x="373" y="53" width="50" height="32" rx="15" fill="url(#uk-mint)" />
+</g>
+<ellipse cx="366" cy="100" rx="63" ry="63" fill="url(#uk-sun)" />
+<ellipse cx="366" cy="99" rx="55" ry="55" fill="url(#uk-teal)" />
+<g transform="translate(366 100) scale(0.67)" filter="url(#uk-lift)">
+<rect x="-54" y="-55" width="108" height="112" rx="16" fill="url(#uk-tin)" />
+<ellipse cx="0" cy="49" rx="54" ry="10" fill="url(#uk-tin)" />
+<rect x="-56" y="-57" width="112" height="16" rx="7" fill="url(#uk-wood)" />
+<rect x="-57" y="-61" width="114" height="16" rx="7" fill="url(#uk-sun)" />
+<ellipse cx="0" cy="-57" rx="56" ry="10" fill="url(#uk-cream)" />
+<ellipse cx="0" cy="-57" rx="50" ry="8" fill="url(#uk-sun)" />
+<ellipse cx="0" cy="5" rx="35" ry="37" fill="url(#uk-wood)" />
+<ellipse cx="0" cy="3" rx="35" ry="37" fill="url(#uk-teal)" />
+<path d="M12 -23A27 27 0 1 0 23 17A24 24 0 0 1 12 -23" fill="url(#uk-sun)"/>
+<path d="M14 -12l3 7 7 3-7 2-3 8-3-8-6-2 6-3Z" fill="url(#uk-cream)"/>
+</g>
+<g transform="translate(296 357) scale(1.08)" filter="url(#uk-lift)">
+<rect x="-54" y="-55" width="108" height="112" rx="16" fill="url(#uk-tin)" />
+<ellipse cx="0" cy="49" rx="54" ry="10" fill="url(#uk-tin)" />
+<rect x="-56" y="-57" width="112" height="16" rx="7" fill="url(#uk-wood)" />
+<rect x="-57" y="-61" width="114" height="16" rx="7" fill="url(#uk-sun)" />
+<ellipse cx="0" cy="-57" rx="56" ry="10" fill="url(#uk-cream)" />
+<ellipse cx="0" cy="-57" rx="50" ry="8" fill="url(#uk-sun)" />
+<ellipse cx="0" cy="5" rx="35" ry="37" fill="url(#uk-wood)" />
+<ellipse cx="0" cy="3" rx="35" ry="37" fill="url(#uk-teal)" />
+<path d="M12 -23A27 27 0 1 0 23 17A24 24 0 0 1 12 -23" fill="url(#uk-sun)"/>
+<path d="M14 -12l3 7 7 3-7 2-3 8-3-8-6-2 6-3Z" fill="url(#uk-cream)"/>
+</g>
+<g transform="translate(164 502) scale(1.17)" filter="url(#uk-lift)">
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(-54)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(55)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(-25)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(21)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(0)"/>
+<rect x="-28" y="-34" width="56" height="47" rx="14" fill="url(#uk-wood)" />
+<rect x="-32" y="-34" width="64" height="14" rx="6" fill="url(#uk-sun)" />
+</g>
+<g transform="translate(573 498) scale(0.96)" filter="url(#uk-lift)">
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(-54)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(55)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(-25)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(21)"/>
+<ellipse cx="0" cy="-57" rx="14" ry="35" fill="url(#uk-leaf)" transform="rotate(0)"/>
+<rect x="-28" y="-34" width="56" height="47" rx="14" fill="url(#uk-wood)" />
+<rect x="-32" y="-34" width="64" height="14" rx="6" fill="url(#uk-sun)" />
+</g>
+<g transform="translate(472 511) scale(0.69)" filter="url(#uk-lift)">
+<rect x="-70" y="-40" width="140" height="94" rx="9" fill="url(#uk-cream)" />
+<rect x="-74" y="-46" width="148" height="25" rx="8" fill="url(#uk-page)" />
+<rect x="-10" y="-46" width="20" height="100" rx="2" fill="url(#uk-tin)" />
+<path d="M0-44C-80-48-32-106 0-44C40-110 68-50 0-44" stroke="url(#uk-sun)" stroke-linecap="round" stroke-width="11" fill="none"/>
+<rect x="19" y="-19" width="36" height="24" rx="4" fill="url(#uk-page)" transform="rotate(17)"/>
+<ellipse cx="25" cy="-12" rx="3" ry="3" fill="url(#uk-wood)" />
+</g>
+<rect x="97" y="215" width="12" height="296" rx="6" fill="url(#uk-teal)" />
+<rect x="87" y="447" width="32" height="74" rx="10" fill="url(#uk-teal)" />
+<rect x="76" y="168" width="54" height="77" rx="16" fill="url(#uk-teal)" />
+<rect x="83" y="175" width="40" height="62" rx="13" fill="url(#uk-sun)" />
+<path d="M66 175Q103 109 140 175Z" fill="url(#uk-teal)"/>
+<ellipse cx="103" cy="145" rx="10" ry="10" fill="url(#uk-sun)" />
+<ellipse cx="103" cy="205" rx="92" ry="93" fill="url(#uk-light)" />
+</g>
+<path class="curl" pathLength="1" d="M439 508C339 527 357 602 295 554S247 517 269 530S249 601 115 559" fill="none" stroke="url(#uk-sun)" stroke-width="15" stroke-linecap="round"/>
+</svg>

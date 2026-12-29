@@ -67,7 +67,6 @@
   const title = document.querySelector('#explore-title');
   const content = document.querySelector('#explore-copy');
   const questions = document.querySelectorAll('.questions details');
-  const steps = document.querySelectorAll('.timeline article');
   const topics = [[2,6],[3,4],[1,6],[0,6],[4,6],[0,1],[1,2]];
   document.querySelectorAll('.offers .text-link').forEach((button,index) => {
     if(button.matches('a[href]'))return;
@@ -78,31 +77,6 @@
         const item = questions[i].cloneNode(true);
         item.open = false;
         content.append(item);
-      }
-      preview.showModal();
-    };
-  });
-  document.querySelectorAll('.cities :is(button,a)').forEach(button => {
-    button.onclick = event => {
-      event.preventDefault();
-      title.textContent = button.classList.contains('city') ? button.textContent : document.querySelector('.places h2').textContent;
-      content.replaceChildren();
-      if (button.classList.contains('city')) {
-        content.append(document.querySelector('.local-copy p:last-child').cloneNode(true));
-        const list = document.createElement('ul');
-        for (const step of steps) {
-          const li = document.createElement('li');
-          li.textContent = step.querySelector('h3').textContent;
-          list.append(li);
-        }
-        content.append(list);
-      } else {
-        for (const city of document.querySelectorAll('.city')) {
-          const p = document.createElement('p');
-          p.textContent = city.textContent;
-          content.append(p);
-        }
-        content.append(document.querySelector('.local-copy p:nth-of-type(3)').cloneNode(true));
       }
       preview.showModal();
     };

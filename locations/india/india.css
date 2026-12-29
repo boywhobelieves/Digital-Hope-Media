@@ -1,0 +1,93 @@
+.conversion [hidden]{display:none!important}
+.conversion :is(h1,h2,h3){text-wrap:balance}
+.conversion :is(section,summary,a,button,input,textarea){scroll-margin-block:28px 104px}
+.india-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px}
+.india-links .button,.india-links .text-link{margin:0;font-size:15px;gap:10px}
+.india-links .button{padding-inline:22px}
+.india-links .text-link{white-space:normal;max-width:100%;height:auto}
+#design-school{padding:138px 0 75px;background:radial-gradient(ellipse at 76% 65%,#ffe8a9,transparent 34%),linear-gradient(165deg,#b5f0ec,#d5f3e8 47%,var(--cream) 90%)}
+#design-school .wrap{width:min(90%,1380px);grid-template-columns:46% 53%;gap:1%}
+#design-school nav{font-size:14px;color:var(--ocean);display:flex;align-items:center;gap:10px;margin-bottom:15px}
+#design-school nav a{min-height:44px;display:flex;align-items:center}
+#design-school nav a:hover{text-decoration:underline}
+#design-school h1{font-size:clamp(38px,3.9vw,62px);font-weight:700;letter-spacing:-.057em;line-height:1.19}
+#design-school h1+p+p{font-weight:600}
+#design-school h1 mark{background:linear-gradient(transparent 78%,var(--gold) 78% 93%,transparent 93%)}
+.studio-view{position:relative}
+.studio-view img{width:100%;height:auto;position:relative}
+.studio-view img:first-child{position:absolute;top:-4%;left:2%;width:23%;filter:drop-shadow(0 12px 10px #7245121c)}
+#conversations{padding-top:45px}
+#conversations strong{font-size:1.2em;color:var(--ocean)}
+#reach{background:linear-gradient(155deg,#194653,#215967);color:var(--cream)}
+#reach :is(h2,p,h3){color:inherit}
+#reach h2 mark{color:var(--gold);background:none}
+.lab-title{text-align:center;max-width:860px;margin:auto}
+.lab-title em{color:#abede6;font-size:16px}
+#reach [role=group]{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px auto 38px}
+#reach button{font:600 16px var(--body);color:var(--cream);background:transparent;border:1px solid #99ccc9;border-radius:32px;padding:12px 24px;min-height:48px;cursor:pointer;transition:background .25s,color .25s}
+#reach button:hover{background:#d4f5ed;color:#143948}
+#reach button[aria-pressed=true]{color:#143948;background:var(--gold);border-color:var(--gold)}
+#reach button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#reach [role=status]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.lab-layout{display:grid;grid-template-columns:47% 49%;gap:4%;align-items:center}
+.lesson{position:relative;background:radial-gradient(ellipse,#8ed8ca70,transparent 69%)}
+.school{display:block;width:100%;height:auto;fill:initial;stroke:none;overflow:visible}
+.school .roof{transform-origin:350px 140px;transform:translateY(-14px) scaleY(.87)}
+.school .week,.school .computer,.ticket{opacity:0}
+.school .week{transform:translateY(32px)}
+.school .computer{transform-origin:350px 364px;transform:scaleY(.03)}
+.ticket{position:absolute;top:46%;color:#193f4b;font:600 clamp(14px,1.35vw,21px) var(--body);border-radius:12px;background:#fff5dc;box-shadow:0 10px 22px #71391233;padding:2% 3%;border-left:8px solid #ffbf3d;rotate:-9deg;left:4%;transform:translateX(14%)}
+.ticket:last-child{left:auto;right:4%;top:54%;rotate:9deg;transform:translateX(-14%)}
+#reach[data-mode=region] :is(.ticket,.week),#reach[data-mode=online] .computer{opacity:1;transform:none}
+#reach[data-mode=city] .roof{transform:none}
+#reach .plans article{padding:clamp(22px,2.5vw,42px);border-radius:26px;background:#fffbf3;color:#193e49}
+.plans article+article{margin-top:18px}
+#reach[data-mode] article{margin:0}
+.plans article h3{margin-top:0}
+.plans blockquote{margin:18px 0;padding-left:18px;border-left:5px solid #f8c447;font-size:clamp(17px,1.34vw,21px);line-height:1.5}
+#reach .plans p{font-size:16px;line-height:1.62}
+.plans .measure{padding:16px 18px;border-radius:16px;background:#dbf3ee;margin-bottom:0}
+#reach[data-mode=region] .measure{background:#ffe9c8}
+#reach[data-mode=online] .measure{background:#ebe4f3}
+.phrases p{padding:20px 24px;background:#d6efeb;border-radius:20px 20px 20px 4px;width:fit-content}
+.phrases p+p{margin-left:auto;border-radius:20px 20px 4px;background:#ffe7ad}
+#spend table{width:100%;background:white;border-spacing:0;border-radius:20px;overflow:hidden;text-align:right;font-size:clamp(14px,1.2vw,17px)}
+#spend caption{text-align:left;padding-bottom:18px;font-style:italic}
+#spend :is(th,td){padding:16px clamp(6px,1vw,18px);border-bottom:1px solid #24556629}
+#spend th:first-child{width:48%;text-align:left}
+#spend thead{background:#225161;color:white}
+#spend tbody tr:last-child{background:#ffe39a}
+#india-services h2{max-width:26ch;margin-bottom:35px}
+#india-services section{display:grid;grid-template-columns:34% 60%;gap:6%;padding:32px 0;border-top:1px solid #20505b45}
+#india-services :is(h3,p):first-child{margin-top:0}
+#neighbourhoods{background:#dbf1ed}
+#working strong{color:var(--ocean)}
+#india-plan .field-pair{display:grid;grid-template-columns:1fr 1fr}
+#india-plan .field-pair label:last-child{grid-column:1/-1}
+body[data-page=india]:has(main :focus-visible) .sticky-actions{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .school :is(.roof,.computer,.week),.ticket{transition:opacity .28s,transform .58s cubic-bezier(.17,.73,.18,1)}
+ #reach[data-mode] article{animation:sheet-in .36s ease-out}
+ @keyframes sheet-in{from{opacity:.4;transform:translateY(6px)}}
+}
+@media(max-width:960px){
+ #design-school{padding:104px 0 35px}
+ #design-school .wrap,.conversion .split-view,.lab-layout,#india-services section{grid-template-columns:100%;gap:18px}
+ .studio-view,.lesson{width:min(100%,520px);justify-self:center}
+ #reach [role=group]{margin-bottom:10px}
+ #india-plan .field-pair{grid-template-columns:1fr}
+ #design-school h1{font-size:clamp(32px,6.25vw,49px)}
+}
+@media(max-width:600px){
+ #design-school{padding-top:90px}
+ #design-school nav{font-size:13px;margin-bottom:6px}
+ #design-school h1{font-size:clamp(29px,8.3vw,43px)}
+ .india-links{gap:8px 16px}
+ .india-links .button{padding-inline:15px;font-size:14px}
+ #reach [role=group]{gap:6px}
+ #reach button{padding:10px;font-size:14px}
+ .ticket{padding:2%;border-left-width:5px}
+ .ticket:last-child{top:57%}
+ .lab-layout{gap:10px}
+ #spend table{table-layout:fixed;overflow-wrap:anywhere}
+}

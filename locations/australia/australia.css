@@ -1,0 +1,98 @@
+.conversion [hidden]{display:none!important}
+.conversion :is(h1,h2,h3){text-wrap:balance}
+.conversion :is(section,summary,a,button,input,textarea){scroll-margin-block:28px 104px}
+.australia-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px}
+.australia-links .button,.australia-links .text-link{margin:0;font-size:15px;gap:10px}
+.australia-links .button{padding-inline:22px}
+.australia-links .text-link{white-space:normal;max-width:100%;height:auto}
+#verandah{padding:115px 0 55px;background:var(--cream)}
+#verandah .wrap{width:min(90%,1380px);grid-template-columns:46% 53%;gap:1%}
+#verandah nav{font-size:14px;color:var(--ocean);display:flex;align-items:center;gap:10px;margin-bottom:15px}
+#verandah nav a{min-height:44px;display:flex;align-items:center}
+#verandah nav a:hover{text-decoration:underline}
+#verandah h1{font-size:clamp(38px,4.15vw,68px);font-weight:700;letter-spacing:-.057em;line-height:1.19}
+#verandah .wrap>img{width:100%;height:auto}
+#verandah h1 mark{background:linear-gradient(transparent 79%,var(--gold) 79% 94%,transparent 94%);white-space:nowrap}
+#verandah h1+p{font-weight:600}
+#day-in-business{background:#dcf3ef}
+.day-lead,.day-book{display:grid;grid-template-columns:48% 48%;gap:4%;align-items:center}
+.day-lead em{display:block;margin-top:14px;font-size:15px}
+.day-lead p:last-child{font-weight:600}
+.day-book{margin-top:32px;align-items:start}
+.suburb{position:sticky;top:115px}
+.suburb svg{display:block;width:100%;height:auto;stroke:none}
+.au-van{transform-origin:240px 550px}
+.au-leaves{transform-origin:715px 250px}
+.au-ears{transform-origin:0 -52px}
+.au-cast{transform-origin:338px 554px}
+[data-hour=afternoon] :is(.au-day,.au-towel),[data-hour=evening] :is(.au-night,.au-lit){opacity:1}
+[data-hour=afternoon] .au-orb{transform:translate(188px,-102px)}
+[data-hour=afternoon] .au-van{transform:translate(5px,13px) scale(1.11)}
+[data-hour=afternoon] .au-cloud{transform:translate(45px,7px)}
+[data-hour=afternoon] .au-cast{transform:translate(-41px,0) scale(.8,.66)}
+[data-hour=afternoon] .au-leaves{transform:rotate(-4deg)}
+[data-hour=afternoon] .au-ears{transform:rotate(7deg)}
+[data-hour]:not([data-hour=morning]) .au-route{opacity:0;transform:translateY(18px)}
+[data-hour=evening] .au-shade{opacity:.57}
+[data-hour=evening] .au-orb{opacity:0;transform:translate(353px,170px)}
+[data-hour=evening] .au-cloud{opacity:.12;transform:translate(80px,15px)}
+[data-hour=evening] .au-van{transform:translateX(-27px)}
+[data-hour=evening] .au-pup{transform:translate(23px,-8px)}
+[data-hour=evening] .au-leaves{transform:rotate(2deg)}
+.diary{background:#fffdf7;padding:clamp(24px,2.5vw,42px);border-radius:26px;box-shadow:0 8px 0 #bfdfda,0 13px 32px #143e4512}
+.diary [role=group]{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px dashed #8cb2b5;padding-bottom:18px;margin-bottom:22px}
+.diary button{flex:1;min-width:max-content;color:var(--ocean);background:transparent;border:1px solid var(--ocean);border-radius:30px;font:600 16px var(--body);min-height:48px;cursor:pointer;padding:8px}
+.diary button:hover{background:#def5f3}
+.diary button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.diary button:focus-visible{outline:3px solid var(--ocean);outline-offset:3px}
+.diary [role=status]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.diary h3{font-size:clamp(19px,1.65vw,28px)}
+.diary blockquote{margin:18px 0;font-size:19px;color:var(--ocean)}
+.diary article p{font-size:16px;margin-top:12px}
+.diary article+article{margin-top:24px}
+.diary #evening p:nth-of-type(3){background:#e2f4f2;border-radius:16px 16px 16px 0;padding:16px}
+.diary details{margin-top:16px;border-block:1px solid #bddad5;padding:10px 0}
+.diary summary{cursor:pointer;color:var(--ocean);font-weight:600;line-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ .suburb svg g[class]{transition:opacity .88s ease,transform 1.15s cubic-bezier(.33,.02,.13,1)}
+ .suburb .au-lit{transition-delay:.22s}
+ .diary button{transition:background .25s}
+ [data-hour] .diary article{animation:open-note .35s ease-out}
+ @keyframes open-note{from{opacity:.45;transform:translateY(5px)}}
+}
+#after-hours table{width:100%;border-spacing:0;background:#e1f5f1;border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+#after-hours caption{text-align:left;padding-bottom:16px;font-size:15px}
+#after-hours :is(th,td){padding:15px 12px;text-align:right;border-bottom:1px solid #c2dedd}
+#after-hours th:first-child{text-align:left;width:43%}
+#after-hours thead{background:var(--ocean);color:white}
+#after-hours tbody tr:last-child{background:#ffeaa7;font-weight:600}
+#au-services h2{max-width:980px}
+.run-sheet{display:grid;grid-template-columns:1fr 1fr;gap:24px 50px;margin-top:28px}
+.run-sheet section{border-top:1px solid #d7cab2;padding:24px 0 10px}
+.run-sheet span{display:inline-block;border-radius:20px;background:var(--gold);font-weight:600;padding:5px 18px;margin-bottom:18px}
+.run-sheet h3{font-size:clamp(22px,2vw,32px)}
+#dispatch-time{background:var(--ocean);color:var(--cream)}
+#dispatch-time :is(h2,p,a){color:inherit}
+#dispatch-time :is(mark,strong){color:var(--gold);background:none}
+#dispatch-time .promises p{border-left:3px solid var(--gold);padding-left:17px}
+#working-remotely li{padding:8px 0}
+#working-remotely ul{margin:12px 0;padding-left:20px}
+@media(max-width:960px){
+ #verandah{padding:100px 0 24px}
+ #verandah .wrap,.conversion .split-view,.day-book,.day-lead,.run-sheet{grid-template-columns:100%;gap:18px}
+ #verandah .wrap>img,.suburb{width:min(100%,520px);justify-self:center;position:static}
+ #verandah h1{font-size:clamp(30px,8.5vw,54px)}
+ #australia-plan .field-pair{grid-template-columns:1fr}
+ .day-book{margin-top:12px;gap:10px}
+}
+@media(max-width:600px){
+ #verandah{padding-top:86px}
+ #verandah nav{font-size:13px;gap:6px;margin-bottom:6px}
+ .australia-links{gap:12px}
+ .australia-links .button{font-size:14px;padding-inline:15px}
+ .diary{padding:17px}
+ .diary button{font-size:14px;padding:6px;min-height:44px}
+ #after-hours table{font-size:14px;line-height:1.45;table-layout:fixed}
+ #after-hours :is(th,td){padding:12px 5px;overflow-wrap:anywhere}
+ #after-hours th:first-child{width:39%}
+}

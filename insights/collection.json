@@ -1,0 +1,59 @@
+{
+  "published": true,
+  "entries": [
+    {
+      "id": "search-intent",
+      "title": "Do these two searches need two different pages?",
+      "summary": "“Office coffee machines” and “office coffee machine rental” sound like close relatives. One word could change the entire job of the page.",
+      "category": "SEO & AI Search",
+      "tags": [
+        "SEO",
+        "search intent",
+        "keywords",
+        "content planning",
+        "landing pages"
+      ],
+      "featured": true,
+      "artwork": "breakfast.webp",
+      "status": "published",
+      "body": "Imagine you supply coffee machines to offices. You can sell a machine outright or rent one to a team that wants maintenance included.\n\nYour first instinct might be to build a page for every variation of the phrase. Before opening a blank document, put the two searches side by side.\n\n**Write the first question each visitor would ask.**\n\nSomeone searching for office coffee machines might ask, “Which model can handle 60 people arriving at nine?” A rental customer might start with, “What happens if it breaks on Monday morning?”\n\nThe first answer calls for a comparison of capacity, speed and price. The second calls for monthly costs, contract terms and a clear explanation of repairs.\n\n**Now look at the search results.**\n\nCheck both searches in the market you serve. Make a note of the pages that appear for each. Are they mostly product collections, rental plans or individual machines? Look for the same URLs appearing in both sets of results.\n\nOverlap is a clue. Your own offer matters too. If rental is simply a payment option on every product, a clear section on the product page might do the job.\n\n**Try the button test.**\n\nFinish each draft with the most useful action the visitor could take.\n\n- Compare machines for my team\n- Request a rental quote\n\nIf the page needs a different explanation, different evidence and a different next step, there’s a good reason to give it a separate address.\n\nIn this example, we’d keep a general comparison page and give the rental plan a page of its own. We’d link the two where a buyer is weighing up the cost of ownership.\n\n**Try it today**  \nTake two search phrases from your own site. Write one customer question and one button for each. If you’ve written almost the same thing twice, check whether your existing page could cover both."
+    },
+    {
+      "id": "cost-per-customer",
+      "title": "Which campaign deserves the next $600?",
+      "summary": "One campaign brought in twice as many enquiries. The other brought in twice as many customers. Here’s the calculation that changes the conversation.",
+      "category": "Paid Advertising",
+      "tags": [
+        "Google Ads",
+        "Meta Ads",
+        "lead quality",
+        "leads",
+        "enquiries",
+        "cost per lead",
+        "acquisition"
+      ],
+      "featured": false,
+      "artwork": "book.webp",
+      "status": "published",
+      "body": "Imagine two campaigns promoting the same service. Both ran for the same period, and the sales team has finished following up with both groups.\n\n| Illustrative figures in US dollars | Campaign A | Campaign B |\n| --- | ---: | ---: |\n| Ad spend | $600 | $600 |\n| Enquiries | 30 | 15 |\n| Cost per enquiry | $20 | $40 |\n| New paying customers | 2 | 4 |\n| Ad spend per new customer | $300 | $150 |\n\nIf you stop at the cost per enquiry, Campaign A gets the next $600.\n\nFollow the money one step further and the picture changes. Campaign B cost twice as much per enquiry, yet it took half the ad spend to bring in each paying customer.\n\n**Before moving the budget, check three things.**\n\n1. **Time.** Did both groups have enough time to buy? A lead that arrived yesterday has had fewer chances than one from last month.\n2. **Attribution.** Did both platforms claim the same sale? Where possible, count each new customer once using your sales records.\n3. **Value.** Did the customers buy comparable services? A one-off booking and a year-long contract can justify very different acquisition costs.\n\nWith only six customers, a single extra sale could change the decision. We’d keep testing before making a big shift.\n\n**Try it today**  \nChoose a group of enquiries old enough to have completed your usual sales cycle. Divide the ad spend that generated them by the number of new paying customers in that group. Label the result “ad spend per new customer” so it’s clear what costs you included.\n\nIf the number of customers is zero, record that directly. There’s no cost-per-customer figure to calculate yet."
+    },
+    {
+      "id": "booking-page",
+      "title": "Before you shorten the form, answer the question",
+      "summary": "An evening class has plenty of visitors and very few bookings. The clue might be sitting in the receptionist’s inbox.",
+      "category": "Conversion Rate Optimisation",
+      "tags": [
+        "CRO",
+        "booking form",
+        "landing page",
+        "mobile",
+        "bookings",
+        "conversion rates"
+      ],
+      "featured": false,
+      "artwork": "clock.webp",
+      "status": "published",
+      "body": "Imagine the first line of every other enquiry reads, “Can I get there after work?”\n\nThe course page says “Evening classes available”. The booking form asks for a name, email address and phone number. Only after submitting it does the visitor see that the class starts at 5.30 pm.\n\nRemoving the phone field makes the form shorter. It still leaves a commuter guessing.\n\n**Move one answer to the point of decision.**\n\nTry placing the details directly above the form.\n\n> Tuesdays, 5.30–7 pm. Doors open at 5.15 pm. Need a later start? See the 7.30 pm group.\n\nNow someone can choose a session before sharing their details.\n\n**Decide what a useful result looks like.**\n\nYou might receive fewer forms because people who can’t make either class have their answer. If more students turn up, that could be a good trade.\n\nTrack visits to the page, completed bookings and attendance for each session. Check whether the same number of seats was available. A fully booked class can make a perfectly good page look like it has stopped working.\n\n**Try it today**  \nRead the last ten questions your team received before a booking. Pick the one that comes up most often. Open the page on your phone and see whether you can find the answer before the first form field."
+    }
+  ]
+}

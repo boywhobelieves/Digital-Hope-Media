@@ -1,0 +1,98 @@
+.conversion [hidden]{display:none!important}
+.conversion :is(h1,h2,h3){text-wrap:balance}
+.conversion :is(section,summary,a,button,input,textarea){scroll-margin-block:28px 104px}
+.canada-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px}
+.canada-links .button,.canada-links .text-link{margin:0;font-size:15px;gap:10px}
+.canada-links .button{padding-inline:22px}
+.canada-links .text-link{white-space:normal;max-width:100%;height:auto}
+#trailhead{padding:115px 0 55px;background:linear-gradient(135deg,#fff8e9 28%,#d8f5f3 80%)}
+#trailhead .wrap{width:min(90%,1380px);grid-template-columns:51% 48%;gap:1%}
+#trailhead nav{font-size:14px;color:var(--ocean);display:flex;align-items:center;gap:10px;margin-bottom:15px}
+#trailhead nav a{min-height:44px;display:flex;align-items:center}
+#trailhead nav a:hover{text-decoration:underline}
+#trailhead h1{font-size:clamp(38px,3.65vw,62px);font-weight:700;letter-spacing:-.057em;line-height:1.19}
+#trailhead .wrap>img{width:100%;height:auto}
+#trailhead h1 mark{background:linear-gradient(transparent 78%,var(--gold) 78% 94%,transparent 94%);display:block;width:fit-content}
+.ca-voices{margin:24px 0;border-left:4px solid var(--gold);padding-left:17px}
+.ca-voices p{margin:8px 0;font-size:16px}
+.ca-voices strong{display:inline-block;min-width:86px;color:var(--ocean)}
+.ca-voices+p{font-weight:600}
+#pickup-demo{background:linear-gradient(#fffdf8,#eef9f6);padding-block:clamp(48px,6vw,90px)}
+.shop-intro{max-width:880px;margin:auto;text-align:center}
+.shop-intro em{display:block;margin:16px 0;color:var(--ocean);font-size:16px}
+.shop-intro p+p{margin-top:4px}
+.shop-tools,.shop-tools [role=group]{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.shop-tools{margin:32px 0 12px;padding-block:16px;border-block:1px solid #a7c7c4;gap:14px}
+.shop-tools button{font:600 16px var(--body);color:var(--ocean);background:transparent;border:1px solid var(--ocean);border-radius:28px;cursor:pointer;min-height:46px;padding:9px 20px}
+.shop-tools button:hover{background:#ddf4ef}
+.shop-tools button:focus-visible{outline:3px solid var(--ocean);outline-offset:3px}
+.steps [aria-pressed=true]{color:#fff;background:var(--ocean)}
+.languages [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.languages span{font-weight:500;margin-right:7px}
+#pickup-demo [role=status]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.outfitter{display:grid;grid-template-columns:53% 44%;gap:3%;align-items:center}
+.storefront{position:relative}
+.storefront svg{width:100%;height:auto;display:block;stroke:none}
+.storefront .receipt{opacity:0;transform:translateY(-30px)}
+[data-stage=pickup] .receipt{opacity:1;transform:none}
+[data-stage]:not([data-stage=search]) .pair{transform:translate(var(--shift),41px)}
+[data-stage]:not([data-stage=search]) .lit-windows{opacity:.21}
+.order-notes{min-width:0}
+.order-notes article{padding:clamp(20px,2.25vw,34px);border-radius:22px;background:#fffdf8;box-shadow:0 10px 36px #17394910}
+.order-notes article+article{margin-top:20px}
+.order-notes h3{font-size:clamp(20px,1.6vw,27px)}
+.order-notes blockquote{margin:18px 0;background:#ddf5ef;border-radius:14px;padding:18px;font-size:17px;line-height:1.65}
+.order-notes blockquote strong{display:inline-block;color:var(--ocean);margin-bottom:6px}
+.order-notes blockquote[lang=fr-CA]{background:#fff0bf}
+.order-notes p{font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ .storefront .pair{transition:transform .65s cubic-bezier(.18,.75,.24,1) var(--delay)}
+ .storefront .lit-windows{transition:opacity .55s}
+ .storefront .receipt{transition:transform .45s ease-out,opacity .35s}
+ [data-stage=pickup] .receipt{transition-delay:.5s}
+ .shop-tools button{transition:background .2s,color .2s}
+ [data-stage] blockquote{animation:read-slip .28s ease-out}
+ @keyframes read-slip{from{opacity:.45;transform:translateY(5px)}}
+}
+#ca-services h2{max-width:1000px}
+.trail-list{margin-top:42px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.trail-list section{grid-column:span 3;background:#d8f2ed;padding:clamp(22px,2.3vw,40px);border-radius:24px;display:flex;flex-direction:column}
+.trail-list section:nth-child(2){background:#ffedbb}
+.trail-list section:nth-child(n+3){grid-column:span 2;background:#eee7f2}
+.trail-list section:nth-child(4){background:#e1eedf}
+.trail-list section:last-child{background:#ffe4cf}
+.trail-list h3{font-size:clamp(22px,1.65vw,28px)}
+.trail-list .canada-links{margin-top:auto;padding-top:18px}
+#sold-out{background:var(--ocean);color:var(--cream)}
+#sold-out :is(h2,p){color:inherit}
+#sold-out :is(mark,strong){color:var(--gold);background:none}
+#sold-out ul{padding:0;margin:0;list-style:none}
+#sold-out li{padding:16px 0;border-bottom:1px solid #ffffff55}
+#outcomes{background:#e2f5f0}
+#outcomes table{width:100%;margin:25px 0;border-spacing:0;overflow:hidden;border-radius:17px;text-align:left;background:#fffdf7}
+#outcomes :is(td,th){padding:16px;border-bottom:1px solid #b9d9d5;vertical-align:top}
+#outcomes thead{background:var(--ocean);color:white}
+#outcomes p{max-width:850px}
+@media(max-width:960px){
+ #trailhead{padding:98px 0 22px}
+ #trailhead .wrap,.conversion .split-view,.outfitter,.trail-list{grid-template-columns:100%;gap:16px}
+ #trailhead .wrap>img,.storefront{width:min(100%,490px);justify-self:center}
+ #trailhead h1{font-size:clamp(26px,7vw,48px)}
+ #canada-plan .field-pair{grid-template-columns:1fr}
+ .trail-list section:nth-child(n){grid-column:1}
+ .shop-tools{flex-direction:column}
+ .order-notes{width:min(100%,650px);justify-self:center}
+}
+@media(max-width:600px){
+ #trailhead{padding-top:86px}
+ #trailhead nav{font-size:13px;gap:6px;margin-bottom:6px}
+ .canada-links{gap:12px}
+ .canada-links .button{font-size:14px;padding-inline:15px}
+ .shop-tools{margin:18px 0 4px;gap:10px}
+ .shop-tools [role=group]{gap:5px;justify-content:center}
+ .shop-tools button{font-size:14px;min-height:44px;padding:7px 10px}
+ .languages span{font-size:14px;margin-right:2px}
+ .outfitter{gap:3px}
+ #outcomes table{table-layout:fixed;font-size:14px;line-height:1.5}
+ #outcomes :is(td,th){padding:12px 6px;overflow-wrap:anywhere}
+}

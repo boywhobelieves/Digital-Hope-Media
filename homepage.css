@@ -772,3 +772,19 @@ footer:before {white-space:nowrap;font-size:26vw}
 @media(max-width:960px){
   .foot-grid span.country {padding:8px 0}
 }
+
+/* Locations is a destination. Only the adjacent chevron opens the country list. */
+.market-menu{display:flex;align-items:center;position:relative;margin-right:-12px}
+.market-menu>a{display:flex;align-items:center;min-height:44px}
+.market-menu>a:hover,.cities .city a{text-decoration:underline;text-underline-offset:5px}
+.market-menu .dropdown{position:static}
+.market-menu .dropdown>summary{width:44px;justify-content:center;border-radius:50%}
+.market-menu .dropdown>summary::after{display:none}
+.market-menu summary:hover,.market-menu details[open]>summary{background:#d7f4ef}
+.cities .city a{flex:none;font-size:14px;color:var(--ocean);display:flex;align-items:center;min-height:44px}
+@media(max-width:960px){
+ #navigation .market-menu{margin:0;display:grid;grid-template-columns:1fr 44px}
+ .market-menu .dropdown{display:contents}
+ .market-menu .choices{grid-column:1/-1}
+}
+@media(max-width:420px){.cities .city{flex-wrap:wrap;gap:0}}

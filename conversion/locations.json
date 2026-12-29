@@ -6,11 +6,19 @@
     "parent": null,
     "navigation": true,
     "url": "/locations/usa/",
-    "published": false,
+    "published": true,
     "indexable": true,
     "sitemap": true,
     "related": [],
-    "seo": {}
+    "seo": {
+      "title": "Digital Marketing Services for US Businesses | Digital Hope Media",
+      "description": "Reach customers in the US with local SEO, Google Ads and landing pages built around qualified leads. Work remotely with Digital Hope Media in India."
+    },
+    "section": "united-states",
+    "centre": [
+      -98,
+      38
+    ]
   },
   {
     "slug": "uk",
@@ -19,11 +27,19 @@
     "parent": null,
     "navigation": true,
     "url": "/locations/uk/",
-    "published": false,
+    "published": true,
     "indexable": true,
     "sitemap": true,
     "related": [],
-    "seo": {}
+    "seo": {
+      "title": "Digital Marketing Services for UK Businesses | Digital Hope Media",
+      "description": "Reach local shoppers, online customers and trade buyers with SEO, Google Ads and email marketing for UK retailers, e-commerce brands and wholesalers."
+    },
+    "section": "united-kingdom",
+    "centre": [
+      -3,
+      54
+    ]
   },
   {
     "slug": "australia",
@@ -32,11 +48,19 @@
     "parent": null,
     "navigation": true,
     "url": "/locations/australia/",
-    "published": false,
+    "published": true,
     "indexable": true,
     "sitemap": true,
     "related": [],
-    "seo": {}
+    "seo": {
+      "title": "Digital Marketing Services for Australian Businesses | Digital Hope Media",
+      "description": "Turn local searches and after-hours enquiries into bookings. Explore SEO, Google Ads and follow-up strategies for Australian service businesses and online brands."
+    },
+    "section": "australia",
+    "centre": [
+      134,
+      -26
+    ]
   },
   {
     "slug": "canada",
@@ -45,11 +69,19 @@
     "parent": null,
     "navigation": true,
     "url": "/locations/canada/",
-    "published": false,
+    "published": true,
     "indexable": true,
     "sitemap": true,
     "related": [],
-    "seo": {}
+    "seo": {
+      "title": "Digital Marketing Services for Canadian Businesses | Digital Hope Media",
+      "description": "Plan Canadian SEO, paid ads and seasonal campaigns around local demand. See how English and French customer journeys work from search to store pickup."
+    },
+    "section": "canada",
+    "centre": [
+      -106,
+      56
+    ]
   },
   {
     "slug": "uae",
@@ -58,11 +90,19 @@
     "parent": null,
     "navigation": true,
     "url": "/locations/uae/",
-    "published": false,
+    "published": true,
     "indexable": true,
     "sitemap": true,
     "related": [],
-    "seo": {}
+    "seo": {
+      "title": "Digital Marketing Services for UAE Businesses | Digital Hope Media",
+      "description": "Connect local SEO, Google Ads and Meta campaigns with WhatsApp enquiries. Explore digital marketing for UAE hospitality, retail and B2B businesses."
+    },
+    "section": "united-arab-emirates",
+    "centre": [
+      54,
+      24
+    ]
   },
   {
     "slug": "india",
@@ -71,11 +111,19 @@
     "parent": null,
     "navigation": true,
     "url": "/locations/india/",
-    "published": false,
+    "published": true,
     "indexable": true,
     "sitemap": true,
     "related": [],
-    "seo": {}
+    "seo": {
+      "title": "Local & Pan-India Digital Marketing | Digital Hope Media",
+      "description": "Should you advertise in one city, across a region or throughout India? Explore local SEO, paid ads and lead generation plans built around where you can sell."
+    },
+    "section": "india",
+    "centre": [
+      79,
+      22
+    ]
   },
   {
     "slug": "rohtak",

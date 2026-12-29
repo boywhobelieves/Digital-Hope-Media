@@ -146,6 +146,15 @@ def render(slug,title,desc,body,visual,*,service=None):
         html=re.sub(r'<link rel="stylesheet" href="(\.\./)+fonts.css">','',html).replace('assets/digital-hope-media.svg">','assets/digital-hope-media.svg?v=2">')
         html=html.replace('</head>',service['head']+'</head>').replace('</body>',service['scripts']+'</body>')
         html=html.replace(site+'assets/dhm-art-'+str(visual)+'.webp',urljoin(url,service['cover']))
+    if service and service['key']=='canada':
+        html=html.replace('lang="en-IN"','lang="en-CA"')
+    if service and service['key']=='australia':
+        html=html.replace('lang="en-IN"','lang="en-AU"')
+    if service and service['key'] in ('uk','uae','insights'):
+        html=html.replace('lang="en-IN"','lang="en-GB"')
+    if service and service['key']=='usa':
+        html=html.replace('lang="en-IN"','lang="en-US"')
+        html=re.sub(r'(?<=>)([^<>]+)(?=<)',lambda m:m[0].replace('Optimisation','Optimization').replace('enquiry','inquiry').replace('enquiries','inquiries'),html)
     if not (paid_preview and slug == 'contact-us'):
         (path/'index.html').write_text(html)
 
@@ -266,3 +275,21 @@ build_ai(root, cfg, render, portrait, arrow, diagonal)
 
 from overview import build_overview
 build_overview(root,cfg,render,form,call,arrow)
+
+from uae import build_uae
+build_uae(root,cfg,render,form,call,arrow)
+from canada import build_canada
+build_canada(root,cfg,render,form,call,arrow)
+from australia import build_australia
+build_australia(root,cfg,render,form,call,arrow)
+from uk import build_uk
+build_uk(root,cfg,render,form,call,arrow)
+from usa import build_usa
+build_usa(root,cfg,render,form,call,arrow)
+from india import build_india
+build_india(root,cfg,render,form,call,arrow)
+from markets import build_markets
+build_markets(root,cfg,render,form,call,arrow)
+
+from insights import build_insights
+build_insights(root, cfg, render, call, arrow)

@@ -19,19 +19,28 @@ def locations(root):
             raise ValueError(f'Unknown related location for {url}')
         if row['published'] and not (root / url.lstrip('/') / 'index.html').is_file():
             raise ValueError(f'Missing location page at {url}')
+    sections = [r['section'] for r in rows if not r['parent']]
+    if len(sections)!=len(set(sections)) or not all(re.fullmatch('[a-z-]+', k) for k in sections):
+        raise ValueError('Invalid or duplicate country fragment')
     return rows
+
+
+def destination(row):
+    # A built draft can participate in local navigation without entering the sitemap.
+    return row['url'] if row['published'] or row.get('preview') else '/locations/#'+row['section']
+
+
+def flag(row):
+    code = row['code'].lower()
+    return 'gb' if code == 'uk' else code
 
 
 def navigation(home, rows):
     def entry(row, header):
         name = escape(row['name'])
         if header:
-            code = row['code'].lower()
-            flag = 'gb' if code == 'uk' else code
-            name = f'<img class="country-flag" src="assets/flags/{escape(flag)}.svg" alt="" width="32" height="24">{name}'
-        if row['published']:
-            return f'<a class="country" href="{row["url"][1:]}">{name}</a>'
-        return f'<span class="country">{name}</span>'
+            name = f'<img class="country-flag" src="assets/flags/{flag(row)}.svg" alt="" width="32" height="24">{name}'
+        return f'<a class="country" href="{destination(row)[1:]}">{name}</a>'
 
     start, end = '<!-- countries -->', '<!-- /countries -->'
     regions = home.split(start)

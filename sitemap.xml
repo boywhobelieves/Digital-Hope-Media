@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://digitalhopemedia.in/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/</loc></url>
   <url><loc>https://digitalhopemedia.in/services/</loc></url>
   <url><loc>https://digitalhopemedia.in/services/conversion-rate-optimisation/</loc></url>
   <url><loc>https://digitalhopemedia.in/services/seo/</loc></url>
@@ -25,4 +26,11 @@
   <url><loc>https://digitalhopemedia.in/cookie-policy/</loc></url>
   <url><loc>https://digitalhopemedia.in/cancellation-refund-policy/</loc></url>
   <url><loc>https://digitalhopemedia.in/disclaimer/</loc></url>
+  <url><loc>https://digitalhopemedia.in/insights/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/usa/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/uk/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/australia/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/canada/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/uae/</loc></url>
+  <url><loc>https://digitalhopemedia.in/locations/india/</loc></url>
 </urlset>

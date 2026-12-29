@@ -1,4 +1,5 @@
 """Run python legal/build.py with Pandoc installed. Dates are set manually on approval."""
+import json
 from pathlib import Path
 from html import escape
 import re
@@ -44,7 +45,7 @@ def shared(start, end):
 header = shared('<svg class="svg-defs"', '<main')
 footer = shared('<footer>', '<dialog')
 nav = script.split('// Local previews')[0]
-sitemap = [base,base+'services/',base+'services/conversion-rate-optimisation/',base+'services/seo/',base+'services/seo/technical-seo/',base+'services/seo/local-seo/',base+'services/seo/ecommerce-seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/social-media/',base+'services/content-marketing/',base+'services/email-marketing/',base+'services/website-design/',base+'services/branding-creative/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
+sitemap = [base,base+"locations/",base+'services/',base+'services/conversion-rate-optimisation/',base+'services/seo/',base+'services/seo/technical-seo/',base+'services/seo/local-seo/',base+'services/seo/ecommerce-seo/',base+'services/seo/international-seo/',base+'services/ai-seo/',base+'services/social-media/',base+'services/content-marketing/',base+'services/email-marketing/',base+'services/website-design/',base+'services/branding-creative/',base+'services/paid-advertising/',base+'services/paid-advertising/google-ads/',base+'services/paid-advertising/meta-ads/',base+'about-us/',base+'contact-us/',base+'free-marketing-audit/']
 for slug,(label,lead,description) in pages.items():
     canonical = base+slug+'/'
     title = titles[slug]
@@ -107,6 +108,8 @@ for slug,(label,lead,description) in pages.items():
 '''
     (root/slug).mkdir(exist_ok=True)
     (root/slug/'index.html').write_text(page)
+if json.loads((root/'insights/collection.json').read_text())['published']:
+    sitemap.append(base+'insights/')
 sitemap.extend(base.rstrip('/') + row['url'] for row in locations(root)
                if row['published'] and row['indexable'] and row['sitemap'])
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{url}</loc></url>\n' for url in sitemap)+'</urlset>\n')

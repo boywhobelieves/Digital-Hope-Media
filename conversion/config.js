@@ -30,6 +30,13 @@ window.DHM = {
   },
   "messages": {
     "services": "Hi Digital Hope Media! I'd like help choosing the right marketing services.",
+    "uae": "Hi Digital Hope Media! I'd like to discuss a UAE marketing campaign.",
+    "canada": "Hi Digital Hope Media! I'd like to discuss a marketing campaign in Canada.",
+    "australia": "Hi Digital Hope Media! I'd like to discuss an Australian marketing campaign.",
+    "uk": "Hi Digital Hope Media! I'd like to discuss a UK marketing campaign.",
+    "usa": "Hi Digital Hope Media! I'd like to discuss a US marketing campaign.",
+    "india": "Hi Digital Hope Media! I'd like to discuss a marketing campaign in India.",
+    "locations": "Hi Digital Hope Media! I'd like to discuss marketing in a new location.",
     "home": "Hi Digital Hope Media! I came across your website and would love to discuss how you can help my business grow.",
     "about-us": "Hi Digital Hope Media! I came across your website and would love to discuss a project.",
     "seo": "Hi Digital Hope Media! I came across your SEO services page and would love to discuss how we can improve my website's search visibility.",

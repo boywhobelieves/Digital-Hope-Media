@@ -32,6 +32,13 @@
   const brandLink = $('#navigation [data-route="/services/branding-creative/"]');
   if(brandLink?.hash) brandLink.href=url('services/branding-creative/');
   const branding = page==='branding-creative';
+  const india = page==='india';
+  const usa = page==='usa';
+  const uk = page==='uk';
+  const australia = page==='australia';
+  const canada = page==='canada';
+  const uae = page==='uae';
+  const markets = page==='locations' || india || usa || uk || australia || canada || uae;
   const hub = page==='services';
   for(const link of document.querySelectorAll('a[data-route="/services/"]')){
     if(link.hash==='#services') link.href=url('services/');
@@ -42,7 +49,7 @@
     const link=document.createElement('a');
     link.dataset.route='/services/conversion-rate-optimisation/';
     link.href=url('services/conversion-rate-optimisation/');
-    link.textContent='Conversion Rate Optimisation';
+    link.textContent=usa?'Conversion Rate Optimization':'Conversion Rate Optimisation';
     websiteLink.after(link);
   }
   const editorial = cro || branding || webDesign || mail || content || social;
@@ -174,7 +181,7 @@
     $('header').before(bar);
     if(service)document.documentElement.style.removeProperty('--promo');
   }
-  if (hub || promo || page==='free-marketing-audit') {
+  if (markets || hub || promo || page==='free-marketing-audit') {
     insert(`<a class="wa-float" ${link} aria-label="Chat on WhatsApp">${waIcon}<span>Have a quick question?<br>We're just a message away.</span></a>
     <nav class="sticky-actions" hidden aria-label="Quick contact">${book}<a ${link}>${waIcon}WhatsApp</a></nav>`);
   }
@@ -369,7 +376,7 @@
     const pressZone=editorial ? $(cro?'#booking-lab':branding?'#brand-studio':webDesign?'#design-studio':mail?'#post-office':content?'#publishing-studio':'#content-studio').getBoundingClientRect() : metaAds ? $('#creative-studio').getBoundingClientRect() : googleAds && $('.press-game').getBoundingClientRect();
     const choosingSearch=pressZone && pressZone.top<innerHeight && pressZone.bottom>0;
     if(invite && choosingSearch)invite.hidden=true;
-    const exploring=hub && ['#start-here','#discuss-project'].some(id=>{
+    const exploring=(hub || markets) && (uae ? ['#table-demo','#uae-plan'] : canada ? ['#pickup-demo','#canada-plan'] : australia ? ['#day-in-business','#australia-plan'] : uk ? ['#biscuit-tin','#uk-plan'] : usa ? ['#estimate-desk','#us-plan'] : india ? ['#reach','#india-plan'] : markets ? ['#markets','#discuss-market'] : ['#start-here','#discuss-project']).some(id=>{
       const box=$(id).getBoundingClientRect();
       return box.top<innerHeight && box.bottom>0;
     });
@@ -463,7 +470,7 @@
       };
     }
     const interest=new URLSearchParams(location.search).get('service');
-    if(kind==='contact' && !hub && Object.hasOwn(serviceNames,interest)){
+    if(kind==='contact' && !hub && !markets && Object.hasOwn(serviceNames,interest)){
       const first=[...form.querySelectorAll('[name=services]')].find(
         input=>input.value.startsWith(serviceNames[interest]) ||
           (interest==='ai-seo' && input.value.startsWith('AI Search')) ||
@@ -532,7 +539,7 @@
       if(emailDraft){
         if(data.fax)return;
         if(!data.budget && !data.amount)delete data.currency;
-        const subject=cro?'CRO — Free conversion review':branding?'Branding — Free review':webDesign?'Website design — Free review':mail?'Email marketing — Free review':content?'Content marketing — Free review':social?'Social media — Free review':metaAds?'Meta Ads — Free campaign review':googleAds?'Google Ads — Free review':paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':'Website enquiry';
+        const subject=cro?'CRO — Free conversion review':branding?'Branding — Free review':webDesign?'Website design — Free review':mail?'Email marketing — Free review':content?'Content marketing — Free review':social?'Social media — Free review':metaAds?'Meta Ads — Free campaign review':googleAds?'Google Ads — Free review':paid?'Paid Advertising — Free campaign review':international?'International SEO — Free market review':shop?'E-commerce SEO — Free store review':localSEO?'Local SEO — Free local visibility review':technical?'Technical SEO Services — Website review request':ai?'AI SEO page — Free marketing audit request':seo?'SEO service page — Free audit request':kind==='audit'?'Free marketing audit request':usa?'Website inquiry':'Website enquiry';
         const body=Object.entries(data).filter(([key,value])=>key!=='fax' && value)
           .map(([key,value])=>key[0].toUpperCase()+key.slice(1).replaceAll('_',' ')+': '+value).join('\r\n');
         const draft='mailto:'+cfg.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
