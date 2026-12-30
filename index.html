@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="conversion/site.css">
 <link rel="stylesheet" href="storefront.css">
 <link rel="stylesheet" href="home-editorial.css">
+<link rel="stylesheet" href="service-stack.css">
 </head>
 <body data-page="home">
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -135,40 +136,98 @@
 <section class="band catalogue" id="services"><div class="container">
 <div class="lead"><h2 class="eyebrow"><span class="chapter" aria-hidden="true">02</span>Digital Marketing Services in India</h2><strong class="display">A little imagination. <span>A whole lot of <mark>know-how.</mark></span></strong>
 <p>Getting discovered is one thing. Getting chosen is another. From search engines to social feeds, we bring together the services your brand needs to do both.</p></div>
-<div class="rail-controls">
-  <button class="icon-button" id="previous-service" aria-label="Previous service" aria-controls="service-list"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-  <span id="service-count" role="status"></span>
-  <button class="icon-button" id="next-service" aria-label="Next service" aria-controls="service-list"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-</div>
-<div class="offers" id="service-list" tabindex="0" role="region" aria-label="Marketing services" aria-roledescription="carousel">
-<article id="seo" tabindex="-1">
-<h3>SEO Services</h3><strong>Hide and seek is fun. Unless you’re the brand.</strong>
-<p>We find out what your customers search for, fix the issues that make your website hard to find and create content that answers their questions.</p>
-<a href="services/seo/" class="text-link" data-route="/services/seo/">Explore SEO Services<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article id="ai-seo" tabindex="-1">
-<h3>AI SEO, AEO &amp; GEO</h3><strong>The way people search has changed. Has your brand?</strong>
-<p>People ask ChatGPT and Gemini for advice, comparisons and recommendations. We help make your expertise easier to find and reference through answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
-<a href="services/ai-seo/" class="text-link" data-route="/services/ai-seo/">Explore AI Search Optimisation<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article id="paid-advertising" tabindex="-1">
-<h3>Performance Marketing</h3><strong>Give every click a purpose.</strong>
-<p>Whether you want more enquiries, bookings or purchases, we build Google and Meta campaigns around that goal. Then we test audiences, ads and landing pages to see where your budget works hardest.</p>
-<a class="text-link" data-route="/services/paid-advertising/" href="services/paid-advertising/">Explore Paid Advertising<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article id="social-media" tabindex="-1">
-<h3>Social Media Marketing Services</h3><strong>Give thumbs a reason to stop.</strong>
-<p>From the idea behind your next reel to the conversations in your comments, we help your brand develop a personality people recognise, enjoy and want to engage with.</p>
-<a class="text-link" data-route="/services/social-media/" href="services/social-media/">Explore Social Media Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article id="email-marketing" tabindex="-1">
-<h3>Email Marketing Services</h3><strong>Make opening your emails a good habit.</strong>
-<p>Welcome new customers, reconnect with familiar faces and give people a reason to come back. We plan campaigns and automated emails around the moments your customers care about.</p>
-<a class="text-link" data-route="/services/email-marketing/" href="services/email-marketing/">Explore Email Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article id="branding-creative" tabindex="-1">
-<h3>Branding &amp; Creative Services</h3><strong>First impressions deserve a little more thought.</strong>
-<p>We turn your brand’s personality into a visual identity. From your logo to your next campaign, we make the details feel unmistakably yours.</p>
-<a class="text-link" data-route="/services/branding-creative/" href="services/branding-creative/">Explore Branding &amp; Creative<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-<article id="website-design" tabindex="-1">
-<h3>Website Design &amp; Development</h3><strong>A website with good looks and good instincts.</strong>
-<p>We design responsive websites and landing pages that help visitors understand your business, explore what you offer and take the next step, from booking a call to placing an order.</p>
-<a class="text-link" data-route="/services/website-design/" href="services/website-design/">Explore Website Design<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
+<div class="service-stack" id="service-list" role="region" aria-label="Marketing services">
+  <article id="seo" tabindex="-1" aria-labelledby="name-seo">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-seo">SEO Services</h3><span aria-hidden="true"></span></div>
+      <strong>Hide and seek is fun. Unless you’re the brand.</strong>
+      <p>We find out what your customers search for, fix the issues that make your website hard to find and create content that answers their questions.</p>
+      <div class="service-actions"><a href="services/seo/" class="service-link" data-route="/services/seo/">Explore SEO Services<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="services/seo/art/telescope.webp" width="800" height="800" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/seo/art/piece-1.webp" width="418" height="418" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/seo/art/step-1.webp" width="248" height="248" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
+  <article id="ai-seo" tabindex="-1" aria-labelledby="name-ai-seo">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-ai-seo">AI SEO, AEO &amp; GEO</h3><span aria-hidden="true"></span></div>
+      <strong>The way people search has changed. Has your brand?</strong>
+      <p>People ask ChatGPT and Gemini for advice, comparisons and recommendations. We help make your expertise easier to find and reference through answer engine optimisation (AEO) and generative engine optimisation (GEO).</p>
+      <div class="service-actions"><a href="services/ai-seo/" class="service-link" data-route="/services/ai-seo/">Explore AI Search Optimisation<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="services/ai-seo/art/mobile.webp" width="640" height="640" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/ai-seo/art/tile-4.webp" width="418" height="418" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/ai-seo/art/tile-7.webp" width="418" height="418" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
+  <article id="paid-advertising" tabindex="-1" aria-labelledby="name-paid-advertising">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-paid-advertising">Performance Marketing</h3><span aria-hidden="true"></span></div>
+      <strong>Give every click a purpose.</strong>
+      <p>Whether you want more enquiries, bookings or purchases, we build Google and Meta campaigns around that goal. Then we test audiences, ads and landing pages to see where your budget works hardest.</p>
+      <div class="service-actions"><a class="service-link" data-route="/services/paid-advertising/" href="services/paid-advertising/">Explore Paid Advertising<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="assets/storefront/ads.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/seo/art/step-0.webp" width="248" height="248" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/paid-advertising/meta-ads/lamp.webp" width="1122" height="1402" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
+  <article id="social-media" tabindex="-1" aria-labelledby="name-social-media">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-social-media">Social Media Marketing Services</h3><span aria-hidden="true"></span></div>
+      <strong>Give thumbs a reason to stop.</strong>
+      <p>From the idea behind your next reel to the conversations in your comments, we help your brand develop a personality people recognise, enjoy and want to engage with.</p>
+      <div class="service-actions"><a class="service-link" data-route="/services/social-media/" href="services/social-media/">Explore Social Media Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="services/social-media/flowers.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="assets/dhm-art-3.webp" width="512" height="512" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="assets/creative.webp" width="1536" height="1024" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
+  <article id="email-marketing" tabindex="-1" aria-labelledby="name-email-marketing">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-email-marketing">Email Marketing Services</h3><span aria-hidden="true"></span></div>
+      <strong>Make opening your emails a good habit.</strong>
+      <p>Welcome new customers, reconnect with familiar faces and give people a reason to come back. We plan campaigns and automated emails around the moments your customers care about.</p>
+      <div class="service-actions"><a class="service-link" data-route="/services/email-marketing/" href="services/email-marketing/">Explore Email Marketing<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="services/email-marketing/post.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="assets/dhm-art-0.webp" width="512" height="512" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="assets/dhm-art-2.webp" width="512" height="512" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
+  <article id="branding-creative" tabindex="-1" aria-labelledby="name-branding-creative">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-branding-creative">Branding &amp; Creative Services</h3><span aria-hidden="true"></span></div>
+      <strong>First impressions deserve a little more thought.</strong>
+      <p>We turn your brand’s personality into a visual identity. From your logo to your next campaign, we make the details feel unmistakably yours.</p>
+      <div class="service-actions"><a class="service-link" data-route="/services/branding-creative/" href="services/branding-creative/">Explore Branding &amp; Creative<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="services/content-marketing/shelf.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/branding-creative/worktable.svg" width="700" height="580" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/ai-seo/art/tile-2.webp" width="418" height="418" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
+  <article id="website-design" tabindex="-1" aria-labelledby="name-website-design">
+    <div class="service-copy">
+      <div class="service-label"><h3 id="name-website-design">Website Design &amp; Development</h3><span aria-hidden="true"></span></div>
+      <strong>A website with good looks and good instincts.</strong>
+      <p>We design responsive websites and landing pages that help visitors understand your business, explore what you offer and take the next step, from booking a call to placing an order.</p>
+      <div class="service-actions"><a class="service-link" data-route="/services/website-design/" href="services/website-design/">Explore Website Design<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="service-gallery" aria-hidden="true">
+      <div><img src="services/website-design/studio.webp" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/seo/technical-seo/art/phone.webp" width="440" height="440" loading="lazy" decoding="async" alt=""></div>
+      <div><img src="services/seo/art/piece-2.webp" width="418" height="418" loading="lazy" decoding="async" alt=""></div>
+    </div>
+  </article>
 </div><div class="centre">
 <a class="button button-gold" data-route="/services/" id="all-services" href="services/">Explore All Services<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></section>
 
@@ -374,17 +433,10 @@
 </nav>
 <p>© <span id="year">2026</span> Digital Hope Media. All rights reserved.</p></div>
 </div></footer>
-<dialog id="explore" aria-labelledby="explore-title">
-  <form method="dialog">
-<button class="icon-button" aria-label="Close"><svg><use href="#close"/></svg></button></form>
-  <strong id="explore-title"></strong>
-  <div id="explore-copy"></div>
-  <a class="button button-gold" href="contact-us/#contact-form">Let’s Talk<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-</dialog>
 <dialog id="player" aria-labelledby="film-title"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close"><svg><use href="#close"/></svg></button></form><h2 id="film-title"></h2><video controls playsinline preload="metadata" aria-labelledby="film-title"></video>
 <p role="status" hidden>Having trouble playing this video? <a class="text-link">Open the original video</a></p></dialog>
 <script src="privacy.js?v=posters1"></script>
-<script src="script.js?v=leads1"></script>
+<script src="script.js?v=service-stack"></script>
 <script src="motion03.js?v=shop1"></script>
 <script src="conversion/config.js"></script><script src="conversion/site.js"></script>
 </body></html>

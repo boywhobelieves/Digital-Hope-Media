@@ -61,99 +61,112 @@
 
 })();
 
-// Local previews for routes that don't have a published page yet.
+// Local previews and homepage-only interactions follow the shared menu.
 (() => {
-  const preview = document.querySelector('#explore');
-  const title = document.querySelector('#explore-title');
-  const content = document.querySelector('#explore-copy');
-  const questions = document.querySelectorAll('.questions details');
-  const topics = [[2,6],[3,4],[1,6],[0,6],[4,6],[0,1],[1,2]];
-  document.querySelectorAll('.offers .text-link').forEach((button,index) => {
-    if(button.matches('a[href]'))return;
-    button.onclick = () => {
-      title.textContent = button.closest('article').querySelector('h3').textContent;
-      content.replaceChildren();
-      for (const i of topics[index]) {
-        const item = questions[i].cloneNode(true);
-        item.open = false;
-        content.append(item);
+  const stack = document.getElementById('service-list');
+  const cards = [...stack.children];
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 520px)');
+  const positions = [];
+  let step, pin, frame, active = false;
+
+  // Equal grid rows keep the original scroll positions available even when
+  // multiple articles have stuck to the top of the viewport.
+  function measure() {
+    stack.classList.toggle('layered',motion.matches);
+    if (!motion.matches) return;
+    const cardHeight = cards[0].offsetHeight;
+    step = (stack.getBoundingClientRect().height - cardHeight) / (cards.length - 1);
+    const compact = innerWidth <= 960;
+    const space = innerHeight - cardHeight;
+    // If text zoom makes a card taller than the viewport, let its top scroll
+    // away so that its action can still clear the fixed mobile contact bar.
+    const bottom = compact ? 82 : 28;
+    pin = Math.min(space - bottom, Math.max(compact ? 108 : 134, space / 2 + 22));
+    stack.style.setProperty('--pin',pin + 'px');
+    queue();
+  }
+
+  function paint() {
+    frame = 0;
+    if (!active || !motion.matches) return;
+    const progress = (pin - stack.getBoundingClientRect().top) / step;
+    for (const [index, card] of cards.entries()) {
+      const position = Math.max(-1, Math.min(4, cards.length - 1 - index, progress - index));
+      if (positions[index] === position) continue;
+      positions[index] = position;
+      const depth = Math.max(0, position);
+      const enter = Math.max(0, -position);
+      card.style.setProperty('--size', 1 - depth * .047);
+      card.style.setProperty('--dim', depth * .065);
+      card.style.setProperty('--lift', -depth * 9 + 'px');
+      card.style.setProperty('--zoom', 1 + .24 * enter);
+    }
+  }
+  const queue = () => {
+    if (active && motion.matches && !frame) frame = requestAnimationFrame(paint);
+  };
+  new IntersectionObserver(([entry]) => {
+    active = entry.isIntersecting;
+    if (active && !frame) paint();
+  }, {rootMargin:'150px'}).observe(stack);
+  new ResizeObserver(measure).observe(stack);
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',measure);
+  motion.addEventListener('change',measure);
+  measure();
+
+  function show(index, behavior = 'auto') {
+    const card = cards[index];
+    if (!card) return;
+    card.focus({preventScroll:true});
+    if (!motion.matches) {
+      card.scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
+    const top = window.scrollY + stack.getBoundingClientRect().top + index * step - Math.max(pin, 96);
+    window.scrollTo({top,behavior});
+  }
+  for (const [index,card] of cards.entries()) {
+    const actions = card.querySelector('.service-actions');
+    for (const dir of [-1,1]) {
+      const target = cards[index + dir];
+      if (!target) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = dir < 0 ? 'service-up' : 'service-down';
+      button.setAttribute('aria-label', (dir < 0 ? 'Previous service, ' : 'Next service, ') + target.querySelector('h3').textContent);
+      button.setAttribute('aria-controls',target.id);
+      button.append(card.querySelector('.service-link svg').cloneNode(true));
+      button.onclick = () => show(index + dir);
+      actions.append(button);
+    }
+    card.addEventListener('keydown',e => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const target = {ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:cards.length-1}[e.key];
+      if (cards[target]) {
+        e.preventDefault();
+        show(target);
       }
-      preview.showModal();
-    };
-  });
+    });
+    // Tabbing backwards must uncover the focused link, even if its card is pinned.
+    card.addEventListener('focusin',e => {
+      if (e.target === card || !e.target.matches(':focus-visible') || !motion.matches) return;
+      const distance = stack.getBoundingClientRect().top + index * step - pin;
+      if (Math.abs(distance) > 20) {
+        window.scrollBy({top:distance,behavior:'instant'});
+        e.target.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
+    });
+  }
+  function openService() {
+    const index = cards.findIndex(card => '#' + card.id === location.hash);
+    if (index >= 0) show(index, 'instant');
+  }
+  addEventListener('hashchange',openService);
+  document.fonts.ready.then(openService);
 })();
 
 (() => {
-  const rail = document.querySelector('#service-list');
-  const cards = [...rail.children];
-  const count = document.querySelector('#service-count');
-  const previous = document.querySelector('#previous-service');
-  const next = document.querySelector('#next-service');
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const current = () => Math.round(rail.scrollLeft / step());
-  const last = () => Math.ceil((rail.scrollWidth - rail.clientWidth - 1) / step());
-  function updateRail() {
-    const end = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
-    previous.disabled = rail.scrollLeft < 1;
-    next.disabled = end;
-    const first = end ? last() : current();
-    const visible = Math.max(1,Math.floor((rail.clientWidth+18)/step()));
-    const label = visible === 1 ? first+1 : (first+1)+'–'+Math.min(first+visible,cards.length);
-    const text = label+' of '+cards.length;
-    if (count.textContent !== text) count.textContent = text;
-  }
-  function select(index, focus = false) {
-    const card = cards[Math.min(cards.length-1,Math.max(0,index))];
-    if (focus) card.focus({preventScroll:true});
-    rail.scrollTo({left:card.offsetLeft - cards[0].offsetLeft});
-  }
-  previous.onclick = () => select((next.disabled ? last() : current())-1);
-  next.onclick = () => select(current()+1);
-  rail.onkeydown = e => {
-    const keys = {ArrowLeft:-1, ArrowRight:1, Home:-cards.length, End:cards.length};
-    if (!Object.hasOwn(keys,e.key)) return;
-    e.preventDefault();
-    const item = e.target.closest('article');
-    select((item ? cards.indexOf(item) : current())+keys[e.key],true);
-  };
-  rail.addEventListener('scroll',updateRail,{passive:true});
-  new ResizeObserver(updateRail).observe(rail);
-  // Touch uses native scrolling. Mouse drags temporarily suspend snapping.
-  let drag;
-  rail.onpointerdown = e => {
-    if (e.pointerType !== 'mouse' || e.button || e.target.closest('button,a')) return;
-    drag = {x:e.clientX, left:rail.scrollLeft};
-    rail.setPointerCapture(e.pointerId);
-  };
-  rail.onpointermove = e => {
-    if (!drag) return;
-    rail.classList.add('dragging');
-    rail.scrollLeft = drag.left + drag.x - e.clientX;
-  };
-  rail.onlostpointercapture = () => {
-    drag = null;
-    rail.classList.remove('dragging');
-  };
-  const dialog = document.querySelector('#explore');
-  function openService(hash) {
-    const index = cards.findIndex(card => '#'+card.id === hash);
-    if (index < 0) return;
-    if (dialog.open) dialog.close();
-    select(index,true);
-    rail.scrollIntoView({block:'center'});
-  }
-  document.addEventListener('click',e => {
-    const link = e.target.closest('a');
-    if (!link || !cards.some(card => '#'+card.id === link.hash) || e.ctrlKey || e.metaKey) return;
-    e.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    openService(link.hash);
-  });
-  addEventListener('hashchange',()=>openService(location.hash));
-  updateRail();
-  openService(location.hash);
-
-
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

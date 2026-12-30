@@ -1,0 +1,247 @@
+/* The seven services share a baseline so every action remains in the same place. */
+#services .container { max-width: 1180px }
+.service-stack {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-auto-rows: 1fr;
+  gap: clamp(42px, 10svh, 100px);
+  margin: clamp(38px, 5vw, 76px) auto 42px;
+  isolation: isolate;
+  counter-reset: service;
+}
+.service-stack article {
+  counter-increment: service;
+  --paper: #d4f2ef;
+  --sky-tone: #84d8db;
+  --surface: #ffc751;
+  --shade: #175769;
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(24px, 3vw, 42px);
+  padding: clamp(28px, 3vw, 42px);
+  min-height: clamp(440px, 66svh, 600px);
+  background: var(--paper);
+  border: 1px solid #ffffffd9;
+  border-radius: clamp(28px, 3.2vw, 44px);
+  box-shadow: 0 -18px 60px -32px #293a6257, 0 18px 44px -32px #24546636;
+  transform-origin: 50% 0;
+  scroll-margin-top: 14px;
+}
+#ai-seo { --paper: #e8e1f5; --sky-tone: #c8b9eb; --surface: #ffd988; --shade: #5a628e }
+#paid-advertising { --paper: #ffecb0; --sky-tone: #ffce52; --surface: #fff6d7; --shade: #70c7c7 }
+#social-media { --paper: #deefde; --sky-tone: #a0d9bd; --surface: #ffcb9b; --shade: #317367 }
+#email-marketing { --paper: #ffe2cd; --sky-tone: #f9be87; --surface: #ffe9a8; --shade: #319995 }
+#branding-creative { --paper: #efe5f3; --sky-tone: #cbb3d7; --surface: #c6eae5; --shade: #bb8c76 }
+#website-design { --paper: #dcebf9; --sky-tone: #a5d1ee; --surface: #f7c64d; --shade: #386177 }
+.service-copy { display: flex; flex-direction: column; padding-block: 5px; min-width: 0 }
+.service-label { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.service-label h3 {
+  padding: 6px 14px;
+  margin: 0;
+  border-radius: 40px;
+  background: #ffffffb8;
+  text-transform: uppercase;
+  font: 750 clamp(11px,.91vw,13px)/1.35 var(--body);
+  letter-spacing: .13em;
+}
+.service-label span::after { content: counter(service, decimal-leading-zero) }
+.service-label span {
+  font: 760 clamp(68px, 7vw, 100px)/.9 var(--heading);
+  letter-spacing: -.065em;
+  color: #193f4b20;
+}
+.service-copy strong {
+  display: block;
+  margin: clamp(18px, 2vw, 30px) 0 0;
+  font: 740 clamp(35px, 3.65vw, 54px)/1.025 var(--heading);
+  letter-spacing: -.046em;
+  text-wrap: balance;
+}
+.service-copy p {
+  color: #314f59;
+  font-size: clamp(16px, 1.21vw, 18px);
+  line-height: 1.6;
+  max-width: 49ch;
+  margin: 20px 0 0;
+}
+.service-actions { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 28px }
+.service-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 40px;
+  transition: background-color .3s, color .3s, transform .35s var(--ease);
+}
+.service-link {
+  margin-right: auto;
+  padding: 13px 20px;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--white);
+  font: 700 15px/1.4 var(--body);
+}
+.service-link svg { width: 20px; height: 20px; color: var(--gold); transition: transform .4s var(--ease) }
+.service-actions button {
+  flex: none;
+  width: 46px;
+  background: #fff8;
+  border: 1px solid #193f4b36;
+  padding: 0;
+}
+.service-actions button svg { width: 19px; height: 19px; transform: rotate(90deg) }
+.service-actions .service-up svg { transform: rotate(-90deg) }
+.service-actions :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
+.service-stack article:focus-visible { outline-offset: -6px }
+
+/* A main scene and two details from each service's own miniature world. */
+.service-gallery {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  grid-template-rows: repeat(2, minmax(0,1fr));
+  gap: clamp(9px, .95vw, 14px);
+}
+.service-gallery > div {
+  border-radius: clamp(15px, 1.7vw, 25px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 12% 0%, #ffffff87, transparent 73%), var(--surface);
+}
+.service-gallery > div:first-child {
+  grid-row: 1 / 3;
+  background:
+    radial-gradient(ellipse 90% 53% at 50% 95%, #fff6dc, transparent),
+    linear-gradient(155deg, #ffffff85, transparent 58%), var(--sky-tone);
+}
+.service-gallery > div:last-child {
+  background: radial-gradient(ellipse at 10% 0, #ffffff42, transparent 75%), var(--shade);
+}
+.service-gallery > div:first-child:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/storefront/background.webp) center / cover;
+  mask-image: linear-gradient(#000b,transparent 65%);
+  opacity: .64;
+}
+.service-gallery > div:first-child:after {
+  content: "";
+  position: absolute;
+  width: 128%;
+  left: -14%;
+  bottom: -18%;
+  height: 42%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(172deg,#fff9eb 4%,var(--surface) 80%);
+  box-shadow: inset 0 3px 5px #fffc;
+  z-index: -1;
+}
+.service-gallery img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 90%;
+  height: 88%;
+  object-fit: contain;
+  transition: scale .6s var(--ease);
+  filter: drop-shadow(0 10px 7px #192d371f);
+}
+.service-gallery > div:first-child img { width: 113%; height: 94%; left: -6.5%; right: auto; top: 5%; max-width: none }
+#seo .service-gallery > div:first-child { background: url(services/seo/art/hills-small.webp) 58% center / cover }
+#seo .service-gallery > div:first-child::before,
+#seo .service-gallery > div:first-child::after { content: none }
+#seo .service-gallery > div:first-child img { top: 14%; width: 98%; left: 1%; height: 70% }
+#paid-advertising .service-gallery > div:nth-child(2) img { clip-path: inset(0 3% 0 0) }
+#paid-advertising .service-gallery > div:last-child img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60% }
+#social-media .service-gallery > div:last-child img { width: 100% }
+#services .centre .button { margin: 0 }
+@media (hover: hover) and (pointer: fine) {
+  .service-link:hover { background: var(--ocean) }
+  .service-actions button:hover { background: var(--gold) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-stack.layered article {
+    position: sticky;
+    top: var(--pin);
+    transform: translateY(var(--lift, 0px)) scale(var(--size, 1));
+  }
+  .service-stack.layered .service-gallery img { transform: scale(var(--zoom, 1)) }
+  .service-stack.layered article:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #142f3b;
+    opacity: var(--dim, 0);
+    pointer-events: none;
+  }
+  .service-link:is(:hover,:focus-visible) svg { transform: translateX(4px) }
+  .service-actions button:is(:hover,:focus-visible) { transform: translateY(2px) }
+  .service-actions .service-up:is(:hover,:focus-visible) { transform: translateY(-2px) }
+  @media (hover: hover) and (pointer: fine) {
+    .service-gallery > div:hover img { scale: 1.075 }
+  }
+}
+@media (max-width: 1080px) {
+  .service-stack article { grid-template-columns: 1.1fr 1fr }
+  .service-label h3 { font-size: 11px; letter-spacing: .09em; padding: 6px 11px }
+  .service-copy p { font-size: 15px; margin-top: 14px }
+  .service-actions { padding-top: 21px; gap: 6px }
+  .service-link { font-size: 14px; padding: 11px 14px; gap: 7px }
+}
+@media (max-width: 860px) {
+  .service-stack { gap: 36px; margin: 30px auto }
+  .service-stack article { grid-template-columns: 1fr; grid-template-rows: 1fr auto; min-height: 0; gap: 20px; padding: clamp(20px, 4vw, 32px) }
+  .service-copy { padding-block: 0 }
+  .service-label span { font-size: clamp(48px,10vw,68px) }
+  .service-copy strong { margin-top: 12px; font-size: clamp(30px, 6vw, 42px) }
+  .service-copy p { line-height: 1.5; max-width: 100% }
+  .service-gallery { height: clamp(170px, 44vw, 270px) }
+  .service-gallery > div:first-child img { width: 100%; left: 0; top: 3% }
+  .service-gallery > div:first-child:after { bottom: -22% }
+  #seo .service-gallery > div:first-child img { top: 5%; height: 86% }
+  .service-gallery > div:first-child { grid-row: 1/3 }
+  .service-label h3 { letter-spacing: .08em }
+}
+@media (max-width: 540px) {
+  .service-stack article { gap: 18px; border-radius: 25px; padding: 19px }
+  .service-label h3 { font-size: 10px; padding: 6px 10px }
+  .service-copy p { margin-top: 11px }
+  .service-actions { padding-top: 16px }
+  .service-actions button { width: 44px; min-height: 44px }
+  .service-link { min-height: 44px; padding: 10px 14px; font-size: 13px }
+  .service-gallery { gap: 7px }
+  .service-gallery > div { border-radius: 14px }
+}
+@media (max-width: 450px) {
+  .service-actions button { display: none }
+  .service-stack { gap: 28px }
+}
+@media (max-width: 360px) {
+  .service-stack article { padding: 16px }
+  .service-label span { font-size: 42px }
+  .service-copy strong { font-size: 26px }
+  .service-copy p { font-size: 14px }
+  .service-gallery { height: 146px }
+}
+@media (max-width: 860px) and (max-height: 760px) {
+  .service-stack article { padding: 16px; gap: 14px }
+  .service-gallery { grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 1fr; height: clamp(86px, 17svh, 130px) }
+  .service-gallery > div:first-child { grid-row: auto }
+  .service-label span { font-size: 40px }
+  .service-actions { padding-top: 13px }
+  .service-copy strong { margin-top: 8px }
+}
+@media (max-width: 450px) and (max-height: 620px) {
+  .service-stack article { padding: 12px; gap: 10px }
+  .service-label span { font-size: 32px }
+  .service-copy strong { font-size: 25px }
+  .service-copy p { font-size: 14px; line-height: 1.4; margin-top: 8px }
+  .service-actions { padding-top: 10px }
+  .service-gallery { height: 74px }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 519px) {
+  .service-stack { grid-auto-rows: auto; gap: 24px }
+}
