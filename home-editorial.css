@@ -1,0 +1,330 @@
+/* Homepage only. Keep the existing storefront and its scroll-driven doorway. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url(assets/editorial/bricolage.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url(assets/editorial/jakarta.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(assets/editorial/instrument.woff2) format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #193f4b;
+}
+body { letter-spacing: -.015em }
+body .button { font-weight: 700; letter-spacing: -.02em }
+#navigation { font-size: 15px; font-weight: 650 }
+.band h2:not(.eyebrow), .band .display, #brands h2 {
+  font-weight: 740;
+  letter-spacing: -.048em;
+  line-height: 1.06;
+}
+.band h3 { font-weight: 720; letter-spacing: -.034em }
+#hero-title em, .band h2 mark, .band .display mark {
+  font: italic 400 1.12em/.8 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.028em;
+}
+body #main .band mark { background: none; color: var(--ocean) }
+body #main .worlds mark { color: var(--gold) }
+body #main .checkup mark { color: inherit }
+.band .eyebrow { font: 750 12px/1.3 var(--body); letter-spacing: .15em }
+.chapter {
+  display: inline-block;
+  margin-right: 10px;
+  border: 1px solid currentColor;
+  border-radius: 40px;
+  padding: 5px 12px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+/* Soften the sky behind the copy without covering the scene during zoom. */
+.dhm-world:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#24546615 1px, transparent 1.3px) 0 0/18px 18px,
+              linear-gradient(155deg, #c9f5f0, #fff8e9 76%);
+  mask-image: linear-gradient(95deg, #000 6%, #000e 31%, transparent 63%);
+  pointer-events: none;
+}
+.dhm-scene { z-index: 1 }
+@media (min-width: 961px) {
+  .dhm-scene { max-width: 53vw }
+}
+.hero.journey .hero-copy { width: min(39vw, 670px) }
+.hero.journey .hero-copy h1 {
+  font: 760 clamp(64px, min(7.65vw, 12.5svh), 126px)/.915 var(--heading);
+  letter-spacing: -.047em;
+  word-spacing: .025em;
+  max-width: none;
+  margin: 0 0 .28em -.045em;
+}
+#hero-title span {
+  display: block;
+  font-size: inherit;
+  white-space: nowrap;
+  overflow: clip;
+  padding: .06em .12em .17em;
+  margin: -.06em -.12em -.17em;
+}
+#hero-title b { display: block; font-weight: inherit }
+#hero-title i {
+  display: inline-block;
+  color: #d99000;
+  font: 400 .56em/1 Arial, sans-serif;
+  vertical-align: .35em;
+  margin-left: .18em;
+}
+#hero-title em { position: relative }
+#hero-title svg {
+  position: absolute;
+  left: -4%;
+  bottom: -.045em;
+  width: 106%;
+  height: .18em;
+  stroke: var(--gold);
+  stroke-width: 11;
+}
+.hero.journey .hero-copy p {
+  max-width: min(96%, 51ch);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.55;
+  margin-top: 11px;
+}
+.hero.journey .hero-copy p:first-of-type {
+  max-width: min(96%, 43ch);
+  font-size: clamp(17px, 1.35vw, 23px);
+  line-height: 1.45;
+  font-weight: 620;
+}
+.hero-copy .actions { margin-top: 22px }
+.hero-copy .actions .button { width: auto; min-height: 52px; padding: 12px 21px }
+.hero-copy .actions .button-gold {
+  --wash: var(--ocean);
+  --disc: var(--gold);
+  --arrow: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  padding: 8px 9px 8px 22px;
+  gap: 18px;
+}
+.hero-copy .actions .button-gold svg {
+  background: var(--gold);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+}
+.hero-copy .actions .button-ocean {
+  --wash: #b8eeea;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid #193f4b88;
+}
+.hero-copy :is(.call-note, .service-path) {
+  display: inline-block;
+  font-size: 13px;
+  margin: 13px 12px 0 0;
+}
+.hero-copy .service-path { padding: 4px 0; margin-right: 0; font-weight: 700 }
+@media (min-width: 961px) and (max-width: 1130px), (max-width: 520px) {
+  .hero-copy .actions { gap: 8px }
+  .hero-copy .actions .button { gap: 6px; padding: 8px 12px; font-size: 13px; min-height: 46px }
+  .hero-copy .actions .button svg { display: block; width: 16px; height: 16px }
+  .hero-copy .actions .button-gold svg { width: 26px; height: 26px; padding: 5px }
+  .hero-copy :is(.call-note,.service-path) { font-size: 12px }
+}
+@media (max-width: 960px) {
+  .dhm-world:after {
+    mask-image: linear-gradient(#000 2%, #000c, transparent) top / 100% 75% no-repeat;
+  }
+  .hero.journey .hero-copy { width: min(90%, 570px) }
+  .hero.journey .hero-copy h1 { font-size: clamp(44px, 14vw, 84px); margin-inline: auto }
+  .hero.journey .hero-copy p:first-of-type { font-size: clamp(16px, 3vw, 19px) }
+  .hero-copy .actions { margin-top: 16px }
+  .hero-copy :is(.service-path,.call-note) { margin: 8px 5px 0 }
+}
+@media (max-width: 410px) {
+  .hero-copy .service-path { display: block; margin: 0 auto }
+}
+@media (max-width: 370px) {
+  .hero-copy .actions .button svg { display: none }
+}
+
+/* Each track has three identical runs for a seamless, one-run translation. */
+.service-ribbons {
+  overflow: clip;
+  padding-block: max(22px, 2.4vw);
+  background: var(--cream);
+}
+.service-ribbons > div {
+  background: var(--ocean);
+  color: var(--cream);
+  rotate: -2.4deg;
+  width: 110%;
+  margin-left: -5%;
+  box-shadow: 0 12px 25px #193f4b16;
+}
+.service-ribbons > div + div { background: var(--gold); color: var(--ink); rotate: 1.6deg; margin-top: -7px }
+.service-ribbons > div > div { display: flex; width: max-content }
+.service-ribbons span {
+  display: flex;
+  align-items: center;
+  font: 600 max(20px, 2.3vw)/2 "Unbounded", sans-serif;
+  white-space: nowrap;
+  letter-spacing: -.04em;
+}
+.service-ribbons i { font-style: normal; color: var(--sky); margin-inline: 1em }
+.service-ribbons > div + div i { color: var(--cream) }
+@media (prefers-reduced-motion: no-preference) {
+  #hero-title b { animation: headline-in .82s var(--ease) backwards }
+  #hero-title span:nth-child(2) b { animation-delay: .08s }
+  #hero-title span:nth-child(3) b { animation-delay: .16s }
+  #hero-title path { stroke-dasharray: 1; animation: golden-line 1s .62s var(--ease) backwards }
+  #hero-title i, .service-ribbons i { animation: gleam 14s linear infinite }
+  .service-ribbons > div > div { animation: service-roll 33s linear infinite }
+  .service-ribbons > div + div > div { animation-duration: 40s; animation-direction: reverse }
+  @keyframes headline-in { from { transform: translateY(115%) rotate(2deg) } }
+  @keyframes golden-line { from { stroke-dashoffset: 1 } }
+  @keyframes gleam { to { rotate: 1turn } }
+  @keyframes service-roll { to { transform: translateX(-33.333333%) } }
+}
+@media (hover: hover) {
+  .service-ribbons:hover > div > div { animation-play-state: paused }
+}
+
+/* Marketing group chat. Retain the message timings and typing dots. */
+#why { background: var(--white) }
+#why h2, #industries h2 {
+  font-size: clamp(40px, 5vw, 78px);
+  line-height: 1;
+}
+#why .eyebrow, #industries .eyebrow { margin-bottom: 24px }
+#why h2 mark, #industries h2 mark { display: block; margin-top: .07em }
+#why .chat {
+  --pad: clamp(16px, 2.6vw, 40px);
+  overflow: hidden;
+  background: linear-gradient(142deg,#ddf6f4,#ccebe6);
+  padding: 0 var(--pad) var(--pad);
+  gap: 17px;
+  border-radius: 32px;
+  border: 1px solid #193f4b26;
+  box-shadow: 0 12px 0 #193f4b0c;
+}
+.chat-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 19px var(--pad);
+  margin: 0 calc(-1 * var(--pad)) 4px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 14px;
+}
+.chat-top span { width: 10px; height: 10px; background: var(--gold); border-radius: 50% }
+.chat-top span + span { background: var(--sky) }
+.chat-top span:nth-child(3) { background: var(--cream) }
+.chat-top b { margin-left: auto }
+.chat .avatar { width: clamp(54px, 5.1vw, 76px) }
+.chat .avatar img { width: 107%; height: 100% }
+.chat .line:last-of-type .avatar img { mix-blend-mode: multiply; width: 92%; height: 92% }
+#why .chat .message {
+  background: #fffefb;
+  border-radius: 18px 18px 18px 3px;
+  padding: 12px 19px;
+  transition: translate .45s var(--ease);
+}
+#why .chat .line:nth-of-type(even) .message {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 18px 18px 3px 18px;
+}
+.chat .line:nth-of-type(even) strong { color: var(--gold) }
+.chat .line:nth-of-type(even) i { background: var(--gold); box-shadow: 12px 0 var(--gold), 24px 0 var(--gold) }
+#why .chat .line:last-of-type .message { background: var(--gold) }
+.chat .message p { font-size: clamp(15px, 1.17vw, 18px) }
+.values > div { border-top: 1px solid #193f4b44; position: relative; padding: 24px 14px 0 0 }
+.values > div:before {
+  content: "";
+  height: 4px;
+  width: 100%;
+  background: var(--gold);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  transform-origin: left;
+  transform: scaleX(.15);
+  transition: transform .6s var(--ease);
+}
+.values h3 { font-size: clamp(24px, 2.1vw, 32px); line-height: 1.04; max-width: 14ch }
+@media (min-width: 961px) {
+  #why .chat { margin-left: 16px }
+  #industries h2 mark { max-width: 5.5em }
+}
+@media (max-width: 960px) {
+  #why .values { margin-top: 40px }
+}
+@media (max-width: 480px) {
+  #why .chat { gap: 12px; --pad: 12px; border-radius: 22px }
+  .chat-top { padding-block: 13px }
+  .chat .line { gap: 6px }
+  .chat .avatar { width: 42px }
+  #why .chat .message { padding: 10px 13px }
+  .chat .message p { font-size: 14px }
+  .values > div { padding: 17px 0 }
+  .values h3 { max-width: 100%; font-size: 21px }
+}
+
+/* The existing sector summaries remain native disclosures on small screens. */
+.worlds { background: var(--ink); border-radius: 0 0 5vw 5vw }
+.sectors { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 5% }
+.worlds .sectors article {
+  padding: 20px 0;
+  background: none;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid #fff4;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sectors summary { display: flex; justify-content: start; gap: 20px }
+.sectors summary h3 {
+  font-size: clamp(22px, 2vw, 32px);
+  margin: 0;
+  transition: color .35s, transform .5s var(--ease);
+}
+.sectors summary .clay { width: 74px; margin: 0; flex: none }
+.sectors article p { margin: 0 0 4px 94px; color: #c7e5e4 }
+@media (max-width: 960px) {
+  .sectors summary .clay { width: 50px }
+  .sectors article p { margin-left: 70px }
+}
+@media (max-width: 700px) {
+  #why h2, #industries h2 { font-size: clamp(34px, 10vw, 58px) }
+  .sectors { grid-template-columns: 1fr; gap: 0 }
+  .worlds .sectors article { padding: 14px 0 }
+  .sectors summary { gap: 12px }
+  .sectors summary h3 { display: block; min-height: 0; margin-right: auto; font-size: 20px }
+  .sectors summary:after { position: static; flex: none; margin: 0 }
+  .sectors article p { margin: 4px 0 8px 62px }
+  .sectors summary:focus-visible h3 { color: var(--gold) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .values > div:hover:before { transform: scaleX(1) }
+  .chat .line:hover .message { translate: 0 -5px }
+  .sectors article:hover h3 { color: var(--gold); transform: translateX(6px) }
+}
